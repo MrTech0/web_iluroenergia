@@ -4,14 +4,14 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 export const buttonVariants = cva(
-  'inline-flex min-w-11 cursor-pointer items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:shadow-[0_0_0_2px_var(--color-brand)] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  'inline-flex min-w-11 cursor-pointer items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {
         default:
-          'border border-brand-ink/25 bg-brand font-semibold text-ink shadow-xs hover:bg-brand/90',
+          'border border-brand-ink/25 bg-brand font-semibold text-ink not-focus-visible:shadow-xs hover:bg-brand/90',
         secondary:
-          'border border-charcoal bg-charcoal font-semibold text-white shadow-xs hover:bg-charcoal/90',
+          'border border-charcoal bg-charcoal font-semibold text-white not-focus-visible:shadow-xs hover:bg-charcoal/90',
         outline: 'border border-border-strong bg-surface text-ink hover:bg-surface-subtle',
         ghost: 'text-ink hover:bg-surface-subtle',
         link: 'text-brand-ink underline underline-offset-4 hover:text-ink',

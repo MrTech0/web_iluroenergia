@@ -408,11 +408,14 @@ describe('MobileNavSheet island', () => {
 });
 
 describe('Button and Tabs primitives', () => {
-  it('enforces minimum 44px width and focus-halo preservation classes on Button and TabsTrigger', () => {
+  it('enforces minimum 44px width and non-overriding not-focus-visible shadow classes on Button and TabsTrigger', () => {
     render(
       <React.StrictMode>
         <div>
           <Button size="sm">OK</Button>
+          <Button variant="secondary" size="sm">
+            Secundario
+          </Button>
           <Tabs defaultValue="a">
             <TabsList aria-label="Opciones">
               <TabsTrigger value="a">Opción A</TabsTrigger>
@@ -426,12 +429,28 @@ describe('Button and Tabs primitives', () => {
     );
 
     const okButton = screen.getByRole('button', { name: 'OK' });
-    expect(okButton).toHaveClass('min-h-11', 'min-w-11');
-    expect(okButton.className).toContain('focus-visible:shadow-[0_0_0_2px_var(--color-brand)]');
+    const secButton = screen.getByRole('button', { name: 'Secundario' });
+    const okClasses = okButton.className.split(/\s+/);
+    const secClasses = secButton.className.split(/\s+/);
+
+    expect(okButton).toHaveClass('min-h-11', 'min-w-11', 'not-focus-visible:shadow-xs');
+    expect(okClasses).not.toContain('shadow-xs');
+    expect(okButton.className).not.toContain('focus-visible:shadow-[');
+
+    expect(secButton).toHaveClass('min-h-11', 'min-w-11', 'not-focus-visible:shadow-xs');
+    expect(secClasses).not.toContain('shadow-xs');
+    expect(secButton.className).not.toContain('focus-visible:shadow-[');
 
     const tabA = screen.getByRole('tab', { name: 'Opción A' });
-    expect(tabA).toHaveClass('min-h-11', 'min-w-11');
-    expect(tabA.className).toContain('focus-visible:shadow-[0_0_0_2px_var(--color-brand)]');
+    const tabClasses = tabA.className.split(/\s+/);
+    expect(tabA).toHaveClass(
+      'min-h-11',
+      'min-w-11',
+      'data-[state=active]:not-focus-visible:shadow-xs',
+    );
+    expect(tabClasses).not.toContain('shadow-xs');
+    expect(tabClasses).not.toContain('data-[state=active]:shadow-xs');
+    expect(tabA.className).not.toContain('focus-visible:shadow-[');
   });
 
   it('switches tab panels cleanly via keyboard arrow navigation', async () => {
