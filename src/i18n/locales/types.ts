@@ -1,0 +1,357 @@
+import type { Locale, PageKey } from '../routes';
+
+export interface PageSeoMeta {
+  title: string;
+  description: string;
+}
+
+export interface FaqItemCopy {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface ServicePillarCopy {
+  badge: string;
+  title: string;
+  audienceTag: string;
+  deliveryModelTag: string;
+  description: string;
+  highlights: readonly string[];
+  ctaLabel: string;
+}
+
+export interface SimulationCopy {
+  title: string;
+  scenario: string;
+  rows: readonly { label: string; value: string }[];
+  note: string;
+}
+
+export interface ServiceDetailCopy {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  audienceBadge: string;
+  deliveryModelTitle: string;
+  deliveryModelDescription: string;
+  whatWeCheckTitle: string;
+  whatWeCheckItems: readonly string[];
+  whatToSendTitle: string;
+  whatToSendItems: readonly string[];
+  simulation: SimulationCopy;
+  faqHeading: string;
+  faqs: readonly FaqItemCopy[];
+  ctaHeading: string;
+  ctaDescription: string;
+}
+
+/**
+ * Strictly typed bilingual UI dictionary contract enforced identically across `es.ts` and `ca.ts`.
+ */
+export interface SiteDictionary {
+  locale: Locale;
+  htmlLang: Locale;
+  hreflang: 'es-ES' | 'ca';
+  languageName: string;
+  brandTagline: string;
+  switchLanguage: {
+    label: string;
+    currentLabel: string;
+    ariaLabel: string;
+  };
+  common: {
+    skipToContent: string;
+    mainNavLabel: string;
+    breadcrumbLabel: string;
+    homeBreadcrumbLabel: string;
+    menuOpenLabel: string;
+    menuCloseLabel: string;
+    freeStudyBadge: string;
+    simulationBadge: string;
+    simulationDisclaimer: string;
+    spainCoverageBadge: string;
+    hoursPrefix: string;
+    whatsappActionLabel: string;
+    emailActionLabel: string;
+    phoneActionLabel: string;
+    copyEmailLabel: string;
+    emailCopiedAnnouncement: string;
+    copyEmailErrorAnnouncement: string;
+  };
+  nav: {
+    home: string;
+    services: string;
+    analysis: string;
+    capacitors: string;
+    solar: string;
+    about: string;
+    wiki: string;
+    partners: string;
+    contact: string;
+    primaryCta: string;
+  };
+  footer: {
+    summary: string;
+    coverageNote: string;
+    servicesHeading: string;
+    companyHeading: string;
+    contactHeading: string;
+    legalHeading: string;
+    hoursLabel: string;
+    addressLabel: string;
+    legalLabels: {
+      legal: string;
+      privacy: string;
+      cookies: string;
+      accessibility: string;
+    };
+    noCookiesStatement: string;
+    copyrightSuffix: string;
+  };
+  pages: Record<PageKey, PageSeoMeta>;
+  hero: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    primaryCta: string;
+    secondaryCta: string;
+    trustHighlights: readonly string[];
+  };
+  audienceSplit: {
+    heading: string;
+    subheading: string;
+    pymes: {
+      badge: string;
+      title: string;
+      description: string;
+      bullets: readonly string[];
+      ctaLabel: string;
+    };
+    particulares: {
+      badge: string;
+      title: string;
+      description: string;
+      bullets: readonly string[];
+      ctaLabel: string;
+    };
+  };
+  pillars: {
+    heading: string;
+    subheading: string;
+    analysis: ServicePillarCopy;
+    capacitors: ServicePillarCopy;
+    solar: ServicePillarCopy;
+  };
+  method: {
+    heading: string;
+    subheading: string;
+    diagramAriaLabel: string;
+    steps: readonly {
+      number: string;
+      title: string;
+      detail: string;
+    }[];
+  };
+  whyIluro: {
+    heading: string;
+    subheading: string;
+    reasons: readonly {
+      title: string;
+      description: string;
+    }[];
+  };
+  wikiPreview: {
+    heading: string;
+    subheading: string;
+    viewAllLabel: string;
+    readArticleLabel: string;
+    minuteReadSuffix: string;
+  };
+  homeFaq: {
+    heading: string;
+    subheading: string;
+    items: readonly FaqItemCopy[];
+  };
+  partnersTeaser: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+    requirementHighlight: string;
+    ctaLabel: string;
+  };
+  directContactBanner: {
+    heading: string;
+    description: string;
+    privacyNote: string;
+    privacyLinkLabel: string;
+  };
+  servicePages: {
+    analysis: ServiceDetailCopy;
+    capacitors: ServiceDetailCopy;
+    solar: ServiceDetailCopy;
+  };
+  aboutPage: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    storyTitle: string;
+    storyParagraphs: readonly string[];
+    modelTitle: string;
+    modelIntro: string;
+    modelDirect: {
+      title: string;
+      badge: string;
+      description: string;
+    };
+    modelPartners: {
+      title: string;
+      badge: string;
+      description: string;
+    };
+    valuesTitle: string;
+    values: readonly {
+      title: string;
+      description: string;
+    }[];
+    ctaHeading: string;
+    ctaDescription: string;
+  };
+  partnersPage: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    requirementBadge: string;
+    requirementTitle: string;
+    requirementBody: string;
+    scopesTitle: string;
+    scopesIntro: string;
+    scopes: readonly {
+      title: string;
+      description: string;
+    }[];
+    supportTitle: string;
+    supportItems: readonly string[];
+    faqHeading: string;
+    faqs: readonly FaqItemCopy[];
+    ctaHeading: string;
+    ctaDescription: string;
+  };
+  wikiPage: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    filter: {
+      audienceLabel: string;
+      categoryLabel: string;
+      allCategoriesLabel: string;
+      audiences: {
+        todos: string;
+        pymes: string;
+        particulares: string;
+      };
+      categories: {
+        facturas: string;
+        reactiva: string;
+        solar: string;
+        mercado: string;
+      };
+      resultsCountSingular: string;
+      resultsCountPlural: string;
+      emptyStateText: string;
+      resetLabel: string;
+    };
+    article: {
+      summaryHeading: string;
+      readingTimeUnit: string;
+      publishedLabel: string;
+      updatedLabel: string;
+      backToWikiLabel: string;
+      faqHeading: string;
+      ctaHeading: string;
+      ctaDescription: string;
+      ctaButtonLabel: string;
+    };
+  };
+  contactRouter: {
+    heading: string;
+    subheading: string;
+    profileLabel: string;
+    profiles: {
+      pyme: string;
+      particular: string;
+      colaborador: string;
+    };
+    topicLabel: string;
+    topics: {
+      factura: string;
+      reactiva: string;
+      fotovoltaica: string;
+      colaboracion: string;
+      general: string;
+    };
+    whatsappLabel: string;
+    emailLabel: string;
+    copyEmailLabel: string;
+    emailCopiedLabel: string;
+    phoneLabel: string;
+    hoursLabel: string;
+    privacyNote: string;
+    privacyLinkLabel: string;
+  };
+  contactPage: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    channelsHeading: string;
+    hoursLabel: string;
+    addressLabel: string;
+    checklistTitle: string;
+    checklistLead: string;
+    checklistItems: readonly string[];
+    noFormsNotice: string;
+  };
+  legalPages: {
+    lastUpdatedLabel: string;
+    pendingNotice: string;
+    legal: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+    };
+    privacy: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+    };
+    cookies: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      zeroCookiesBadge: string;
+      storageKeyLabel: string;
+    };
+    accessibility: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      conformanceBadge: string;
+    };
+  };
+  notFound: {
+    pageTitle: string;
+    pageDescription: string;
+    eyebrow: string;
+    heading: string;
+    description: string;
+    homeCta: string;
+    servicesCta: string;
+    wikiCta: string;
+    contactCta: string;
+  };
+  rootFallback: {
+    languageBarLabel: string;
+    spanishLinkLabel: string;
+    catalanLinkLabel: string;
+  };
+}
