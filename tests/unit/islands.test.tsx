@@ -8,11 +8,14 @@ import { FaqAccordion } from '../../src/components/islands/FaqAccordion';
 import { LanguageSwitcher } from '../../src/components/islands/LanguageSwitcher';
 import { MobileNavSheet } from '../../src/components/islands/MobileNavSheet';
 import { WikiFilter, type WikiIndexItem } from '../../src/components/islands/WikiFilter';
+import { Button } from '../../src/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../src/components/ui/tabs';
 import { SITE_CONFIG } from '../../src/config/site';
 import { LANG_STORAGE_KEY } from '../../src/i18n/detect-language';
 import { ca } from '../../src/i18n/locales/ca';
 import { es } from '../../src/i18n/locales/es';
+
+const ORIGINAL_CLIPBOARD_DESCRIPTOR = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
 
 const SAMPLE_WIKI_ITEMS: readonly WikiIndexItem[] = [
   {
@@ -64,6 +67,11 @@ const SAMPLE_WIKI_ITEMS: readonly WikiIndexItem[] = [
 afterEach(() => {
   cleanup();
   window.localStorage.clear();
+  if (ORIGINAL_CLIPBOARD_DESCRIPTOR) {
+    Object.defineProperty(navigator, 'clipboard', ORIGINAL_CLIPBOARD_DESCRIPTOR);
+  } else {
+    Reflect.deleteProperty(navigator, 'clipboard');
+  }
   vi.restoreAllMocks();
 });
 
@@ -107,8 +115,25 @@ describe('ContactRouter island', () => {
       <ContactRouter lang="es" copy={es.contactRouter} privacyHref="/es/privacidad/" />,
     );
 
-    await user.click(screen.getByRole('button', { name: es.contactRouter.profiles.particular }));
-    await user.click(screen.getByRole('button', { name: es.contactRouter.topics.fotovoltaica }));
+    const particularBtn = screen.getByRole('button', {
+      name: es.contactRouter.profiles.particular,
+    });
+    const pymeBtn = screen.getByRole('button', { name: es.contactRouter.profiles.pyme });
+    const pvBtn = screen.getByRole('button', { name: es.contactRouter.topics.fotovoltaica });
+    const facturaBtn = screen.getByRole('button', { name: es.contactRouter.topics.factura });
+
+    expect(pymeBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(particularBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(facturaBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(pvBtn).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(particularBtn);
+    await user.click(pvBtn);
+
+    expect(particularBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(pymeBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(pvBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(facturaBtn).toHaveAttribute('aria-pressed', 'false');
 
     const esWaHref = screen
       .getByRole('link', { name: new RegExp(es.contactRouter.whatsappLabel, 'i') })
@@ -117,9 +142,9 @@ describe('ContactRouter island', () => {
       .getByRole('link', { name: new RegExp(es.contactRouter.emailLabel, 'i') })
       .getAttribute('href')!;
 
-    expect(decodeURIComponent(esWaHref).toLowerCase()).toContain('particular');
-    expect(decodeURIComponent(esWaHref).toLowerCase()).toContain('fotovoltaica');
-    expect(decodeURIComponent(esMailHref).toLowerCase()).toContain('particular');
+    expect(decodeURIComponent(esWaHref)).toContain('Os escribo como particular.');
+    expect(decodeURIComponent(esWaHref)).toContain('fotovoltaica');
+    expect(decodeURIComponent(esMailHref)).toContain('Particular');
     expect(decodeURIComponent(esMailHref).toLowerCase()).toContain('fotovoltaica');
 
     rerender(
@@ -132,14 +157,27 @@ describe('ContactRouter island', () => {
       />,
     );
 
-    await user.click(screen.getByRole('button', { name: ca.contactRouter.profiles.particular }));
-    await user.click(screen.getByRole('button', { name: ca.contactRouter.topics.fotovoltaica }));
+    const caParticularBtn = screen.getByRole('button', {
+      name: ca.contactRouter.profiles.particular,
+    });
+    const caPvBtn = screen.getByRole('button', { name: ca.contactRouter.topics.fotovoltaica });
+
+    await user.click(caParticularBtn);
+    await user.click(caPvBtn);
+
+    expect(caParticularBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(caPvBtn).toHaveAttribute('aria-pressed', 'true');
 
     const caWaHref = screen
       .getByRole('link', { name: new RegExp(ca.contactRouter.whatsappLabel, 'i') })
       .getAttribute('href')!;
-    expect(decodeURIComponent(caWaHref).toLowerCase()).toContain('particular');
-    expect(decodeURIComponent(caWaHref).toLowerCase()).toContain('fotovoltaica');
+    const caMailHref = screen
+      .getByRole('link', { name: new RegExp(ca.contactRouter.emailLabel, 'i') })
+      .getAttribute('href')!;
+    expect(decodeURIComponent(caWaHref)).toContain('Us escric com a particular.');
+    expect(decodeURIComponent(caWaHref)).toContain('fotovoltaica');
+    expect(decodeURIComponent(caMailHref)).toContain('Particular');
+    expect(decodeURIComponent(caMailHref)).toContain('Iluro Energía');
   });
 
   it('copies email to clipboard and announces success and fallback errors in an aria-live="polite" region', async () => {
@@ -150,7 +188,9 @@ describe('ContactRouter island', () => {
       value: { writeText: writeTextMock },
     });
 
-    render(<ContactRouter lang="es" copy={es.contactRouter} privacyHref="/es/privacidad/" />);
+    const { rerender } = render(
+      <ContactRouter lang="es" copy={es.contactRouter} privacyHref="/es/privacidad/" />,
+    );
 
     const copyButton = screen.getByRole('button', { name: es.contactRouter.copyEmailLabel });
     await user.click(copyButton);
@@ -164,15 +204,21 @@ describe('ContactRouter island', () => {
     await user.click(copyButton);
 
     await waitFor(() => {
-      expect(liveStatus).toHaveTextContent(SITE_CONFIG.contact.email);
+      expect(liveStatus).toHaveTextContent(
+        `No se pudo copiar automáticamente; copia ${SITE_CONFIG.contact.email}.`,
+      );
     });
 
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
       value: undefined,
     });
-    await user.click(copyButton);
-    expect(liveStatus).toHaveTextContent(SITE_CONFIG.contact.email);
+    rerender(<ContactRouter lang="ca" copy={ca.contactRouter} privacyHref="/ca/privacitat/" />);
+    const caCopyButton = screen.getByRole('button', { name: ca.contactRouter.copyEmailLabel });
+    await user.click(caCopyButton);
+    expect(liveStatus).toHaveTextContent(
+      `No s’ha pogut copiar automàticament; copia ${SITE_CONFIG.contact.email}.`,
+    );
   });
 });
 
@@ -225,6 +271,24 @@ describe('LanguageSwitcher island', () => {
       event.preventDefault();
     });
     await expect(user.click(esLink)).resolves.toBeUndefined();
+
+    const lightNav = screen.getByRole('navigation');
+    expect(lightNav).not.toHaveAttribute('data-surface');
+
+    rerender(
+      <LanguageSwitcher
+        currentLang="es"
+        alternateLang="ca"
+        alternateHref="/ca/contacto/"
+        labelEs={es.switchLanguage.currentLabel}
+        labelCa={es.switchLanguage.label}
+        ariaLabel={es.switchLanguage.ariaLabel}
+        variant="dark"
+      />,
+    );
+
+    const darkNav = screen.getByRole('navigation');
+    expect(darkNav).toHaveAttribute('data-surface', 'dark');
   });
 });
 
@@ -343,7 +407,33 @@ describe('MobileNavSheet island', () => {
   });
 });
 
-describe('Tabs primitive', () => {
+describe('Button and Tabs primitives', () => {
+  it('enforces minimum 44px width and focus-halo preservation classes on Button and TabsTrigger', () => {
+    render(
+      <React.StrictMode>
+        <div>
+          <Button size="sm">OK</Button>
+          <Tabs defaultValue="a">
+            <TabsList aria-label="Opciones">
+              <TabsTrigger value="a">Opción A</TabsTrigger>
+              <TabsTrigger value="b">Opción B</TabsTrigger>
+            </TabsList>
+            <TabsContent value="a">Contenido A</TabsContent>
+            <TabsContent value="b">Contenido B</TabsContent>
+          </Tabs>
+        </div>
+      </React.StrictMode>,
+    );
+
+    const okButton = screen.getByRole('button', { name: 'OK' });
+    expect(okButton).toHaveClass('min-h-11', 'min-w-11');
+    expect(okButton.className).toContain('focus-visible:shadow-[0_0_0_2px_var(--color-brand)]');
+
+    const tabA = screen.getByRole('tab', { name: 'Opción A' });
+    expect(tabA).toHaveClass('min-h-11', 'min-w-11');
+    expect(tabA.className).toContain('focus-visible:shadow-[0_0_0_2px_var(--color-brand)]');
+  });
+
   it('switches tab panels cleanly via keyboard arrow navigation', async () => {
     const user = userEvent.setup();
 

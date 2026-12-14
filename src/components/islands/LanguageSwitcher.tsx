@@ -46,7 +46,8 @@ export function LanguageSwitcher({
 
   return (
     <nav
-      aria-label={ariaLabel ?? (currentLang === 'ca' ? 'Idioma' : 'Idioma')}
+      aria-label={ariaLabel ?? 'Idioma'}
+      data-surface={isDark ? 'dark' : undefined}
       className={cn(
         'inline-flex items-center gap-1 rounded-lg border p-1',
         isDark ? 'border-white/25 bg-ink/60' : 'border-border bg-surface-subtle',

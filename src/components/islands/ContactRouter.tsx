@@ -67,7 +67,7 @@ export function ContactRouter({
     const fallbackError =
       copyErrorAnnouncement ??
       (lang === 'ca'
-        ? `No s’ha pogut copiar automàticament; còpia ${email}.`
+        ? `No s’ha pogut copiar automàticament; copia ${email}.`
         : `No se pudo copiar automáticamente; copia ${email}.`);
 
     if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
