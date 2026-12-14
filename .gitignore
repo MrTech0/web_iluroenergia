@@ -1,0 +1,13 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.astro/
+playwright-report/
+test-results/
+.env
+.env.*
+
+# Local worktrees and SDD scratch
+.worktrees
+worktrees
+.superpowers
