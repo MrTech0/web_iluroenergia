@@ -1,0 +1,117 @@
+---
+export interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  showWordmark?: boolean;
+  decorative?: boolean;
+  class?: string;
+}
+
+const { size = 'md', showWordmark = true, decorative = false, class: className = '' } = Astro.props;
+
+const markSizeClasses: Record<'sm' | 'md' | 'lg', string> = {
+  sm: 'h-8 w-auto shrink-0',
+  md: 'h-10 w-auto shrink-0',
+  lg: 'h-14 w-auto shrink-0',
+};
+
+const wordmarkSizeClasses: Record<'sm' | 'md' | 'lg', string> = {
+  sm: 'text-base leading-none font-bold tracking-tight',
+  md: 'text-lg leading-none font-bold tracking-tight',
+  lg: 'text-2xl leading-none font-bold tracking-tight',
+};
+
+const maskId = `iluro-bulb-${crypto.randomUUID().slice(0, 8)}`;
+
+const bulbPath =
+  'M44 4C63.3 4 79 18.5 79 36C79 51 72.5 59 68.5 67C65.3 73.4 64.4 78.5 63.8 84.5C63.5 86.8 61.8 88 59.3 88H28.7C26.2 88 24.5 86.8 24.2 84.5C23.6 78.5 22.7 73.4 19.5 67C15.5 59 9 51 9 36C9 18.5 24.7 4 44 4Z';
+const seamsPath =
+  'M26 8V47M26 47L26 55C26 56.3 24.8 56.4 23.8 55.5C22.7 54.4 19.3 54.5 19.3 57.5C19.3 60.5 22.7 60.6 23.8 59.5C24.8 58.6 26 58.7 26 60L26 68M44 26V68M62 26L62 34C62 35.3 63.2 35.4 64.2 34.5C65.3 33.4 68.7 33.5 68.7 36.5C68.7 39.5 65.3 39.6 64.2 38.5C63.2 37.6 62 37.7 62 39L62 47M62 47L62 55C62 56.3 60.8 56.4 59.8 55.5C58.7 54.4 55.3 54.5 55.3 57.5C55.3 60.5 58.7 60.6 59.8 59.5C60.8 58.6 62 58.7 62 60L62 68M26 26L32.5 26C33.8 26 33.9 27.2 33 28.2C31.9 29.3 32 32.7 35 32.7C38 32.7 38.1 29.3 37 28.2C36.1 27.2 36.2 26 37.5 26L44 26M44 26L50.5 26C51.8 26 51.9 24.8 51 23.8C49.9 22.7 50 19.3 53 19.3C56 19.3 56.1 22.7 55 23.8C54.1 24.8 54.2 26 55.5 26L62 26M62 26H79M26 47H62M18 68H44M44 68L54.5 68C55.8 68 55.9 69.2 55 70.2C53.9 71.3 54 74.7 57 74.7C60 74.7 60.1 71.3 59 70.2C58.1 69.2 58.2 68 59.5 68L70 68';
+const screwBasePath =
+  'M30 90.5H58C59 90.5 59.6 91.2 59.6 92.1V94C60.4 94.6 60.4 95.8 59.6 96.4L59.5 98.6C60.3 99.2 60.3 100.4 59.5 101L59.4 103.2C60.2 103.8 60.2 105 59.4 105.6L59.3 107.8C60.1 108.4 60.1 109.6 59.3 110.2C59.1 111.5 57.5 113.6 52.8 116.5C52 117 51.2 117.2 50.2 117.2H37.8C36.8 117.2 36 117 35.2 116.5C30.5 113.6 28.9 111.5 28.7 110.2C27.9 109.6 27.9 108.4 28.7 107.8L28.6 105.6C27.8 105 27.8 103.8 28.6 103.2L28.5 101C27.7 100.4 27.7 99.2 28.5 98.6L28.4 96.4C27.6 95.8 27.6 94.6 28.4 94V92.1C28.4 91.2 29 90.5 30 90.5ZM38.8 118.6H49.2C49.5 119.7 48.6 120.6 47.4 120.6H40.6C39.4 120.6 38.5 119.7 38.8 118.6Z';
+const lowerLeftPiecePath =
+  'M26 47H44V68H26L26 60C26 58.7 24.8 58.6 23.8 59.5C22.7 60.6 19.3 60.5 19.3 57.5C19.3 54.5 22.7 54.4 23.8 55.5C24.8 56.4 26 56.3 26 55L26 47Z';
+---
+
+<span class:list={['inline-flex items-center gap-2.5 select-none', className]}>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 88 128"
+    fill="none"
+    class={markSizeClasses[size]}
+    aria-hidden={decorative ? 'true' : undefined}
+    role={decorative ? undefined : 'img'}
+    data-iluro-mark
+    data-motion="true"
+  >
+    {!decorative && <title>Iluro Energía</title>}
+    <defs>
+      <mask id={maskId}>
+        <path d={bulbPath} fill="#fff" />
+        <path
+          d={seamsPath}
+          stroke="#000"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </mask>
+    </defs>
+    <ellipse
+      cx="44"
+      cy="124.8"
+      rx="7.5"
+      ry="1.6"
+      fill="var(--iluro-logo-base, #303030)"
+      fill-opacity="0.4"
+    />
+    <path d={screwBasePath} fill="var(--iluro-logo-base, #303030)" />
+    <g mask={`url(#${maskId})`} data-iluro-bulb>
+      <path d={bulbPath} fill="#FDC727" />
+      <path d={lowerLeftPiecePath} fill="#F0C65A" />
+    </g>
+  </svg>
+  {showWordmark && (
+    <span
+      class:list={['font-display text-current', wordmarkSizeClasses[size]]}
+      aria-hidden={!decorative ? 'true' : undefined}
+    >
+      Iluro Energía
+    </span>
+  )}
+</span>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-iluro-mark] [data-iluro-bulb] {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: iluro-bulb-settle 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    a:hover [data-iluro-mark] [data-iluro-bulb],
+    [data-iluro-mark]:hover [data-iluro-bulb] {
+      transform: translateY(-1.5px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-iluro-mark],
+    [data-iluro-mark] [data-iluro-bulb] {
+      animation: none;
+      transition: none;
+      transform: none;
+    }
+  }
+
+  @keyframes iluro-bulb-settle {
+    from {
+      opacity: 0.88;
+      transform: translateY(2px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+</style>

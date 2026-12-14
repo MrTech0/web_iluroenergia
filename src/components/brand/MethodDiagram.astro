@@ -1,0 +1,303 @@
+---
+export interface MethodDiagramStep {
+  readonly number: string;
+  readonly title: string;
+  readonly detail?: string;
+}
+
+export interface Props {
+  steps?: readonly MethodDiagramStep[];
+  decorative?: boolean;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const { steps, decorative = true, ariaLabel, class: className = '' } = Astro.props;
+
+const defaultNumbers = ['01', '02', '03', '04'] as const;
+const stepNumber = (index: number): string =>
+  steps?.[index]?.number ?? defaultNumbers[index] ?? `0${index + 1}`;
+
+const showAccessibleList = !decorative && Boolean(steps && steps.length > 0);
+const fallbackLabel = ariaLabel ?? defaultNumbers.join(' → ');
+---
+
+<div class:list={['w-full', className]}>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 752 120"
+    fill="none"
+    class="h-auto w-full max-w-full"
+    aria-hidden={decorative || showAccessibleList ? 'true' : undefined}
+    role={!decorative && !showAccessibleList ? 'img' : undefined}
+    aria-label={!decorative && !showAccessibleList ? fallbackLabel : undefined}
+    data-method-diagram
+    data-motion="true"
+  >
+    {!decorative && !showAccessibleList && <title>{fallbackLabel}</title>}
+
+    <!-- Continuity base track across all 4 steps -->
+    <line
+      x1="91"
+      y1="60"
+      x2="661"
+      y2="60"
+      stroke="#DCDAD0"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+    <line
+      x1="91"
+      y1="60"
+      x2="661"
+      y2="60"
+      stroke="#FDC727"
+      stroke-width="3"
+      stroke-dasharray="10 8"
+      stroke-linecap="round"
+      data-method-track
+    />
+
+    <!-- Directional progression markers between steps -->
+    <g>
+      <circle cx="186" cy="60" r="12" fill="#FAFAF7" stroke="#DCDAD0" stroke-width="1.5" />
+      <path
+        d="M183.5 55L189.5 60L183.5 65"
+        stroke="#303030"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <circle cx="376" cy="60" r="12" fill="#FAFAF7" stroke="#DCDAD0" stroke-width="1.5" />
+      <path
+        d="M373.5 55L379.5 60L373.5 65"
+        stroke="#303030"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <circle cx="566" cy="60" r="12" fill="#FAFAF7" stroke="#DCDAD0" stroke-width="1.5" />
+      <path
+        d="M563.5 55L569.5 60L563.5 65"
+        stroke="#303030"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+
+    <!-- Step 01: Invoice intake -->
+    <g transform="translate(51, 20)">
+      <rect
+        x="0"
+        y="0"
+        width="80"
+        height="80"
+        rx="20"
+        fill="#FFF8E1"
+        stroke="#75746E"
+        stroke-width="2"
+      />
+      <rect
+        x="25"
+        y="22"
+        width="30"
+        height="36"
+        rx="4"
+        fill="#FFFFFF"
+        stroke="#303030"
+        stroke-width="2.2"
+      />
+      <path
+        d="M32 32H48M32 39H48M32 46H41"
+        stroke="#303030"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      />
+      <rect
+        x="-8"
+        y="-8"
+        width="30"
+        height="24"
+        rx="8"
+        fill="#FDC727"
+        stroke="#303030"
+        stroke-width="1.5"
+      />
+      <text
+        x="7"
+        y="8"
+        text-anchor="middle"
+        font-family="Plus Jakarta Sans Variable, Inter Variable, sans-serif"
+        font-size="12"
+        font-weight="700"
+        fill="#1C1D1B"
+      >
+        {stepNumber(0)}
+      </text>
+    </g>
+
+    <!-- Step 02: Independent analysis & comparison -->
+    <g transform="translate(241, 20)">
+      <rect
+        x="0"
+        y="0"
+        width="80"
+        height="80"
+        rx="20"
+        fill="#FFFFFF"
+        stroke="#75746E"
+        stroke-width="2"
+      />
+      <circle cx="37" cy="37" r="13" fill="#FFF8E1" stroke="#303030" stroke-width="2.2" />
+      <path d="M46.5 46.5L56 56" stroke="#303030" stroke-width="2.6" stroke-linecap="round" />
+      <path
+        d="M32 37.5L35.5 41L42.5 33.5"
+        stroke="#14532D"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <rect
+        x="-8"
+        y="-8"
+        width="30"
+        height="24"
+        rx="8"
+        fill="#FDC727"
+        stroke="#303030"
+        stroke-width="1.5"
+      />
+      <text
+        x="7"
+        y="8"
+        text-anchor="middle"
+        font-family="Plus Jakarta Sans Variable, Inter Variable, sans-serif"
+        font-size="12"
+        font-weight="700"
+        fill="#1C1D1B"
+      >
+        {stepNumber(1)}
+      </text>
+    </g>
+
+    <!-- Step 03: Management & technical implementation -->
+    <g transform="translate(431, 20)">
+      <rect
+        x="0"
+        y="0"
+        width="80"
+        height="80"
+        rx="20"
+        fill="#FFFFFF"
+        stroke="#75746E"
+        stroke-width="2"
+      />
+      <path
+        d="M43 21L28 42H40L37 59L52 38H40L43 21Z"
+        fill="#FDC727"
+        stroke="#303030"
+        stroke-width="2.2"
+        stroke-linejoin="round"
+      />
+      <rect
+        x="-8"
+        y="-8"
+        width="30"
+        height="24"
+        rx="8"
+        fill="#FDC727"
+        stroke="#303030"
+        stroke-width="1.5"
+      />
+      <text
+        x="7"
+        y="8"
+        text-anchor="middle"
+        font-family="Plus Jakarta Sans Variable, Inter Variable, sans-serif"
+        font-size="12"
+        font-weight="700"
+        fill="#1C1D1B"
+      >
+        {stepNumber(2)}
+      </text>
+    </g>
+
+    <!-- Step 04: Ongoing monitoring & accompaniment -->
+    <g transform="translate(621, 20)">
+      <rect
+        x="0"
+        y="0"
+        width="80"
+        height="80"
+        rx="20"
+        fill="#FFF8E1"
+        stroke="#14532D"
+        stroke-width="2"
+      />
+      <path
+        d="M40 21L55 27.5V40C55 49.5 48.5 56.8 40 60C31.5 56.8 25 49.5 25 40V27.5L40 21Z"
+        fill="#FFFFFF"
+        stroke="#14532D"
+        stroke-width="2.2"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M34 40.5L38 44.5L46.5 35.5"
+        stroke="#14532D"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <rect x="-8" y="-8" width="30" height="24" rx="8" fill="#14532D" />
+      <text
+        x="7"
+        y="8"
+        text-anchor="middle"
+        font-family="Plus Jakarta Sans Variable, Inter Variable, sans-serif"
+        font-size="12"
+        font-weight="700"
+        fill="#FFFFFF"
+      >
+        {stepNumber(3)}
+      </text>
+    </g>
+  </svg>
+
+  {showAccessibleList && steps && (
+    <ol class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((step) => (
+        <li class="rounded-lg border border-border bg-surface p-3">
+          <span class="font-display text-xs font-bold text-brand-ink">{step.number}</span>
+          <p class="mt-1 font-display text-sm font-semibold text-ink">{step.title}</p>
+          {step.detail && <p class="mt-1 text-xs text-ink-muted">{step.detail}</p>}
+        </li>
+      ))}
+    </ol>
+  )}
+</div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-method-diagram] [data-method-track] {
+      animation: iluro-track-enter 600ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-method-diagram] [data-method-track] {
+      animation: none;
+    }
+  }
+
+  @keyframes iluro-track-enter {
+    from {
+      opacity: 0.35;
+      stroke-dashoffset: 36;
+    }
+    to {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

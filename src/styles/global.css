@@ -1,1 +1,125 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
 @import 'tailwindcss';
+
+@theme {
+  --color-bg: #fafaf7;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f2f1ea;
+  --color-border: #dcdad0;
+  --color-border-strong: #75746e;
+  --color-ink: #1c1d1b;
+  --color-charcoal: #303030;
+  --color-ink-muted: #52524e;
+  --color-brand: #fdc727;
+  --color-brand-soft: #fff8e1;
+  --color-brand-ink: #7d5200;
+  --color-eco: #14532d;
+
+  --font-sans: 'Inter Variable', sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    text-align: start;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(h1, h2, h3, h4) {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :where(p) {
+    text-wrap: pretty;
+  }
+
+  :where([id]) {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* WCAG 2.2 AA dual-contrast focus ring (2px #FDC727 inner halo + 3px #1C1D1B outer outline) */
+  :where(
+    a[href],
+    button,
+    summary,
+    input,
+    select,
+    textarea,
+    [role='button'],
+    [tabindex]:not([tabindex='-1'])
+  ):focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-brand);
+  }
+
+  /* Inverted high-contrast focus ring on dark charcoal surfaces */
+  :where(.bg-charcoal, .bg-ink, [data-surface='dark'])
+    :where(
+      a[href],
+      button,
+      summary,
+      input,
+      select,
+      textarea,
+      [role='button'],
+      [tabindex]:not([tabindex='-1'])
+    ):focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+
+  @media (forced-colors: active) {
+    :where(
+      a[href],
+      button,
+      summary,
+      input,
+      select,
+      textarea,
+      [role='button'],
+      [tabindex]:not([tabindex='-1'])
+    ):focus-visible {
+      outline: 3px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  :where([class*='animate-'], [data-motion='true']) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
