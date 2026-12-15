@@ -1,0 +1,2 @@
+# Keep consistent LF line endings across Windows and Linux to match oxfmt and CI
+* text=auto eol=lf
