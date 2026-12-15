@@ -1,0 +1,70 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+import type { Locale, PageKey } from '@/i18n/routes';
+import { resolveBuildEnv, type BuildEnv } from '@/lib/build-env';
+import { resolveHeadSeoMeta, serializeJsonLd } from '@/lib/seo';
+
+export interface Props {
+  lang: Locale;
+  pageKey?: PageKey;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternatePaths?: { es: string; ca: string };
+  schemas?: readonly Record<string, unknown>[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  buildEnv?: BuildEnv;
+}
+
+const {
+  lang,
+  pageKey,
+  title,
+  description,
+  canonicalPath,
+  alternatePaths,
+  schemas = [],
+  noindex = false,
+  ogType = 'website',
+  buildEnv,
+} = Astro.props;
+
+const env = buildEnv ?? resolveBuildEnv();
+const { canonicalUrl, hreflangUrls, robotsContent, faviconHref } = resolveHeadSeoMeta({
+  env,
+  canonicalPath,
+  pageKey,
+  alternatePaths,
+  noindex,
+});
+
+const ogLocale = lang === 'ca' ? 'ca_ES' : 'es_ES';
+const ogAlternateLocale = lang === 'ca' ? 'es_ES' : 'ca_ES';
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robotsContent} />
+<link rel="canonical" href={canonicalUrl} />
+{hreflangUrls && (
+  <>
+    <link rel="alternate" hreflang="es-ES" href={hreflangUrls.es} />
+    <link rel="alternate" hreflang="ca" href={hreflangUrls.ca} />
+    <link rel="alternate" hreflang="x-default" href={hreflangUrls.xDefault} />
+  </>
+)}
+<link rel="icon" type="image/svg+xml" href={faviconHref} />
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={SITE_CONFIG.brandName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:locale" content={ogLocale} />
+{hreflangUrls && <meta property="og:locale:alternate" content={ogAlternateLocale} />}
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{schemas.map((schema) => (
+  <script is:inline type="application/ld+json" set:html={serializeJsonLd(schema)} />
+))}

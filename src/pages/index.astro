@@ -1,18 +1,321 @@
 ---
-import '../styles/global.css';
+import { SITE_CONFIG } from '@/config/site';
+import { buildInlineRedirectScript } from '@/i18n/detect-language';
+import { getDictionary } from '@/i18n/locales';
+import { getLocalizedPath, ROUTE_MAP, withBase } from '@/i18n/routes';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { resolveBuildEnv } from '@/lib/build-env';
+import { buildMailtoHref, buildTelHref, buildWhatsAppHref } from '@/lib/contact-links';
+import { buildOrganizationSchema } from '@/lib/schema';
+
+const env = resolveBuildEnv();
+const dict = getDictionary('es');
+
+const esHomeHref = withBase(ROUTE_MAP.home.es, env.basePath);
+const caHomeHref = withBase(ROUTE_MAP.home.ca, env.basePath);
+const aboutHref = getLocalizedPath('about', 'es', env.basePath);
+const partnersHref = getLocalizedPath('partners', 'es', env.basePath);
+const contactHref = getLocalizedPath('contact', 'es', env.basePath);
+const privacyHref = getLocalizedPath('privacy', 'es', env.basePath);
+
+const serviceCards = [
+  {
+    key: 'analysis' as const,
+    href: getLocalizedPath('analysis', 'es', env.basePath),
+    copy: dict.pillars.analysis,
+  },
+  {
+    key: 'capacitors' as const,
+    href: getLocalizedPath('capacitors', 'es', env.basePath),
+    copy: dict.pillars.capacitors,
+  },
+  {
+    key: 'solar' as const,
+    href: getLocalizedPath('solar', 'es', env.basePath),
+    copy: dict.pillars.solar,
+  },
+] as const;
+
+const whatsappHref = buildWhatsAppHref({ lang: 'es', profile: 'pyme', topic: 'general' });
+const mailtoHref = buildMailtoHref({ lang: 'es', profile: 'pyme', topic: 'general' });
+const telHref = buildTelHref();
+const organizationSchema = buildOrganizationSchema('es', env.siteUrl, env.basePath);
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Iluro Energía</title>
-  </head>
-  <body class="bg-stone-50 text-stone-900 antialiased">
-    <main class="mx-auto max-w-3xl px-6 py-16">
-      <h1 class="text-3xl font-semibold">Iluro Energía</h1>
-      <p class="mt-4 text-base">Consultoría energética independiente.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  lang="es"
+  pageKey="home"
+  title={dict.pages.home.title}
+  description={dict.pages.home.description}
+  canonicalPath={ROUTE_MAP.home.es}
+  noindex={false}
+  enableClientRouter={false}
+  headScript={buildInlineRedirectScript(env.basePath)}
+  schemas={[organizationSchema]}
+  buildEnv={env}
+>
+  <nav
+    aria-label={dict.rootFallback.languageBarLabel}
+    class="border-b border-border bg-surface-subtle"
+  >
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <p class="m-0 text-sm font-medium text-ink">{dict.brandTagline}</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href={esHomeHref}
+          hreflang="es-ES"
+          lang="es"
+          class="inline-flex min-h-11 items-center rounded-lg border border-brand-ink/25 bg-brand px-4 py-2 text-sm font-semibold text-ink transition-colors not-focus-visible:shadow-xs hover:bg-brand/90 motion-reduce:transition-none"
+        >
+          {dict.rootFallback.spanishLinkLabel}
+        </a>
+        <a
+          href={caHomeHref}
+          hreflang="ca"
+          lang="ca"
+          class="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+        >
+          {dict.rootFallback.catalanLinkLabel}
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="border-b border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-brand-ink/25 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
+            {dict.common.freeStudyBadge}
+          </span>
+          <span class="inline-flex items-center rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-semibold text-ink">
+            {dict.common.spainCoverageBadge}
+          </span>
+        </div>
+        <p class="mt-4 text-sm font-semibold text-brand-ink">{dict.hero.eyebrow}</p>
+        <h1 class="mt-2 font-display text-3xl leading-tight font-bold text-ink sm:text-5xl">
+          {dict.hero.title}
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">{dict.hero.subtitle}</p>
+
+        <ul class="mt-6 flex list-none flex-col gap-2 p-0 text-sm font-medium text-ink">
+          {dict.hero.trustHighlights.map((highlight) => (
+            <li class="flex items-start gap-2">
+              <span aria-hidden="true" class="font-bold text-eco">
+                ✓
+              </span>
+              <span>{highlight}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href={contactHref}
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-brand-ink/25 bg-brand px-5 py-2.5 text-base font-semibold text-ink transition-colors not-focus-visible:shadow-xs hover:bg-brand/90 motion-reduce:transition-none"
+          >
+            {dict.hero.primaryCta}
+          </a>
+          <a
+            href={aboutHref}
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-5 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+          >
+            {dict.hero.secondaryCta}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-bg py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
+          {dict.audienceSplit.heading}
+        </h2>
+        <p class="mt-2 text-base text-ink-muted">{dict.audienceSplit.subheading}</p>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <article class="flex flex-col rounded-xl border border-border bg-surface p-6 shadow-xs">
+          <span class="inline-flex w-fit items-center rounded-full border border-brand-ink/25 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
+            {dict.audienceSplit.pymes.badge}
+          </span>
+          <h3 class="mt-3 font-display text-xl font-semibold text-ink">
+            {dict.audienceSplit.pymes.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            {dict.audienceSplit.pymes.description}
+          </p>
+          <ul class="mt-4 flex list-disc flex-col gap-1.5 pl-5 text-sm text-ink">
+            {dict.audienceSplit.pymes.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+          <div class="mt-auto pt-6">
+            <a
+              href={contactHref}
+              class="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+            >
+              {dict.audienceSplit.pymes.ctaLabel}
+            </a>
+          </div>
+        </article>
+
+        <article class="flex flex-col rounded-xl border border-border bg-surface p-6 shadow-xs">
+          <span class="inline-flex w-fit items-center rounded-full border border-eco/25 bg-surface-subtle px-3 py-1 text-xs font-semibold text-eco">
+            {dict.audienceSplit.particulares.badge}
+          </span>
+          <h3 class="mt-3 font-display text-xl font-semibold text-ink">
+            {dict.audienceSplit.particulares.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            {dict.audienceSplit.particulares.description}
+          </p>
+          <ul class="mt-4 flex list-disc flex-col gap-1.5 pl-5 text-sm text-ink">
+            {dict.audienceSplit.particulares.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+          <div class="mt-auto pt-6">
+            <a
+              href={contactHref}
+              class="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+            >
+              {dict.audienceSplit.particulares.ctaLabel}
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" class="border-b border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">{dict.pillars.heading}</h2>
+        <p class="mt-2 text-base text-ink-muted">{dict.pillars.subheading}</p>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        {serviceCards.map((service) => (
+          <article class="flex flex-col rounded-xl border border-border bg-bg p-6 shadow-xs">
+            <span class="inline-flex w-fit items-center rounded-full border border-brand-ink/25 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
+              {service.copy.badge}
+            </span>
+            <h3 class="mt-3 font-display text-xl font-semibold text-ink">{service.copy.title}</h3>
+            <p class="mt-1 text-xs font-semibold text-brand-ink">{service.copy.audienceTag}</p>
+            <p class="mt-1 text-xs font-medium text-eco">{service.copy.deliveryModelTag}</p>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted">{service.copy.description}</p>
+            <ul class="mt-4 flex list-disc flex-col gap-1.5 pl-5 text-sm text-ink">
+              {service.copy.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <div class="mt-auto pt-6">
+              <a
+                href={service.href}
+                class="inline-flex min-h-11 items-center rounded-lg border border-charcoal bg-charcoal px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-charcoal/90 motion-reduce:transition-none"
+              >
+                {service.copy.ctaLabel}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-bg py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">{dict.method.heading}</h2>
+        <p class="mt-2 text-base text-ink-muted">{dict.method.subheading}</p>
+      </div>
+
+      <ol class="mt-8 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
+        {dict.method.steps.map((step) => (
+          <li class="rounded-xl border border-border bg-surface p-5 shadow-xs">
+            <span class="font-display text-sm font-bold text-brand-ink">{step.number}</span>
+            <h3 class="mt-2 font-display text-lg font-semibold text-ink">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{step.detail}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="mt-10 rounded-xl border border-border bg-surface p-6 shadow-xs sm:p-8">
+        <p class="text-xs font-semibold tracking-wider text-brand-ink uppercase">
+          {dict.partnersTeaser.eyebrow}
+        </p>
+        <h2 class="mt-2 font-display text-xl font-bold text-ink sm:text-2xl">
+          {dict.partnersTeaser.heading}
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+          {dict.partnersTeaser.description}
+        </p>
+        <p class="mt-2 text-sm font-semibold text-ink">
+          {dict.partnersTeaser.requirementHighlight}
+        </p>
+        <div class="mt-4">
+          <a
+            href={partnersHref}
+            class="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+          >
+            {dict.partnersTeaser.ctaLabel}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-border bg-surface-subtle p-6 sm:p-10">
+        <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
+          {dict.directContactBanner.heading}
+        </h2>
+        <p class="mt-2 max-w-2xl text-base text-ink-muted">
+          {dict.directContactBanner.description}
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-brand-ink/25 bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition-colors not-focus-visible:shadow-xs hover:bg-brand/90 motion-reduce:transition-none"
+          >
+            {dict.common.whatsappActionLabel} ({SITE_CONFIG.contact.whatsappDisplay})
+          </a>
+          <a
+            href={mailtoHref}
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-charcoal bg-charcoal px-5 py-2.5 text-sm font-semibold text-white transition-colors not-focus-visible:shadow-xs hover:bg-charcoal/90 motion-reduce:transition-none"
+          >
+            {dict.common.emailActionLabel} ({SITE_CONFIG.contact.email})
+          </a>
+          <a
+            href={telHref}
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+          >
+            {dict.common.phoneActionLabel} ({SITE_CONFIG.contact.landline})
+          </a>
+        </div>
+
+        <p class="mt-4 text-sm text-ink-muted">
+          <strong class="font-semibold text-ink">{dict.common.hoursPrefix}</strong>{' '}
+          {`${SITE_CONFIG.contact.hours} · ${SITE_CONFIG.contact.address.street}, ${SITE_CONFIG.contact.address.postalCode} ${SITE_CONFIG.contact.address.city} (${SITE_CONFIG.contact.address.region})`}
+        </p>
+        <p class="mt-2 text-xs text-ink-muted">
+          {dict.directContactBanner.privacyNote}{' '}
+          <a
+            href={privacyHref}
+            class="font-semibold text-brand-ink underline underline-offset-4 hover:text-ink"
+          >
+            {dict.directContactBanner.privacyLinkLabel}
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

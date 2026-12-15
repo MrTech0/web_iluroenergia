@@ -1,0 +1,157 @@
+---
+import IluroLogo from '@/components/brand/IluroLogo.astro';
+import { LanguageSwitcher } from '@/components/islands/LanguageSwitcher';
+import { MobileNavSheet, type MobileNavLink } from '@/components/islands/MobileNavSheet';
+import { SITE_CONFIG } from '@/config/site';
+import { getDictionary } from '@/i18n/locales';
+import { getLocalizedPath, type Locale, type PageKey } from '@/i18n/routes';
+import { resolveBuildEnv, type BuildEnv } from '@/lib/build-env';
+import { resolveAlternateHref } from '@/lib/seo';
+
+export interface Props {
+  lang: Locale;
+  pageKey?: PageKey;
+  alternateHref?: string;
+  wikiAlternates?: Record<string, Record<Locale, string>>;
+  buildEnv?: BuildEnv;
+}
+
+const { lang, pageKey, alternateHref, wikiAlternates, buildEnv } = Astro.props;
+
+const env = buildEnv ?? resolveBuildEnv();
+const dict = getDictionary(lang);
+const alternateLang: Locale = lang === 'es' ? 'ca' : 'es';
+
+const resolvedAlternateHref =
+  alternateHref ??
+  resolveAlternateHref({
+    lang,
+    pageKey,
+    pathname: Astro.url.pathname,
+    basePath: env.basePath,
+    wikiAlternates,
+  });
+
+const homeHref = getLocalizedPath('home', lang, env.basePath);
+const servicesHref = `${homeHref}#${lang === 'ca' ? 'serveis' : 'servicios'}`;
+const contactHref = getLocalizedPath('contact', lang, env.basePath);
+const isServiceSection = pageKey === 'analysis' || pageKey === 'capacitors' || pageKey === 'solar';
+
+interface HeaderNavItem extends MobileNavLink {
+  sectionActive?: boolean;
+}
+
+const navItems: readonly HeaderNavItem[] = [
+  {
+    label: dict.nav.home,
+    href: homeHref,
+    current: pageKey === 'home',
+  },
+  {
+    label: dict.nav.services,
+    href: servicesHref,
+    current: false,
+    sectionActive: isServiceSection,
+  },
+  {
+    label: dict.nav.about,
+    href: getLocalizedPath('about', lang, env.basePath),
+    current: pageKey === 'about',
+  },
+  {
+    label: dict.nav.wiki,
+    href: getLocalizedPath('wiki', lang, env.basePath),
+    current: pageKey === 'wiki',
+  },
+  {
+    label: dict.nav.partners,
+    href: getLocalizedPath('partners', lang, env.basePath),
+    current: pageKey === 'partners',
+  },
+  {
+    label: dict.nav.contact,
+    href: contactHref,
+    current: pageKey === 'contact',
+  },
+];
+
+const mobileNavLinks: readonly MobileNavLink[] = navItems.map(({ label, href, current }) => ({
+  label,
+  href,
+  current,
+}));
+
+const activeNavLinkClasses =
+  'inline-flex min-h-11 items-center rounded-lg border-b-2 border-brand-ink bg-brand-soft px-3 py-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors motion-reduce:transition-none';
+const sectionActiveNavLinkClasses =
+  'inline-flex min-h-11 items-center rounded-lg border-b-2 border-brand-ink/70 px-3 py-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none';
+const defaultNavLinkClasses =
+  'inline-flex min-h-11 items-center rounded-lg border-b-2 border-transparent px-3 py-2 text-sm font-medium whitespace-nowrap text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none';
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-xs">
+  <div class="mx-auto flex min-h-18 max-w-7xl items-center justify-between gap-3 px-4 py-1.5 sm:px-6 lg:px-8">
+    <a
+      href={homeHref}
+      class="inline-flex min-h-11 shrink-0 items-center rounded-lg px-1 py-1 text-ink transition-colors hover:text-brand-ink motion-reduce:transition-none"
+      aria-label={`${SITE_CONFIG.brandName} — ${dict.nav.home}`}
+    >
+      <IluroLogo size="sm" decorative={true} />
+    </a>
+
+    <nav aria-label={dict.common.mainNavLabel} class="hidden xl:block">
+      <ul class="m-0 flex list-none items-center gap-1 p-0">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={item.current ? 'page' : undefined}
+              class={
+                item.current
+                  ? activeNavLinkClasses
+                  : item.sectionActive
+                    ? sectionActiveNavLinkClasses
+                    : defaultNavLinkClasses
+              }
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hidden xl:flex xl:items-center xl:gap-3">
+      <LanguageSwitcher
+        client:load
+        currentLang={lang}
+        alternateLang={alternateLang}
+        alternateHref={resolvedAlternateHref}
+        labelEs={lang === 'es' ? dict.switchLanguage.currentLabel : dict.switchLanguage.label}
+        labelCa={lang === 'ca' ? dict.switchLanguage.currentLabel : dict.switchLanguage.label}
+        ariaLabel={dict.switchLanguage.ariaLabel}
+        variant="light"
+      />
+      <a
+        href={contactHref}
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-brand-ink/25 bg-brand px-4 py-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors not-focus-visible:shadow-xs hover:bg-brand/90 motion-reduce:transition-none"
+      >
+        {dict.nav.primaryCta}
+      </a>
+    </div>
+
+    <MobileNavSheet
+      client:load
+      lang={lang}
+      navLinks={mobileNavLinks}
+      alternateHref={resolvedAlternateHref}
+      alternateLabel={dict.switchLanguage.label}
+      alternateLang={alternateLang}
+      ctaLabel={dict.nav.primaryCta}
+      ctaHref={contactHref}
+      menuButtonLabel={dict.common.menuOpenLabel}
+      closeLabel={dict.common.menuCloseLabel}
+      className="xl:hidden"
+    />
+  </div>
+</header>

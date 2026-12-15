@@ -1,0 +1,152 @@
+---
+import IluroLogo from '@/components/brand/IluroLogo.astro';
+import { SITE_CONFIG } from '@/config/site';
+import { getDictionary } from '@/i18n/locales';
+import { getLocalizedPath, type Locale } from '@/i18n/routes';
+import { resolveBuildEnv, type BuildEnv } from '@/lib/build-env';
+import { buildMailtoHref, buildTelHref, buildWhatsAppHref } from '@/lib/contact-links';
+
+export interface Props {
+  lang: Locale;
+  buildEnv?: BuildEnv;
+}
+
+const { lang, buildEnv } = Astro.props;
+
+const env = buildEnv ?? resolveBuildEnv();
+const dict = getDictionary(lang);
+const currentYear = new Date().getFullYear();
+
+const whatsappHref = buildWhatsAppHref({ lang, profile: 'pyme', topic: 'general' });
+const mailtoHref = buildMailtoHref({ lang, profile: 'pyme', topic: 'general' });
+const telHref = buildTelHref();
+
+const serviceLinks = [
+  { label: dict.nav.analysis, href: getLocalizedPath('analysis', lang, env.basePath) },
+  { label: dict.nav.capacitors, href: getLocalizedPath('capacitors', lang, env.basePath) },
+  { label: dict.nav.solar, href: getLocalizedPath('solar', lang, env.basePath) },
+] as const;
+
+const companyLinks = [
+  { label: dict.nav.home, href: getLocalizedPath('home', lang, env.basePath) },
+  { label: dict.nav.about, href: getLocalizedPath('about', lang, env.basePath) },
+  { label: dict.nav.wiki, href: getLocalizedPath('wiki', lang, env.basePath) },
+  { label: dict.nav.partners, href: getLocalizedPath('partners', lang, env.basePath) },
+  { label: dict.nav.contact, href: getLocalizedPath('contact', lang, env.basePath) },
+] as const;
+
+const legalLinks = [
+  { label: dict.footer.legalLabels.legal, href: getLocalizedPath('legal', lang, env.basePath) },
+  { label: dict.footer.legalLabels.privacy, href: getLocalizedPath('privacy', lang, env.basePath) },
+  { label: dict.footer.legalLabels.cookies, href: getLocalizedPath('cookies', lang, env.basePath) },
+  {
+    label: dict.footer.legalLabels.accessibility,
+    href: getLocalizedPath('accessibility', lang, env.basePath),
+  },
+] as const;
+
+const footerLinkClasses =
+  'inline-flex min-h-11 items-center text-sm text-stone-200 underline-offset-4 transition-colors hover:text-brand hover:underline motion-reduce:transition-none';
+const legalLinkClasses =
+  'inline-flex min-h-11 items-center text-xs text-stone-200 underline-offset-4 transition-colors hover:text-brand hover:underline motion-reduce:transition-none';
+---
+
+<footer data-surface="dark" class="mt-auto border-t border-charcoal bg-charcoal text-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <div style="--iluro-logo-base: #e7e5e4">
+          <IluroLogo size="md" decorative={true} class="text-white" />
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-stone-200">{dict.footer.summary}</p>
+        <p class="mt-3 text-xs leading-relaxed text-stone-300">{dict.footer.coverageNote}</p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-sm font-semibold tracking-wider text-brand uppercase">
+          {dict.footer.servicesHeading}
+        </h2>
+        <ul class="mt-3 flex list-none flex-col gap-0.5 p-0">
+          {serviceLinks.map((link) => (
+            <li>
+              <a href={link.href} class={footerLinkClasses}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-sm font-semibold tracking-wider text-brand uppercase">
+          {dict.footer.companyHeading}
+        </h2>
+        <ul class="mt-3 flex list-none flex-col gap-0.5 p-0">
+          {companyLinks.map((link) => (
+            <li>
+              <a href={link.href} class={footerLinkClasses}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-sm font-semibold tracking-wider text-brand uppercase">
+          {dict.footer.contactHeading}
+        </h2>
+        <ul class="mt-3 flex list-none flex-col gap-0.5 p-0">
+          <li>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={footerLinkClasses}
+            >
+              WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={mailtoHref} class={footerLinkClasses}>
+              {SITE_CONFIG.contact.email}
+            </a>
+          </li>
+          <li>
+            <a href={telHref} class={footerLinkClasses}>
+              {SITE_CONFIG.contact.landline}
+            </a>
+          </li>
+        </ul>
+        <div class="mt-3 space-y-1.5 text-xs leading-relaxed text-stone-300">
+          <p class="m-0">
+            <strong class="font-semibold text-white">{dict.footer.hoursLabel}:</strong>{' '}
+            {SITE_CONFIG.contact.hours}
+          </p>
+          <p class="m-0">
+            <strong class="font-semibold text-white">{dict.footer.addressLabel}:</strong>{' '}
+            {`${SITE_CONFIG.contact.address.street}, ${SITE_CONFIG.contact.address.postalCode} ${SITE_CONFIG.contact.address.city} (${SITE_CONFIG.contact.address.region})`}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/15 py-6">
+      <nav aria-label={dict.footer.legalHeading}>
+        <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-1 p-0">
+          {legalLinks.map((link) => (
+            <li>
+              <a href={link.href} class={legalLinkClasses}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p class="mt-3 text-xs leading-relaxed text-stone-300">{dict.footer.noCookiesStatement}</p>
+      <p class="mt-2 text-xs text-stone-300">
+        {`© ${currentYear} ${SITE_CONFIG.legal.entityName} (${SITE_CONFIG.brandName}). ${dict.footer.copyrightSuffix}`}
+      </p>
+    </div>
+  </div>
+</footer>
