@@ -1,4 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
+import { withBase } from './src/i18n/routes';
+import { resolveBuildEnv } from './src/lib/build-env';
+
+const buildEnv = resolveBuildEnv();
+const previewHealthUrl = `http://localhost:4321${withBase('/es/', buildEnv.basePath)}`;
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -18,7 +23,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'pnpm preview --port 4321',
-    url: 'http://localhost:4321',
+    url: previewHealthUrl,
     reuseExistingServer: !process.env.CI,
   },
 });

@@ -7,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import { PRODUCTION_DOMAIN, resolveBuildEnv } from './src/lib/build-env.ts';
 import { satteriWrapTablesPlugin } from './src/lib/rehype-wrap-tables.ts';
+import { createSitemapSerializer } from './src/lib/sitemap.ts';
 
 const buildEnv = resolveBuildEnv();
 const rootDispatcherUrl = `${buildEnv.siteUrl}${buildEnv.basePath}`;
@@ -75,6 +76,10 @@ export default defineConfig({
         },
       },
       filter: (page) => page !== rootDispatcherUrl,
+      serialize: createSitemapSerializer({
+        siteUrl: buildEnv.siteUrl,
+        basePath: buildEnv.basePath,
+      }),
     }),
     conditionalCnameIntegration(buildEnv),
     satteriTableWrapIntegration(),
