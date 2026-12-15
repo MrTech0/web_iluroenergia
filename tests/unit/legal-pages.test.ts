@@ -110,13 +110,28 @@ function expectSingleH1AndMonotonicHeadings(html: string): void {
   }
 }
 
+function extractHeadingText(fragment: string): string {
+  let plain = '';
+  let insideTag = false;
+  for (const ch of fragment) {
+    if (ch === '<') {
+      insideTag = true;
+    } else if (ch === '>') {
+      insideTag = false;
+    } else if (!insideTag) {
+      plain += ch;
+    }
+  }
+  return plain.trim();
+}
+
 function expectUniqueLegalLandmarksAndSidebarOutline(
   html: string,
   opts: { pageKey: LegalPageKey; lang: Locale; expectedAsideLabel: string },
 ): void {
   const headingTextById = new Map<string, string>();
   for (const match of html.matchAll(/<h[1-6]\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h[1-6]>/g)) {
-    headingTextById.set(match[1]!, match[2]!.replace(/<[^>]+>/g, '').trim());
+    headingTextById.set(match[1]!, extractHeadingText(match[2]!));
   }
 
   const asideMatches = Array.from(html.matchAll(/<aside\b([^>]*)>([\s\S]*?)<\/aside>/g));

@@ -1,3 +1,6 @@
+overrides:
+  'css-what': '>=8.1.0'
+
 minimumReleaseAgeExclude:
   - '@oxfmt/binding-android-arm-eabi@0.83.0'
   - '@oxfmt/binding-android-arm64@0.83.0'
@@ -19,3 +22,5 @@ minimumReleaseAgeExclude:
   - '@oxfmt/binding-win32-ia32-msvc@0.83.0'
   - '@oxfmt/binding-win32-x64-msvc@0.83.0'
   - oxfmt@0.83.0
+  - astro@7.5.2
+  - lucide-react@1.92.0
