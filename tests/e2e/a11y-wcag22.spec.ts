@@ -48,6 +48,10 @@ async function runAxeScan(page: Page): Promise<void> {
   expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
 }
 
+async function waitForIslandsHydrated(page: Page): Promise<void> {
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+}
+
 async function assertFocusedElementNotObscuredByHeader(page: Page): Promise<{
   tag: string;
   outsideHeader: boolean;
@@ -182,6 +186,7 @@ test.describe('WCAG 2.2 AA accessibility, reflow, keyboard, and motion complianc
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(route('/es/'));
+    await waitForIslandsHydrated(page);
 
     // First Tab lands on SkipLink and reveals it
     await page.keyboard.press('Tab');
@@ -221,6 +226,7 @@ test.describe('WCAG 2.2 AA accessibility, reflow, keyboard, and motion complianc
 
     // Keyboard interaction on ContactRouter (/es/contacto/)
     await page.goto(route('/es/contacto/'));
+    await waitForIslandsHydrated(page);
     const particularBtn = page.getByRole('button', { name: 'Particular / Hogar' });
     await particularBtn.focus();
     await assertFocusedElementNotObscuredByHeader(page);
@@ -230,6 +236,7 @@ test.describe('WCAG 2.2 AA accessibility, reflow, keyboard, and motion complianc
 
     // Keyboard interaction on WikiFilter (/es/wiki/)
     await page.goto(route('/es/wiki/'));
+    await waitForIslandsHydrated(page);
     const pymesBtn = page.getByRole('button', { name: 'PYMES' });
     await pymesBtn.focus();
     await assertFocusedElementNotObscuredByHeader(page);
@@ -278,6 +285,7 @@ test.describe('WCAG 2.2 AA accessibility, reflow, keyboard, and motion complianc
     // Mobile 375x667: primary/mobile buttons >= 44px height & MobileNavSheet Escape focus return
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto(route('/es/'));
+    await waitForIslandsHydrated(page);
 
     const mobileUndersized = await page.evaluate(() => {
       const nodes = Array.from(

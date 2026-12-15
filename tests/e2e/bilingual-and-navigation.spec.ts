@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { SITE_CONFIG } from '../../src/config/site';
 import { LANG_STORAGE_KEY } from '../../src/i18n/detect-language';
 import { withBase } from '../../src/i18n/routes';
@@ -7,6 +7,10 @@ import { buildSitemapHreflangLookup } from '../../src/lib/sitemap';
 
 const buildEnv = resolveBuildEnv();
 const route = (path: string): string => withBase(path, buildEnv.basePath);
+
+async function waitForIslandsHydrated(page: Page): Promise<void> {
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+}
 
 test.describe('Bilingual routing, LanguageSwitcher, interactive islands, and technical endpoints', () => {
   test('Root / auto-detects ca-ES -> /ca/, es-ES -> /es/, and en-US fallback -> /es/', async ({
@@ -35,6 +39,7 @@ test.describe('Bilingual routing, LanguageSwitcher, interactive islands, and tec
     const page = await context.newPage();
 
     await page.goto(route('/ca/serveis/bateries-condensadors/'));
+    await waitForIslandsHydrated(page);
     const switchToEs = page.locator('header nav a[lang="es"]').first();
     await expect(switchToEs).toBeVisible();
     await switchToEs.click();
@@ -77,6 +82,7 @@ test.describe('Bilingual routing, LanguageSwitcher, interactive islands, and tec
   }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto(route('/es/contacto/'));
+    await waitForIslandsHydrated(page);
 
     const whatsappLink = page.getByRole('link', { name: /Abrir WhatsApp con mensaje listo/i });
     const mailtoLink = page.getByRole('link', { name: /Abrir correo electrónico/i });
@@ -109,6 +115,7 @@ test.describe('Bilingual routing, LanguageSwitcher, interactive islands, and tec
 
   test('WikiFilter filters articles by audience/category and resets cleanly', async ({ page }) => {
     await page.goto(route('/es/wiki/'));
+    await waitForIslandsHydrated(page);
 
     const articleListItems = page.locator('main ul li article');
     await expect(articleListItems).toHaveCount(6);
