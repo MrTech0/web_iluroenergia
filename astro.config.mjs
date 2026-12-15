@@ -6,6 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import { PRODUCTION_DOMAIN, resolveBuildEnv } from './src/lib/build-env.ts';
+import { satteriWrapTablesPlugin } from './src/lib/rehype-wrap-tables.ts';
 
 const buildEnv = resolveBuildEnv();
 const rootDispatcherUrl = `${buildEnv.siteUrl}${buildEnv.basePath}`;
@@ -25,6 +26,27 @@ function conditionalCnameIntegration(env) {
         const outDir = fileURLToPath(dir);
         await writeFile(path.join(outDir, 'CNAME'), `${PRODUCTION_DOMAIN}\n`, 'utf8');
         logger.info(`Emitted dist/CNAME for ${PRODUCTION_DOMAIN}`);
+      },
+    },
+  };
+}
+
+/**
+ * Register the keyboard-accessible Markdown table wrapper plugin on Astro 7's Sätteri processor.
+ */
+function satteriTableWrapIntegration() {
+  return {
+    name: 'iluro-wrap-tables',
+    hooks: {
+      'astro:config:setup': ({ config }) => {
+        const processor = config.markdown?.processor;
+        if (
+          processor &&
+          processor.name === 'satteri' &&
+          Array.isArray(processor.options?.hastPlugins)
+        ) {
+          processor.options.hastPlugins.push(satteriWrapTablesPlugin);
+        }
       },
     },
   };
@@ -55,6 +77,7 @@ export default defineConfig({
       filter: (page) => page !== rootDispatcherUrl,
     }),
     conditionalCnameIntegration(buildEnv),
+    satteriTableWrapIntegration(),
   ],
   vite: {
     plugins: [tailwindcss()],

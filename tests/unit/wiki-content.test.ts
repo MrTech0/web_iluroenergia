@@ -8,6 +8,11 @@ import { loadRenderers } from 'astro:container';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getDictionary } from '../../src/i18n/locales';
 import { ROUTE_MAP, type Locale } from '../../src/i18n/routes';
+import {
+  rehypeWrapTables,
+  type HastElementNode,
+  type HastNode,
+} from '../../src/lib/rehype-wrap-tables';
 import { buildWikiAlternatesMap, checkWikiParity } from '../../src/lib/wiki';
 
 type AstroComponent = Parameters<AstroContainer['renderToString']>[0];
@@ -511,6 +516,64 @@ describe('Energy Wiki pages (/es/wiki/, /ca/wiki/, and [slug])', () => {
       for (const href of extractInternalLinks(caHtml)) {
         expect(href.startsWith('/web_iluroenergia/')).toBe(true);
       }
+
+      if (pair.esSlug === 'mercado-libre-vs-pvpc') {
+        expect(esHtml).toContain(
+          '<div class="iluro-table-wrap" tabindex="0" role="region" aria-label="Tabla comparativa 1"><table>',
+        );
+        expect(caHtml).toContain(
+          '<div class="iluro-table-wrap" tabindex="0" role="region" aria-label="Taula comparativa 1"><table>',
+        );
+      }
     }
+  });
+});
+
+describe('rehypeWrapTables plugin', () => {
+  function makeTableNode(): HastElementNode {
+    return {
+      type: 'element',
+      tagName: 'table',
+      properties: {},
+      children: [],
+    };
+  }
+
+  it('wraps multiple tables with unique localized aria-labels, role="region", and tabindex="0"', () => {
+    const transform = rehypeWrapTables();
+    const esTree: HastNode = {
+      type: 'root',
+      children: [makeTableNode(), { type: 'text', value: '\n' }, makeTableNode()],
+    };
+    transform(esTree, { history: ['src/content/wiki/es/mercado-libre-vs-pvpc.md'] });
+
+    const esFirst = esTree.children?.[0] as HastElementNode;
+    const esSecond = esTree.children?.[2] as HastElementNode;
+    expect(esFirst.tagName).toBe('div');
+    expect(esFirst.properties).toEqual({
+      className: ['iluro-table-wrap'],
+      tabIndex: 0,
+      role: 'region',
+      'aria-label': 'Tabla comparativa 1',
+    });
+    expect((esFirst.children[0] as HastElementNode).tagName).toBe('table');
+    expect(esSecond.properties?.['aria-label']).toBe('Tabla comparativa 2');
+
+    const caTree: HastNode = {
+      type: 'root',
+      children: [makeTableNode(), makeTableNode()],
+    };
+    transform(caTree, { history: ['src\\content\\wiki\\ca\\mercat-lliure-vs-pvpc.md'] });
+
+    const caFirst = caTree.children?.[0] as HastElementNode;
+    const caSecond = caTree.children?.[1] as HastElementNode;
+    expect(caFirst.properties?.['aria-label']).toBe('Taula comparativa 1');
+    expect(caSecond.properties?.['aria-label']).toBe('Taula comparativa 2');
+
+    // Idempotent if executed again on an already wrapped tree.
+    transform(caTree, { history: ['src/content/wiki/ca/mercat-lliure-vs-pvpc.md'] });
+    const caWrapped = caTree.children?.[0] as HastElementNode | undefined;
+    expect(caWrapped?.properties?.className).toEqual(['iluro-table-wrap']);
+    expect((caWrapped?.children[0] as HastElementNode | undefined)?.tagName).toBe('table');
   });
 });
