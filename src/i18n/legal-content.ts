@@ -55,7 +55,7 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
           term: 'Teléfonos de contacto',
           value: `${SITE_CONFIG.contact.landline} (fijo) · ${SITE_CONFIG.contact.whatsappDisplay} (WhatsApp)`,
         },
-        { term: 'Horario de atención', value: SITE_CONFIG.contact.hours },
+        { term: 'Horario de atención', value: SITE_CONFIG.contact.hoursDisplay.es },
         { term: 'Sitio web oficial', value: SITE_CONFIG.canonicalOrigin },
       ],
       sections: [
@@ -240,7 +240,7 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
           term: 'Teléfono y WhatsApp',
           value: `${SITE_CONFIG.contact.landline} · ${SITE_CONFIG.contact.whatsappDisplay}`,
         },
-        { term: 'Horario de atención', value: SITE_CONFIG.contact.hours },
+        { term: 'Horario de atención', value: SITE_CONFIG.contact.hoursDisplay.es },
       ],
       sections: [
         {
@@ -269,7 +269,7 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
           id: 'contacto-barreras',
           title: '3. Comunicación de barreras y solicitud de información accesible',
           paragraphs: [
-            `Si encuentras cualquier dificultad para acceder a una guía, factura orientativa o canal de contacto, o prefieres que te facilitemos cualquier información en formato alternativo, contáctanos directamente en ${SITE_CONFIG.contact.email}, en el teléfono fijo ${SITE_CONFIG.contact.landline} o por WhatsApp en ${SITE_CONFIG.contact.whatsappDisplay} (de ${SITE_CONFIG.contact.hours}).`,
+            `Si encuentras cualquier dificultad para acceder a una guía, factura orientativa o canal de contacto, o prefieres que te facilitemos cualquier información en formato alternativo, contáctanos directamente en ${SITE_CONFIG.contact.email}, en el teléfono fijo ${SITE_CONFIG.contact.landline} o por WhatsApp en ${SITE_CONFIG.contact.whatsappDisplay} (${SITE_CONFIG.contact.hoursDisplay.es}).`,
             'Cada aviso recibido se revisa de forma prioritaria para corregir la barrera y ofrecerte asistencia directa sin esperas.',
           ],
         },
@@ -303,7 +303,7 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
           term: 'Telèfons de contacte',
           value: `${SITE_CONFIG.contact.landline} (fix) · ${SITE_CONFIG.contact.whatsappDisplay} (WhatsApp)`,
         },
-        { term: 'Horari d’atenció', value: SITE_CONFIG.contact.hours },
+        { term: 'Horari d’atenció', value: SITE_CONFIG.contact.hoursDisplay.ca },
         { term: 'Lloc web oficial', value: SITE_CONFIG.canonicalOrigin },
       ],
       sections: [
@@ -488,7 +488,7 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
           term: 'Telèfon i WhatsApp',
           value: `${SITE_CONFIG.contact.landline} · ${SITE_CONFIG.contact.whatsappDisplay}`,
         },
-        { term: 'Horari d’atenció', value: SITE_CONFIG.contact.hours },
+        { term: 'Horari d’atenció', value: SITE_CONFIG.contact.hoursDisplay.ca },
       ],
       sections: [
         {
@@ -517,7 +517,7 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
           id: 'contacte-barreres',
           title: '3. Comunicació de barreres i sol·licitud d’informació accessible',
           paragraphs: [
-            `Si trobes qualsevol dificultat per accedir a una guia, factura orientativa o canal de contacte, o prefereixes que et facilitem qualsevol informació en format alternatiu, contacta’ns directament a ${SITE_CONFIG.contact.email}, al telèfon fix ${SITE_CONFIG.contact.landline} o per WhatsApp al ${SITE_CONFIG.contact.whatsappDisplay} (de ${SITE_CONFIG.contact.hours}).`,
+            `Si trobes qualsevol dificultat per accedir a una guia, factura orientativa o canal de contacte, o prefereixes que et facilitem qualsevol informació en format alternatiu, contacta’ns directament a ${SITE_CONFIG.contact.email}, al telèfon fix ${SITE_CONFIG.contact.landline} o per WhatsApp al ${SITE_CONFIG.contact.whatsappDisplay} (${SITE_CONFIG.contact.hoursDisplay.ca}).`,
             'Cada avís rebut es revisa de manera prioritària per corregir la barrera i oferir-te assistència directa sense esperes.',
           ],
         },

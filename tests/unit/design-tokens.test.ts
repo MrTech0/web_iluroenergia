@@ -123,6 +123,10 @@ describe('SITE_CONFIG confirmed business and contact constants', () => {
     expect(SITE_CONFIG.contact.landline).toBe('93 742 40 91');
     expect(SITE_CONFIG.contact.landlineHref).toBe('+34937424091');
     expect(SITE_CONFIG.contact.hours).toBe('08:00–14:00');
+    expect(SITE_CONFIG.contact.hoursDisplay).toEqual({
+      es: '08:00–14:00 (de lunes a viernes)',
+      ca: '08:00–14:00 (de dilluns a divendres)',
+    });
     expect(SITE_CONFIG.contact.address).toEqual({
       street: "Carrer d'Esteve Albert, 5",
       postalCode: '08304',
@@ -131,8 +135,8 @@ describe('SITE_CONFIG confirmed business and contact constants', () => {
       countryCode: 'ES',
     });
     expect(SITE_CONFIG.legal.entityName).toBe('Iluro Energía S.L.');
-    expect(SITE_CONFIG.legal.nifPending).toBe(true);
-    expect(SITE_CONFIG.legal.nifValue).toBe('[NIF/CIF PENDIENTE DE CONFIRMACIÓN]');
+    expect(SITE_CONFIG.legal.nifPending).toBe(false);
+    expect(SITE_CONFIG.legal.nifValue).toBe('B02941060');
     expect(SITE_CONFIG.legal.registryPending).toBe(true);
     expect(SITE_CONFIG.legal.registryValue).toBe('[DATOS REGISTRO MERCANTIL PENDIENTES]');
     expect(SITE_CONFIG.features.testimonialsEnabled).toBe(false);

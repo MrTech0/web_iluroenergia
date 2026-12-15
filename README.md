@@ -54,10 +54,10 @@ pnpm build; pnpm test:e2e
 
 Antes de activar el dominio en producción, confirmar y actualizar [`src/config/site.ts`](src/config/site.ts):
 
-- [ ] **NIF / CIF definitivo:** sustituir `legal.nifValue` y cambiar `legal.nifPending` a `false`.
+- [x] **NIF / CIF definitivo:** confirmado `B02941060` (`legal.nifValue = 'B02941060'`, `legal.nifPending = false`).
 - [ ] **Datos del Registro Mercantil:** sustituir `legal.registryValue` y cambiar `legal.registryPending` a `false`.
-- [ ] **Teléfono fijo y horario:** confirmar que el teléfono fijo `93 742 40 91` (`+34937424091`) y la atención telefónica de **lunes a viernes (`08:00–14:00`)** siguen vigentes. Si cambian los días de la semana (p. ej. fuera de lunes–viernes), actualizar también [`src/lib/llms.ts`](src/lib/llms.ts) y [`src/lib/schema.ts`](src/lib/schema.ts).
-- [ ] **Canal WhatsApp y correo:** verificar `info@iluroenergia.com` y `+34 665 29 10 75`.
+- [x] **Teléfono fijo y horario:** confirmados `93 742 40 91` (`+34937424091`) y atención **de lunes a viernes (`08:00–14:00`)** en `SITE_CONFIG`, `llms.ts` y `schema.ts`.
+- [x] **Canal WhatsApp y correo:** verificados `info@iluroenergia.com` y `+34 665 29 10 75`.
 
 ---
 

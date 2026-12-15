@@ -267,7 +267,7 @@ describe('Legal & accessibility pages (/es/* and /ca/*)', () => {
   );
 
   it.each(['es', 'ca'] as const)(
-    'Aviso Legal (%s) shows SITE_CONFIG entity details, LSSI-CE pending markers without fake NIFs, and Wiki informational disclaimer',
+    'Aviso Legal (%s) shows SITE_CONFIG entity details, confirmed CIF B02941060, pending Registry marker, and Wiki informational disclaimer',
     async (lang) => {
       process.env.SITE_URL = PROD_ENV.siteUrl;
       process.env.BASE_PATH = PROD_ENV.basePath;
@@ -278,18 +278,17 @@ describe('Legal & accessibility pages (/es/* and /ca/*)', () => {
 
       expect(html).toContain('LSSI-CE');
       expect(html).toContain(SITE_CONFIG.legal.entityName);
-      expect(html).toContain(SITE_CONFIG.legal.nifValue);
+      expect(html).toContain('B02941060');
       expect(html).toContain(SITE_CONFIG.legal.registryValue);
       expect(html).toContain(dict.legalPages.pendingNotice);
       expect(html).toContain(SITE_CONFIG.contact.email);
       expect(html).toContain(SITE_CONFIG.contact.address.street);
       expect(html).toContain('Wiki');
-      expect(html).not.toMatch(/\bB\d{8}\b/);
     },
   );
 
   it.each(['es', 'ca'] as const)(
-    'Privacidad (%s) covers RGPD/LOPDGDD, CUPS bill data, WhatsApp notice, technical collaborators, ARSOPL rights, and AEPD',
+    'Privacidad (%s) covers RGPD/LOPDGDD, confirmed CIF B02941060 without pending banner, CUPS bill data, WhatsApp notice, technical collaborators, ARSOPL rights, and AEPD',
     async (lang) => {
       process.env.SITE_URL = PROD_ENV.siteUrl;
       process.env.BASE_PATH = PROD_ENV.basePath;
@@ -301,8 +300,8 @@ describe('Legal & accessibility pages (/es/* and /ca/*)', () => {
       );
 
       expect(html).toContain(SITE_CONFIG.legal.entityName);
-      expect(html).toContain(SITE_CONFIG.legal.nifValue);
-      expect(html).toContain(dict.legalPages.pendingNotice);
+      expect(html).toContain('B02941060');
+      expect(html).not.toContain(dict.legalPages.pendingNotice);
       expect(html).toContain('RGPD');
       expect(html).toContain('LOPDGDD');
       expect(html).toContain('CUPS');
@@ -357,7 +356,7 @@ describe('Legal & accessibility pages (/es/* and /ca/*)', () => {
       expect(html).toContain(`mailto:${SITE_CONFIG.contact.email}`);
       expect(html).toContain(buildTelHref());
       expect(html).toContain(SITE_CONFIG.contact.whatsappDisplay);
-      expect(html).toContain(SITE_CONFIG.contact.hours);
+      expect(html).toContain(SITE_CONFIG.contact.hoursDisplay[lang]);
     },
   );
 });

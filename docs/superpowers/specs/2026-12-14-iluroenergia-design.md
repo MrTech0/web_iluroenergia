@@ -334,10 +334,9 @@ Para mantener la transparencia y no inventar datos legales o de contacto:
 - **Confirmados ya por el cliente:**
   - **Correo electrónico:** `info@iluroenergia.com`
   - **WhatsApp comercial:** `+34 665 29 10 75` (`https://wa.me/34665291075`)
-  - **Horario de atención al cliente:** `08:00–14:00`
-- **Constantes de la web pública anterior (pendientes de confirmación final si siguen vigentes):**
-  - Teléfono fijo `93 742 40 91` y dirección `Carrer d'Esteve Albert, 5, 08304 Mataró (Barcelona)`.
+  - **Teléfono fijo:** `93 742 40 91`
+  - **Horario de atención al cliente:** `08:00–14:00` de lunes a viernes
+  - **CIF:** `B02941060` (`Iluro Energía S.L.`, domicilio `Carrer d'Esteve Albert, 5, 08304 Mataró, Barcelona`)
 - **Pendientes antes del despliegue definitivo en producción (`www.iluroenergia.com`):**
-  1. **Confirmar días del horario `08:00–14:00`** (p. ej. lunes a viernes) y si mantenemos visible el teléfono fijo `93 742 40 91` junto al WhatsApp `+34 665 29 10 75`.
-  2. **Datos legales obligatorios (LSSI-CE y RGPD):** Razón social exacta (p. ej. *Iluro Energía S.L.*), **NIF/CIF**, datos de inscripción en el **Registro Mercantil**, y validación final de los textos de Aviso Legal, Privacidad (incluyendo uso de WhatsApp y comunicación a colaboradores técnicos) y Cookies por gestoría/asesoría legal del cliente antes de publicar.
-  3. **Cuenta/repositorio de GitHub** donde se activará GitHub Pages y ejecución del cambio de registros DNS en el proveedor del dominio.
+  1. **Datos de inscripción en el Registro Mercantil** (y validación final de los textos de Aviso Legal, Privacidad y Cookies por gestoría/asesoría legal del cliente antes de publicar).
+  2. **Cuenta/repositorio de GitHub** donde se activará GitHub Pages y ejecución del cambio de registros DNS en el proveedor del dominio.

@@ -303,7 +303,7 @@ const organizationSchema = buildOrganizationSchema('es', env.siteUrl, env.basePa
 
         <p class="mt-4 text-sm text-ink-muted">
           <strong class="font-semibold text-ink">{dict.common.hoursPrefix}</strong>{' '}
-          {`${SITE_CONFIG.contact.hours} · ${SITE_CONFIG.contact.address.street}, ${SITE_CONFIG.contact.address.postalCode} ${SITE_CONFIG.contact.address.city} (${SITE_CONFIG.contact.address.region})`}
+          {`${SITE_CONFIG.contact.hoursDisplay.es} · ${SITE_CONFIG.contact.address.street}, ${SITE_CONFIG.contact.address.postalCode} ${SITE_CONFIG.contact.address.city} (${SITE_CONFIG.contact.address.region})`}
         </p>
         <p class="mt-2 text-xs text-ink-muted">
           {dict.directContactBanner.privacyNote}{' '}

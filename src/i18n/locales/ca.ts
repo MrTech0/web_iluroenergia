@@ -226,7 +226,7 @@ export const ca: SiteDictionary = {
         number: '01',
         title: 'Ens envies la factura',
         detail:
-          'Envia’ns una foto o PDF per WhatsApp o correu electrònic, o truca’ns directament en horari de 08:00 a 14:00.',
+          'Envia’ns una foto o PDF per WhatsApp o correu electrònic, o truca’ns directament de dilluns a divendres en horari de 08:00 a 14:00.',
       },
       {
         number: '02',
@@ -324,7 +324,7 @@ export const ca: SiteDictionary = {
   directContactBanner: {
     heading: 'Prefereixes que revisem la teva factura o cas sense compromís?',
     description:
-      'Tria el teu perfil i el motiu de consulta per obrir WhatsApp o correu amb el missatge preparat, o truca’ns directament en horari de 08:00 a 14:00.',
+      'Tria el teu perfil i el motiu de consulta per obrir WhatsApp o correu amb el missatge preparat, o truca’ns directament de dilluns a divendres en horari de 08:00 a 14:00.',
     privacyNote: 'En contactar-nos tractem les teves dades únicament per atendre la teva consulta.',
     privacyLinkLabel: 'Consultar política de privacitat',
   },

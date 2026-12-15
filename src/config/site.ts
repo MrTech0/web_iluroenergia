@@ -13,6 +13,10 @@ export const SITE_CONFIG = {
     landline: '93 742 40 91',
     landlineHref: '+34937424091',
     hours: '08:00–14:00',
+    hoursDisplay: {
+      es: '08:00–14:00 (de lunes a viernes)',
+      ca: '08:00–14:00 (de dilluns a divendres)',
+    },
     address: {
       street: "Carrer d'Esteve Albert, 5",
       postalCode: '08304',
@@ -23,8 +27,8 @@ export const SITE_CONFIG = {
   },
   legal: {
     entityName: 'Iluro Energía S.L.',
-    nifPending: true,
-    nifValue: '[NIF/CIF PENDIENTE DE CONFIRMACIÓN]',
+    nifPending: false,
+    nifValue: 'B02941060',
     registryPending: true,
     registryValue: '[DATOS REGISTRO MERCANTIL PENDIENTES]',
   },

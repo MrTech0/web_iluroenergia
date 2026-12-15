@@ -127,7 +127,7 @@ function renderCollaboratorsLines(siteUrl: string, basePath: string): string[] {
 }
 
 function renderContactLines(siteUrl: string, basePath: string): string[] {
-  const { address, email, hours, landline, whatsappDisplay } = SITE_CONFIG.contact;
+  const { address, email, hoursDisplay, landline, whatsappDisplay } = SITE_CONFIG.contact;
   return [
     '## Contacto',
     '',
@@ -135,7 +135,7 @@ function renderContactLines(siteUrl: string, basePath: string): string[] {
     `- WhatsApp: ${whatsappDisplay}`,
     `- Teléfono fijo: ${landline}`,
     `- Correo electrónico: ${email}`,
-    `- Horario de atención: ${hours} (lunes a viernes)`,
+    `- Horario de atención: ${hoursDisplay.es}`,
     `- Contacto (ES): ${buildPageUrl(siteUrl, 'contact', 'es', basePath)}`,
     `- Contacte (CA): ${buildPageUrl(siteUrl, 'contact', 'ca', basePath)}`,
     `- Aviso legal (ES) / Avís legal (CA): ${buildPageUrl(siteUrl, 'legal', 'es', basePath)} | ${buildPageUrl(siteUrl, 'legal', 'ca', basePath)}`,

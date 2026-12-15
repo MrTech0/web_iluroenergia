@@ -194,7 +194,7 @@ export function ContactRouter({
               <Clock aria-hidden="true" className="size-4 shrink-0 text-ink" />
               <span>
                 <strong className="font-semibold text-ink">{copy.hoursLabel}:</strong>{' '}
-                {SITE_CONFIG.contact.hours} · {SITE_CONFIG.contact.email} ·{' '}
+                {SITE_CONFIG.contact.hoursDisplay[lang]} · {SITE_CONFIG.contact.email} ·{' '}
                 {SITE_CONFIG.contact.whatsappDisplay}
               </span>
             </p>
