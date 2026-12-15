@@ -29,8 +29,13 @@ export const SITE_CONFIG = {
     entityName: 'Iluro Energía S.L.',
     nifPending: false,
     nifValue: 'B02941060',
-    registryPending: true,
-    registryValue: '[DATOS REGISTRO MERCANTIL PENDIENTES]',
+    registryPending: false,
+    registryValue:
+      'Inscrita en el Registro Mercantil de Barcelona, Tomo 47623, Folio 53, Sección 8ª, Hoja B-557407, Inscripción 1ª',
+    registryDisplay: {
+      es: 'Inscrita en el Registro Mercantil de Barcelona, Tomo 47623, Folio 53, Sección 8ª, Hoja B-557407, Inscripción 1ª',
+      ca: 'Inscrita al Registre Mercantil de Barcelona, Tom 47623, Foli 53, Secció 8a, Full B-557407, Inscripció 1a',
+    },
   },
   features: {
     testimonialsEnabled: false,

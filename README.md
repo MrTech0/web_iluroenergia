@@ -55,7 +55,7 @@ pnpm build; pnpm test:e2e
 Antes de activar el dominio en producción, confirmar y actualizar [`src/config/site.ts`](src/config/site.ts):
 
 - [x] **NIF / CIF definitivo:** confirmado `B02941060` (`legal.nifValue = 'B02941060'`, `legal.nifPending = false`).
-- [ ] **Datos del Registro Mercantil:** sustituir `legal.registryValue` y cambiar `legal.registryPending` a `false`.
+- [x] **Datos del Registro Mercantil:** confirmados (`Registro Mercantil de Barcelona, Tomo 47623, Folio 53, Sección 8ª, Hoja B-557407, Inscripción 1ª`, `legal.registryPending = false`).
 - [x] **Teléfono fijo y horario:** confirmados `93 742 40 91` (`+34937424091`) y atención **de lunes a viernes (`08:00–14:00`)** en `SITE_CONFIG`, `llms.ts` y `schema.ts`.
 - [x] **Canal WhatsApp y correo:** verificados `info@iluroenergia.com` y `+34 665 29 10 75`.
 

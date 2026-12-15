@@ -137,8 +137,14 @@ describe('SITE_CONFIG confirmed business and contact constants', () => {
     expect(SITE_CONFIG.legal.entityName).toBe('Iluro Energía S.L.');
     expect(SITE_CONFIG.legal.nifPending).toBe(false);
     expect(SITE_CONFIG.legal.nifValue).toBe('B02941060');
-    expect(SITE_CONFIG.legal.registryPending).toBe(true);
-    expect(SITE_CONFIG.legal.registryValue).toBe('[DATOS REGISTRO MERCANTIL PENDIENTES]');
+    expect(SITE_CONFIG.legal.registryPending).toBe(false);
+    expect(SITE_CONFIG.legal.registryValue).toBe(
+      'Inscrita en el Registro Mercantil de Barcelona, Tomo 47623, Folio 53, Sección 8ª, Hoja B-557407, Inscripción 1ª',
+    );
+    expect(SITE_CONFIG.legal.registryDisplay).toEqual({
+      es: 'Inscrita en el Registro Mercantil de Barcelona, Tomo 47623, Folio 53, Sección 8ª, Hoja B-557407, Inscripción 1ª',
+      ca: 'Inscrita al Registre Mercantil de Barcelona, Tom 47623, Foli 53, Secció 8a, Full B-557407, Inscripció 1a',
+    });
     expect(SITE_CONFIG.features.testimonialsEnabled).toBe(false);
   });
 });

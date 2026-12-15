@@ -337,6 +337,7 @@ Para mantener la transparencia y no inventar datos legales o de contacto:
   - **Teléfono fijo:** `93 742 40 91`
   - **Horario de atención al cliente:** `08:00–14:00` de lunes a viernes
   - **CIF:** `B02941060` (`Iluro Energía S.L.`, domicilio `Carrer d'Esteve Albert, 5, 08304 Mataró, Barcelona`)
+  - **Registro Mercantil:** `Inscrita en el Registro Mercantil de Barcelona, Tomo 47623, Folio 53, Sección 8ª, Hoja B-557407, Inscripción 1ª`
 - **Pendientes antes del despliegue definitivo en producción (`www.iluroenergia.com`):**
-  1. **Datos de inscripción en el Registro Mercantil** (y validación final de los textos de Aviso Legal, Privacidad y Cookies por gestoría/asesoría legal del cliente antes de publicar).
+  1. **Revisión legal final opcional:** validar los textos de Aviso Legal, Privacidad y Cookies con gestoría/asesoría legal antes de publicar.
   2. **Cuenta/repositorio de GitHub** donde se activará GitHub Pages y ejecución del cambio de registros DNS en el proveedor del dominio.

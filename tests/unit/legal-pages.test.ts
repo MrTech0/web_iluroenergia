@@ -267,7 +267,7 @@ describe('Legal & accessibility pages (/es/* and /ca/*)', () => {
   );
 
   it.each(['es', 'ca'] as const)(
-    'Aviso Legal (%s) shows SITE_CONFIG entity details, confirmed CIF B02941060, pending Registry marker, and Wiki informational disclaimer',
+    'Aviso Legal (%s) shows SITE_CONFIG entity details, confirmed CIF B02941060, confirmed Registry details without pending banner, and Wiki informational disclaimer',
     async (lang) => {
       process.env.SITE_URL = PROD_ENV.siteUrl;
       process.env.BASE_PATH = PROD_ENV.basePath;
@@ -279,8 +279,8 @@ describe('Legal & accessibility pages (/es/* and /ca/*)', () => {
       expect(html).toContain('LSSI-CE');
       expect(html).toContain(SITE_CONFIG.legal.entityName);
       expect(html).toContain('B02941060');
-      expect(html).toContain(SITE_CONFIG.legal.registryValue);
-      expect(html).toContain(dict.legalPages.pendingNotice);
+      expect(html).toContain(SITE_CONFIG.legal.registryDisplay[lang]);
+      expect(html).not.toContain(dict.legalPages.pendingNotice);
       expect(html).toContain(SITE_CONFIG.contact.email);
       expect(html).toContain(SITE_CONFIG.contact.address.street);
       expect(html).toContain('Wiki');

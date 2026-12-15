@@ -46,7 +46,7 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
         },
         {
           term: 'Datos registrales',
-          value: SITE_CONFIG.legal.registryValue,
+          value: SITE_CONFIG.legal.registryDisplay.es,
           pending: SITE_CONFIG.legal.registryPending,
         },
         { term: 'Domicilio social', value: FULL_ADDRESS },
@@ -294,7 +294,7 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
         },
         {
           term: 'Dades registrals',
-          value: SITE_CONFIG.legal.registryValue,
+          value: SITE_CONFIG.legal.registryDisplay.ca,
           pending: SITE_CONFIG.legal.registryPending,
         },
         { term: 'Domicili social', value: FULL_ADDRESS_CA },
