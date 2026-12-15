@@ -1,0 +1,385 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { FaqAccordion } from '@/components/islands/FaqAccordion';
+import BreadcrumbNav from '@/components/layout/BreadcrumbNav.astro';
+import DirectContactBanner from '@/components/sections/DirectContactBanner.astro';
+import { getDictionary } from '@/i18n/locales';
+import { getAlternatePath, getLocalizedPath, ROUTE_MAP, type Locale } from '@/i18n/routes';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { resolveBuildEnv, type BuildEnv } from '@/lib/build-env';
+import type { ContactProfile, ContactTopic } from '@/lib/contact-links';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema } from '@/lib/schema';
+import { getWikiArticlePath } from '@/lib/wiki';
+
+export interface WikiHeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+export interface Props {
+  entry: CollectionEntry<'wiki'>;
+  headings: readonly WikiHeadingItem[];
+  wikiAlternates?: Record<string, Record<Locale, string>>;
+  buildEnv?: BuildEnv;
+}
+
+const { entry, headings, wikiAlternates, buildEnv } = Astro.props;
+const { data } = entry;
+const lang = data.lang;
+
+const env = buildEnv ?? resolveBuildEnv();
+const dict = getDictionary(lang);
+
+const homeHref = getLocalizedPath('home', lang, env.basePath);
+const wikiHref = getLocalizedPath('wiki', lang, env.basePath);
+const articleHref = getWikiArticlePath(lang, data.slug, env.basePath);
+const canonicalPath = getWikiArticlePath(lang, data.slug, '/');
+
+const resolvedAlternates = wikiAlternates ?? {
+  [data.translationKey]: {
+    es: lang === 'es' ? canonicalPath : ROUTE_MAP.wiki.es,
+    ca: lang === 'ca' ? canonicalPath : ROUTE_MAP.wiki.ca,
+  },
+};
+
+const alternatePaths = {
+  es: getAlternatePath(canonicalPath, 'es', '/', resolvedAlternates),
+  ca: getAlternatePath(canonicalPath, 'ca', '/', resolvedAlternates),
+};
+
+const cleanSiteUrl = env.siteUrl.trim().replace(/\/+$/g, '');
+const schemas = [
+  buildArticleSchema({
+    lang,
+    title: data.title,
+    description: data.description,
+    url: `${cleanSiteUrl}${articleHref}`,
+    publishedAt: data.publishedAt,
+    updatedAt: data.updatedAt,
+  }),
+  buildFaqSchema(data.faqs),
+  buildBreadcrumbSchema([
+    { name: dict.common.homeBreadcrumbLabel, url: `${cleanSiteUrl}${homeHref}` },
+    { name: dict.nav.wiki, url: `${cleanSiteUrl}${wikiHref}` },
+    { name: data.title, url: `${cleanSiteUrl}${articleHref}` },
+  ]),
+];
+
+const breadcrumbs = [
+  { label: dict.common.homeBreadcrumbLabel, href: homeHref },
+  { label: dict.nav.wiki, href: wikiHref },
+  { label: data.title, href: articleHref, current: true },
+] as const;
+
+const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const summaryHeadingId = `wiki-summary-${data.slug}`;
+const tocHeadingId = `wiki-toc-${data.slug}`;
+const tocTitle = lang === 'ca' ? 'Índex de la guia' : 'Índice de la guía';
+const contactSectionId = lang === 'ca' ? 'contacte-directe' : 'contacto-directo';
+
+const faqItems = data.faqs.map((faq, index) => ({
+  id: `${data.slug}-faq-${index + 1}`,
+  question: faq.question,
+  answer: faq.answer,
+}));
+
+const defaultProfile: ContactProfile =
+  data.audience === 'particulares'
+    ? 'particular'
+    : data.category === 'reactiva'
+      ? 'pyme'
+      : data.category === 'solar'
+        ? 'particular'
+        : 'pyme';
+
+const defaultTopic: ContactTopic =
+  data.category === 'reactiva'
+    ? 'reactiva'
+    : data.category === 'solar'
+      ? 'fotovoltaica'
+      : 'factura';
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${data.title} | ${dict.brandTagline}`}
+  description={data.description}
+  canonicalPath={canonicalPath}
+  alternatePaths={alternatePaths}
+  wikiAlternates={resolvedAlternates}
+  schemas={schemas}
+  ogType="article"
+  buildEnv={env}
+>
+  <section class="border-b border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <BreadcrumbNav label={dict.common.breadcrumbLabel} items={breadcrumbs} />
+
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center rounded-full border border-brand-ink/25 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
+            {dict.wikiPage.filter.categories[data.category]}
+          </span>
+          <span class="inline-flex items-center rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-semibold text-ink">
+            {dict.wikiPage.filter.audiences[data.audience]}
+          </span>
+          <span class="inline-flex items-center rounded-full border border-border bg-bg px-3 py-1 text-xs font-medium text-ink-muted">
+            {`${data.readingTimeMinutes} ${dict.wikiPage.article.readingTimeUnit}`}
+          </span>
+        </div>
+
+        <h1 class="mt-4 font-display text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          {data.title}
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">{data.description}</p>
+
+        <dl class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-4 text-sm text-ink-muted">
+          <div class="flex items-center gap-1.5">
+            <dt class="font-semibold text-ink">{dict.wikiPage.article.publishedLabel}</dt>
+            <dd class="m-0">
+              <time datetime={data.publishedAt}>{data.publishedAt}</time>
+            </dd>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <dt class="font-semibold text-ink">{dict.wikiPage.article.updatedLabel}</dt>
+            <dd class="m-0">
+              <time datetime={data.updatedAt}>{data.updatedAt}</time>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-bg py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-start gap-8 lg:grid-cols-12">
+        <article class="min-w-0 lg:col-span-8">
+          <div
+            aria-labelledby={summaryHeadingId}
+            class="rounded-2xl border border-brand-ink/30 bg-brand-soft p-6 sm:p-8"
+          >
+            <h2
+              id={summaryHeadingId}
+              class="m-0 font-display text-xl leading-snug font-bold text-ink sm:text-2xl"
+            >
+              {dict.wikiPage.article.summaryHeading}
+            </h2>
+            <ul class="mt-4 mb-0 flex list-disc flex-col gap-2.5 pl-5 text-base leading-relaxed text-ink">
+              {data.keyTakeaways.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="iluro-prose mt-8 min-w-0 rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-8">
+            <slot />
+          </div>
+
+          <div class="mt-8">
+            <a
+              href={wikiHref}
+              class="inline-flex min-h-11 min-w-11 items-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+            >
+              {dict.wikiPage.article.backToWikiLabel}
+            </a>
+          </div>
+        </article>
+
+        <aside
+          aria-labelledby={tocHeadingId}
+          class="min-w-0 rounded-2xl border border-border bg-surface p-6 shadow-xs lg:sticky lg:top-24 lg:col-span-4"
+        >
+          <h2 id={tocHeadingId} class="m-0 font-display text-lg leading-snug font-bold text-ink">
+            {tocTitle}
+          </h2>
+
+          {tocHeadings.length > 0 && (
+            <ol class="mt-4 mb-0 flex list-none flex-col gap-1.5 p-0 text-sm">
+              {tocHeadings.map((heading) => (
+                <li class={heading.depth === 3 ? 'pl-4' : ''}>
+                  <a
+                    href={`#${heading.slug}`}
+                    class="inline-flex min-h-11 items-center rounded-md px-2 py-1 font-medium text-ink-muted underline-offset-4 hover:bg-surface-subtle hover:text-ink hover:underline"
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          )}
+
+          <div class="mt-6 flex flex-col gap-2.5 border-t border-border pt-5">
+            <a
+              href={`#${contactSectionId}`}
+              class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-brand-ink/25 bg-brand px-4 py-2 text-center text-sm font-semibold text-ink transition-colors not-focus-visible:shadow-xs hover:bg-brand/90 motion-reduce:transition-none"
+            >
+              {dict.wikiPage.article.ctaButtonLabel}
+            </a>
+            <a
+              href={wikiHref}
+              class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-center text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+            >
+              {dict.wikiPage.article.backToWikiLabel}
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+          {dict.wikiPage.article.faqHeading}
+        </h2>
+      </div>
+
+      <div class="mt-8 max-w-4xl">
+        <FaqAccordion
+          client:load
+          items={faqItems}
+          defaultOpenId={faqItems[0]?.id}
+          headingLevel="h3"
+        />
+      </div>
+    </div>
+  </section>
+
+  <DirectContactBanner
+    lang={lang}
+    id={contactSectionId}
+    heading={dict.wikiPage.article.ctaHeading}
+    description={dict.wikiPage.article.ctaDescription}
+    defaultProfile={defaultProfile}
+    defaultTopic={defaultTopic}
+    buildEnv={env}
+  />
+</BaseLayout>
+
+<style>
+  .iluro-prose :global(> :first-child) {
+    margin-top: 0;
+  }
+
+  .iluro-prose :global(> :last-child) {
+    margin-bottom: 0;
+  }
+
+  .iluro-prose :global(h2) {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-top: 2.25rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .iluro-prose :global(h3) {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-top: 1.75rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .iluro-prose :global(p) {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-ink-muted);
+    margin-block: 1rem;
+  }
+
+  .iluro-prose :global(ul),
+  .iluro-prose :global(ol) {
+    margin-block: 1rem;
+    padding-left: 1.35rem;
+    color: var(--color-ink-muted);
+    line-height: 1.65;
+  }
+
+  .iluro-prose :global(ul) {
+    list-style-type: disc;
+  }
+
+  .iluro-prose :global(ol) {
+    list-style-type: decimal;
+  }
+
+  .iluro-prose :global(li + li) {
+    margin-top: 0.5rem;
+  }
+
+  .iluro-prose :global(strong) {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .iluro-prose :global(a) {
+    font-weight: 600;
+    color: var(--color-brand-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .iluro-prose :global(a:hover) {
+    color: var(--color-ink);
+  }
+
+  .iluro-prose :global(code) {
+    border-radius: 0.25rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-subtle);
+    padding: 0.1rem 0.35rem;
+    font-size: 0.875em;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .iluro-prose :global(table) {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin-block: 1.5rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .iluro-prose :global(th),
+  .iluro-prose :global(td) {
+    border: 1px solid var(--color-border);
+    padding: 0.625rem 0.75rem;
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+
+  .iluro-prose :global(thead th) {
+    background-color: var(--color-surface-subtle);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .iluro-prose :global(tbody td) {
+    color: var(--color-ink-muted);
+  }
+
+  @media (max-width: 480px) {
+    .iluro-prose :global(table) {
+      font-size: 0.8125rem;
+    }
+
+    .iluro-prose :global(th),
+    .iluro-prose :global(td) {
+      padding: 0.45rem 0.5rem;
+    }
+  }
+</style>

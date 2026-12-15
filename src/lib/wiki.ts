@@ -59,6 +59,40 @@ export function getWikiArticlePath(lang: Locale, slug: string, basePath = '/'): 
   return withBase(articlePath, basePath);
 }
 
+export interface WikiAlternateCollectionEntry {
+  readonly data: {
+    readonly lang: Locale;
+    readonly translationKey: string;
+    readonly slug: string;
+  };
+}
+
+/**
+ * Build a map keyed by `translationKey` containing canonical `{ es, ca }` paths without `basePath`
+ * so `getAlternatePath()` and `BaseLayout` can switch directly to the translated article.
+ */
+export function buildWikiAlternatesMap(
+  entries: readonly WikiAlternateCollectionEntry[],
+): Record<string, Record<Locale, string>> {
+  const byKey: Record<string, Partial<Record<Locale, string>>> = {};
+
+  for (const entry of entries) {
+    const key = entry.data.translationKey.trim();
+    const bucket = (byKey[key] ??= {});
+    bucket[entry.data.lang] = getWikiArticlePath(entry.data.lang, entry.data.slug, '/');
+  }
+
+  const alternates: Record<string, Record<Locale, string>> = {};
+  for (const [key, pair] of Object.entries(byKey)) {
+    alternates[key] = {
+      es: pair.es ?? ROUTE_MAP.wiki.es,
+      ca: pair.ca ?? ROUTE_MAP.wiki.ca,
+    };
+  }
+
+  return alternates;
+}
+
 export type WikiCategory = 'facturas' | 'reactiva' | 'solar' | 'mercado';
 export type WikiAudience = 'todos' | 'pymes' | 'particulares';
 
