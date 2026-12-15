@@ -110,6 +110,26 @@ function expectSingleH1AndMonotonicHeadings(html: string): void {
   }
 }
 
+function expectUniqueLabeledAsides(html: string, expectedCount: number): void {
+  const asideTags = Array.from(html.matchAll(/<aside\b([^>]*)>/g), (match) => match[1] ?? '');
+  expect(asideTags).toHaveLength(expectedCount);
+
+  const headingIds = new Set(
+    Array.from(html.matchAll(/<h[1-6]\b[^>]*\bid="([^"]+)"/g), (match) => match[1]!),
+  );
+
+  const labelledByIds: string[] = [];
+  for (const attrs of asideTags) {
+    const match = /\baria-labelledby="([^"]+)"/.exec(attrs);
+    expect(match?.[1]).toBeTruthy();
+    const targetId = match![1]!;
+    expect(headingIds.has(targetId)).toBe(true);
+    labelledByIds.push(targetId);
+  }
+
+  expect(new Set(labelledByIds).size).toBe(labelledByIds.length);
+}
+
 afterEach(() => {
   if (ORIGINAL_SITE_URL === undefined) {
     delete process.env.SITE_URL;
@@ -152,6 +172,7 @@ describe('Service detail pages (/es/servicios/* and /ca/serveis/*)', () => {
 
       expect(html).toContain(`<html lang="${lang}">`);
       expectSingleH1AndMonotonicHeadings(html);
+      expectUniqueLabeledAsides(html, 1);
 
       expect(html).toContain(serviceCopy.title);
       expect(html).toContain(serviceCopy.audienceBadge);
@@ -315,6 +336,7 @@ describe('Contacto / Contacte pages (/es/contacto/ and /ca/contacte/)', () => {
 
     expect(html).toContain('<html lang="es">');
     expectSingleH1AndMonotonicHeadings(html);
+    expectUniqueLabeledAsides(html, 2);
     expect(html).not.toContain('<form');
 
     expect(html).toContain(dict.contactPage.title);
@@ -350,6 +372,7 @@ describe('Contacto / Contacte pages (/es/contacto/ and /ca/contacte/)', () => {
 
     expect(html).toContain('<html lang="ca">');
     expectSingleH1AndMonotonicHeadings(html);
+    expectUniqueLabeledAsides(html, 2);
     expect(html).not.toContain('<form');
 
     expect(html).toContain(dict.contactPage.title);

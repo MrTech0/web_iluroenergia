@@ -75,6 +75,7 @@ const servicesHref = `${homeHref}#${lang === 'ca' ? 'serveis' : 'servicios'}`;
 const serviceHref = getLocalizedPath(serviceKey, lang, env.basePath);
 const aboutHref = getLocalizedPath('about', lang, env.basePath);
 const contactSectionId = lang === 'ca' ? 'contacte-directe' : 'contacto-directo';
+const whatToSendHeadingId = `${serviceKey}-what-to-send`;
 
 const deliveryBadgeLabel = meta.isDirectInHouse
   ? dict.aboutPage.modelDirect.badge
@@ -192,8 +193,14 @@ const breadcrumbs = [
           </ul>
         </article>
 
-        <aside class="min-w-0 rounded-2xl border border-border bg-surface-subtle p-6 sm:p-8 lg:col-span-5">
-          <h2 class="font-display text-xl leading-snug font-bold text-ink sm:text-2xl">
+        <aside
+          aria-labelledby={whatToSendHeadingId}
+          class="min-w-0 rounded-2xl border border-border bg-surface-subtle p-6 sm:p-8 lg:col-span-5"
+        >
+          <h2
+            id={whatToSendHeadingId}
+            class="font-display text-xl leading-snug font-bold text-ink sm:text-2xl"
+          >
             {serviceCopy.whatToSendTitle}
           </h2>
           <ol class="mt-4 mb-0 flex list-decimal flex-col gap-3 pl-5 text-base leading-relaxed text-ink">

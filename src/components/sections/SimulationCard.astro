@@ -62,11 +62,12 @@ const headerDetailLabel = lang === 'ca' ? 'Referència orientativa' : 'Referenci
     </table>
   </div>
 
-  <aside
+  <div
+    role="note"
     aria-label={dict.common.simulationBadge}
     class="mt-6 rounded-xl border border-brand-ink/25 bg-brand-soft p-4 text-sm leading-relaxed text-ink"
   >
     <p class="m-0 font-semibold text-brand-ink">{simulation.note}</p>
     <p class="mt-1.5 mb-0 text-ink">{dict.common.simulationDisclaimer}</p>
-  </aside>
+  </div>
 </article>

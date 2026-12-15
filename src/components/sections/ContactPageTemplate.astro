@@ -42,6 +42,9 @@ const breadcrumbs = [
 ] as const;
 
 const fullAddress = `${SITE_CONFIG.contact.address.street}, ${SITE_CONFIG.contact.address.postalCode} ${SITE_CONFIG.contact.address.city} (${SITE_CONFIG.contact.address.region})`;
+const channelsHeadingId =
+  lang === 'ca' ? 'canals-contacte-verificats' : 'canales-contacto-verificados';
+const checklistHeadingId = lang === 'ca' ? 'llista-enviament-30s' : 'lista-envio-30s';
 ---
 
 <BaseLayout
@@ -99,8 +102,11 @@ const fullAddress = `${SITE_CONFIG.contact.address.street}, ${SITE_CONFIG.contac
         </div>
 
         <div class="flex min-w-0 flex-col gap-6 lg:col-span-5">
-          <aside class="rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-7">
-            <h2 class="font-display text-xl leading-snug font-bold text-ink">
+          <aside
+            aria-labelledby={channelsHeadingId}
+            class="rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-7"
+          >
+            <h2 id={channelsHeadingId} class="font-display text-xl leading-snug font-bold text-ink">
               {dict.contactPage.channelsHeading}
             </h2>
 
@@ -151,8 +157,14 @@ const fullAddress = `${SITE_CONFIG.contact.address.street}, ${SITE_CONFIG.contac
             </dl>
           </aside>
 
-          <aside class="rounded-2xl border border-border bg-surface-subtle p-6 sm:p-7">
-            <h2 class="font-display text-xl leading-snug font-bold text-ink">
+          <aside
+            aria-labelledby={checklistHeadingId}
+            class="rounded-2xl border border-border bg-surface-subtle p-6 sm:p-7"
+          >
+            <h2
+              id={checklistHeadingId}
+              class="font-display text-xl leading-snug font-bold text-ink"
+            >
               {dict.contactPage.checklistTitle}
             </h2>
             <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
