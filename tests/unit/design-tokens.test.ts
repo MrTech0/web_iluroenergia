@@ -134,7 +134,7 @@ describe('SITE_CONFIG confirmed business and contact constants', () => {
       region: 'Barcelona',
       countryCode: 'ES',
     });
-    expect(SITE_CONFIG.legal.entityName).toBe('Iluro Energía S.L.');
+    expect(SITE_CONFIG.legal.entityName).toBe('ILURO ENERGIA S.L');
     expect(SITE_CONFIG.legal.nifPending).toBe(false);
     expect(SITE_CONFIG.legal.nifValue).toBe('B02941060');
     expect(SITE_CONFIG.legal.registryPending).toBe(false);

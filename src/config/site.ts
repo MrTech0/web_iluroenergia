@@ -26,7 +26,7 @@ export const SITE_CONFIG = {
     },
   },
   legal: {
-    entityName: 'Iluro Energía S.L.',
+    entityName: 'ILURO ENERGIA S.L',
     nifPending: false,
     nifValue: 'B02941060',
     registryPending: false,

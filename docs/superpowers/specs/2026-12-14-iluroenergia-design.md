@@ -336,7 +336,7 @@ Para mantener la transparencia y no inventar datos legales o de contacto:
   - **WhatsApp comercial:** `+34 665 29 10 75` (`https://wa.me/34665291075`)
   - **Teléfono fijo:** `93 742 40 91`
   - **Horario de atención al cliente:** `08:00–14:00` de lunes a viernes
-  - **CIF:** `B02941060` (`Iluro Energía S.L.`, domicilio `Carrer d'Esteve Albert, 5, 08304 Mataró, Barcelona`)
+  - **CIF:** `B02941060` (`ILURO ENERGIA S.L`, domicilio `Carrer d'Esteve Albert, 5, 08304 Mataró, Barcelona`)
   - **Registro Mercantil:** `Inscrita en el Registro Mercantil de Barcelona, Tomo 47623, Folio 53, Sección 8ª, Hoja B-557407, Inscripción 1ª`
 - **Pendientes antes del despliegue definitivo en producción (`www.iluroenergia.com`):**
   1. **Revisión legal final opcional:** validar los textos de Aviso Legal, Privacidad y Cookies con gestoría/asesoría legal antes de publicar.
