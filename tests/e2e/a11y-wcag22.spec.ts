@@ -145,6 +145,9 @@ test.describe('WCAG 2.2 AA accessibility, reflow, keyboard, and motion complianc
       expect(metrics).not.toBeNull();
       expect(metrics!.docScrollWidth).toBeLessThanOrEqual(320);
       expect(metrics!.wrapScrollWidth).toBeGreaterThanOrEqual(metrics!.wrapClientWidth);
+      if (metrics!.wrapScrollWidth > metrics!.wrapClientWidth) {
+        expect(metrics!.scrolledLeft).toBeGreaterThan(0);
+      }
     }
   });
 
