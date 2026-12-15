@@ -1,0 +1,236 @@
+---
+import DirectContactBanner from '@/components/sections/DirectContactBanner.astro';
+import MethodSteps from '@/components/sections/MethodSteps.astro';
+import { SITE_CONFIG } from '@/config/site';
+import { getDictionary } from '@/i18n/locales';
+import { getLocalizedPath, ROUTE_MAP, type Locale } from '@/i18n/routes';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { resolveBuildEnv, type BuildEnv } from '@/lib/build-env';
+import { buildBreadcrumbSchema, buildOrganizationSchema } from '@/lib/schema';
+
+export interface Props {
+  lang: Locale;
+  buildEnv?: BuildEnv;
+}
+
+const { lang, buildEnv } = Astro.props;
+
+const env = buildEnv ?? resolveBuildEnv();
+const dict = getDictionary(lang);
+
+const homeHref = getLocalizedPath('home', lang, env.basePath);
+const aboutHref = getLocalizedPath('about', lang, env.basePath);
+const analysisHref = getLocalizedPath('analysis', lang, env.basePath);
+const capacitorsHref = getLocalizedPath('capacitors', lang, env.basePath);
+const solarHref = getLocalizedPath('solar', lang, env.basePath);
+
+const cleanSiteUrl = env.siteUrl.trim().replace(/\/+$/g, '');
+const schemas = [
+  buildOrganizationSchema(lang, env.siteUrl, env.basePath),
+  buildBreadcrumbSchema([
+    { name: dict.common.homeBreadcrumbLabel, url: `${cleanSiteUrl}${homeHref}` },
+    { name: dict.nav.about, url: `${cleanSiteUrl}${aboutHref}` },
+  ]),
+];
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="about"
+  title={dict.pages.about.title}
+  description={dict.pages.about.description}
+  canonicalPath={ROUTE_MAP.about[lang]}
+  schemas={schemas}
+  buildEnv={env}
+>
+  <section class="border-b border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label={dict.common.breadcrumbLabel} class="mb-6">
+        <ol class="iluro-breadcrumb m-0 flex list-none flex-wrap items-center gap-y-1 p-0 text-sm">
+          <li>
+            <a
+              href={homeHref}
+              class="inline-flex min-h-11 items-center rounded-md px-1.5 font-medium text-brand-ink underline-offset-4 hover:text-ink hover:underline"
+            >
+              {dict.common.homeBreadcrumbLabel}
+            </a>
+          </li>
+          <li>
+            <a
+              href={aboutHref}
+              aria-current="page"
+              class="inline-flex min-h-11 items-center rounded-md px-1.5 font-semibold text-ink no-underline"
+            >
+              {dict.nav.about}
+            </a>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-brand-ink/25 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
+            {dict.common.spainCoverageBadge}
+          </span>
+          <span class="inline-flex items-center rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-semibold text-ink">
+            {dict.common.freeStudyBadge}
+          </span>
+        </div>
+
+        <p class="mt-5 text-sm font-semibold tracking-wide text-brand-ink">
+          {dict.aboutPage.eyebrow}
+        </p>
+
+        <h1 class="mt-2 font-display text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          {dict.aboutPage.title}
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
+          {dict.aboutPage.lead}
+        </p>
+      </div>
+
+      <div class="mt-10 grid items-start gap-8 lg:grid-cols-12">
+        <div class="min-w-0 rounded-2xl border border-border bg-bg p-6 sm:p-8 lg:col-span-7">
+          <h2 class="font-display text-xl leading-snug font-bold text-ink sm:text-2xl">
+            {dict.aboutPage.storyTitle}
+          </h2>
+          <div class="mt-4 space-y-4">
+            {dict.aboutPage.storyParagraphs.map((paragraph) => (
+              <p class="m-0 text-base leading-relaxed text-ink-muted">{paragraph}</p>
+            ))}
+          </div>
+        </div>
+
+        <aside class="min-w-0 rounded-2xl border border-border bg-surface-subtle p-6 sm:p-8 lg:col-span-5">
+          <p class="m-0 font-display text-sm font-bold tracking-wider text-brand-ink uppercase">
+            {SITE_CONFIG.brandName}
+          </p>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div>
+              <dt class="font-semibold text-ink">{dict.contactPage.addressLabel}</dt>
+              <dd class="m-0 mt-0.5 text-ink-muted">
+                {`${SITE_CONFIG.contact.address.street}, ${SITE_CONFIG.contact.address.postalCode} ${SITE_CONFIG.contact.address.city} (${SITE_CONFIG.contact.address.region})`}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-ink">{dict.footer.hoursLabel}</dt>
+              <dd class="m-0 mt-0.5 text-ink-muted">{SITE_CONFIG.contact.hours}</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-ink">{dict.footer.contactHeading}</dt>
+              <dd class="m-0 mt-0.5 text-ink-muted">
+                {`${SITE_CONFIG.contact.whatsappDisplay} · ${SITE_CONFIG.contact.landline} · ${SITE_CONFIG.contact.email}`}
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-bg py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+          {dict.aboutPage.modelTitle}
+        </h2>
+        <p class="mt-2.5 text-base leading-relaxed text-ink-muted">{dict.aboutPage.modelIntro}</p>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <article class="flex min-w-0 flex-col rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-7">
+          <span class="inline-flex w-fit items-center rounded-full border border-brand-ink/25 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
+            {dict.aboutPage.modelDirect.badge}
+          </span>
+          <h3 class="mt-4 font-display text-xl leading-snug font-semibold text-ink">
+            {dict.aboutPage.modelDirect.title}
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+            {dict.aboutPage.modelDirect.description}
+          </p>
+          <footer class="mt-auto pt-6">
+            <a
+              href={analysisHref}
+              class="inline-flex min-h-11 min-w-11 items-center rounded-lg border border-charcoal bg-charcoal px-4 py-2 text-sm font-semibold text-white transition-colors not-focus-visible:shadow-xs hover:bg-charcoal/90 motion-reduce:transition-none"
+            >
+              {dict.pillars.analysis.ctaLabel}
+            </a>
+          </footer>
+        </article>
+
+        <article class="flex min-w-0 flex-col rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-7">
+          <span class="inline-flex w-fit items-center rounded-full border border-eco/25 bg-surface-subtle px-3 py-1 text-xs font-semibold text-eco">
+            {dict.aboutPage.modelPartners.badge}
+          </span>
+          <h3 class="mt-4 font-display text-xl leading-snug font-semibold text-ink">
+            {dict.aboutPage.modelPartners.title}
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+            {dict.aboutPage.modelPartners.description}
+          </p>
+          <footer class="mt-auto flex flex-wrap gap-3 pt-6">
+            <a
+              href={capacitorsHref}
+              class="inline-flex min-h-11 min-w-11 items-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+            >
+              {dict.pillars.capacitors.ctaLabel}
+            </a>
+            <a
+              href={solarHref}
+              class="inline-flex min-h-11 min-w-11 items-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+            >
+              {dict.pillars.solar.ctaLabel}
+            </a>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+          {dict.aboutPage.valuesTitle}
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {dict.aboutPage.values.map((value, index) => (
+          <article class="flex min-w-0 flex-col rounded-2xl border border-border bg-bg p-6 shadow-xs">
+            <span class="font-display text-xs font-bold tracking-wider text-brand-ink uppercase">
+              {`0${index + 1}`}
+            </span>
+            <h3 class="mt-2 font-display text-lg leading-snug font-semibold text-ink">
+              {value.title}
+            </h3>
+            <p class="mt-2 mb-0 text-sm leading-relaxed text-ink-muted">{value.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <MethodSteps lang={lang} />
+  <DirectContactBanner
+    lang={lang}
+    heading={dict.aboutPage.ctaHeading}
+    description={dict.aboutPage.ctaDescription}
+    buildEnv={env}
+  />
+</BaseLayout>
+
+<style>
+  .iluro-breadcrumb > li + li {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .iluro-breadcrumb > li + li::before {
+    content: '/';
+    content: '/' / '';
+    margin-inline: 0.35rem;
+    color: var(--color-ink-muted);
+  }
+</style>

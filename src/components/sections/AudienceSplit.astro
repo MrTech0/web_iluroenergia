@@ -1,0 +1,76 @@
+---
+import { getDictionary } from '@/i18n/locales';
+import { getLocalizedPath, type Locale } from '@/i18n/routes';
+import { resolveBuildEnv, type BuildEnv } from '@/lib/build-env';
+
+export interface Props {
+  lang: Locale;
+  pymeHref?: string;
+  particularHref?: string;
+  buildEnv?: BuildEnv;
+}
+
+const { lang, pymeHref, particularHref, buildEnv } = Astro.props;
+
+const env = buildEnv ?? resolveBuildEnv();
+const dict = getDictionary(lang);
+const defaultContactHref = getLocalizedPath('contact', lang, env.basePath);
+
+const cards = [
+  {
+    key: 'pymes',
+    copy: dict.audienceSplit.pymes,
+    href: pymeHref ?? defaultContactHref,
+    badgeClasses: 'border-brand-ink/25 bg-brand-soft text-brand-ink',
+  },
+  {
+    key: 'particulares',
+    copy: dict.audienceSplit.particulares,
+    href: particularHref ?? defaultContactHref,
+    badgeClasses: 'border-eco/25 bg-surface-subtle text-eco',
+  },
+] as const;
+---
+
+<section class="border-b border-border bg-bg py-12 sm:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+        {dict.audienceSplit.heading}
+      </h2>
+      <p class="mt-2.5 text-base leading-relaxed text-ink-muted">{dict.audienceSplit.subheading}</p>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {cards.map((card) => (
+        <article class="flex min-w-0 flex-col rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-7">
+          <span
+            class:list={[
+              'inline-flex w-fit items-center rounded-full border px-3 py-1 text-xs font-semibold',
+              card.badgeClasses,
+            ]}
+          >
+            {card.copy.badge}
+          </span>
+          <h3 class="mt-4 font-display text-xl leading-snug font-semibold text-ink">
+            {card.copy.title}
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{card.copy.description}</p>
+          <ul class="mt-4 flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-ink">
+            {card.copy.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+          <footer class="mt-auto pt-6">
+            <a
+              href={card.href}
+              class="inline-flex min-h-11 min-w-11 items-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+            >
+              {card.copy.ctaLabel}
+            </a>
+          </footer>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

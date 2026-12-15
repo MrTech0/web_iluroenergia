@@ -58,3 +58,48 @@ export function getWikiArticlePath(lang: Locale, slug: string, basePath = '/'): 
     cleanSlug.length > 0 ? `${ROUTE_MAP.wiki[lang]}${cleanSlug}/` : ROUTE_MAP.wiki[lang];
   return withBase(articlePath, basePath);
 }
+
+export type WikiCategory = 'facturas' | 'reactiva' | 'solar' | 'mercado';
+export type WikiAudience = 'todos' | 'pymes' | 'particulares';
+
+export interface WikiPreviewArticle {
+  readonly slug: string;
+  readonly title: string;
+  readonly description: string;
+  readonly category: WikiCategory;
+  readonly audience: WikiAudience;
+  readonly readingTimeMinutes: number;
+  readonly publishedAt: string;
+  readonly updatedAt: string;
+}
+
+export interface WikiPreviewCollectionEntry {
+  readonly data: WikiPreviewArticle & { readonly lang: Locale };
+}
+
+/**
+ * Select the latest localized Wiki articles sorted by `updatedAt` desc, `publishedAt` desc, and `slug`.
+ */
+export function selectLatestWikiPreview(
+  entries: readonly WikiPreviewCollectionEntry[],
+  limit = 3,
+): WikiPreviewArticle[] {
+  return [...entries]
+    .sort(
+      (a, b) =>
+        b.data.updatedAt.localeCompare(a.data.updatedAt) ||
+        b.data.publishedAt.localeCompare(a.data.publishedAt) ||
+        a.data.slug.localeCompare(b.data.slug),
+    )
+    .slice(0, limit)
+    .map((entry) => ({
+      slug: entry.data.slug,
+      title: entry.data.title,
+      description: entry.data.description,
+      category: entry.data.category,
+      audience: entry.data.audience,
+      readingTimeMinutes: entry.data.readingTimeMinutes,
+      publishedAt: entry.data.publishedAt,
+      updatedAt: entry.data.updatedAt,
+    }));
+}

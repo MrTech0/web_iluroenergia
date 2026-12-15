@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import AudienceSplit from '@/components/sections/AudienceSplit.astro';
+import DirectContactBanner from '@/components/sections/DirectContactBanner.astro';
+import HeroSection from '@/components/sections/HeroSection.astro';
+import HomeFaqSection from '@/components/sections/HomeFaqSection.astro';
+import MethodSteps from '@/components/sections/MethodSteps.astro';
+import PartnersTeaserSection from '@/components/sections/PartnersTeaserSection.astro';
+import ServicePillars from '@/components/sections/ServicePillars.astro';
+import WhyIluroSection from '@/components/sections/WhyIluroSection.astro';
+import WikiHighlightsSection from '@/components/sections/WikiHighlightsSection.astro';
+import { getDictionary } from '@/i18n/locales';
+import { ROUTE_MAP, type Locale } from '@/i18n/routes';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { resolveBuildEnv, type BuildEnv } from '@/lib/build-env';
+import { buildFaqSchema, buildOrganizationSchema } from '@/lib/schema';
+import { selectLatestWikiPreview, type WikiPreviewArticle } from '@/lib/wiki';
+
+export interface Props {
+  lang: Locale;
+  buildEnv?: BuildEnv;
+}
+
+const { lang, buildEnv } = Astro.props;
+
+const env = buildEnv ?? resolveBuildEnv();
+const dict = getDictionary(lang);
+
+let wikiArticles: WikiPreviewArticle[] = [];
+try {
+  const entries = await getCollection('wiki', ({ data }) => data.lang === lang);
+  wikiArticles = selectLatestWikiPreview(entries, 3);
+} catch {
+  wikiArticles = [];
+}
+
+const schemas = [
+  buildOrganizationSchema(lang, env.siteUrl, env.basePath),
+  buildFaqSchema(dict.homeFaq.items),
+];
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="home"
+  title={dict.pages.home.title}
+  description={dict.pages.home.description}
+  canonicalPath={ROUTE_MAP.home[lang]}
+  schemas={schemas}
+  buildEnv={env}
+>
+  <HeroSection lang={lang} buildEnv={env} />
+  <AudienceSplit lang={lang} buildEnv={env} />
+  <ServicePillars lang={lang} buildEnv={env} />
+  <MethodSteps lang={lang} />
+  <WhyIluroSection lang={lang} />
+  <WikiHighlightsSection lang={lang} articles={wikiArticles} buildEnv={env} />
+  <HomeFaqSection lang={lang} />
+  <PartnersTeaserSection lang={lang} buildEnv={env} />
+  <DirectContactBanner lang={lang} buildEnv={env} />
+</BaseLayout>

@@ -1,0 +1,48 @@
+---
+import MethodDiagram from '@/components/brand/MethodDiagram.astro';
+import { getDictionary } from '@/i18n/locales';
+import type { Locale } from '@/i18n/routes';
+
+export interface Props {
+  lang: Locale;
+  id?: string;
+}
+
+const { lang, id } = Astro.props;
+
+const dict = getDictionary(lang);
+const sectionId = id ?? (lang === 'ca' ? 'metode' : 'metodo');
+---
+
+<section id={sectionId} class="border-b border-border bg-bg py-12 sm:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+        {dict.method.heading}
+      </h2>
+      <p class="mt-2.5 text-base leading-relaxed text-ink-muted">{dict.method.subheading}</p>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-border bg-surface p-4 shadow-xs sm:p-6">
+      <MethodDiagram
+        steps={dict.method.steps}
+        decorative={true}
+        ariaLabel={dict.method.diagramAriaLabel}
+      />
+    </div>
+
+    <ol class="mt-6 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4" role="list">
+      {dict.method.steps.map((step) => (
+        <li class="flex min-w-0 flex-col rounded-xl border border-border bg-surface p-5 shadow-xs">
+          <span class="inline-flex w-fit items-center rounded-md border border-brand-ink/20 bg-brand-soft px-2.5 py-0.5 font-display text-xs font-bold text-brand-ink">
+            {step.number}
+          </span>
+          <h3 class="mt-3 font-display text-lg leading-snug font-semibold text-ink">
+            {step.title}
+          </h3>
+          <p class="mt-2 mb-0 text-sm leading-relaxed text-ink-muted">{step.detail}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

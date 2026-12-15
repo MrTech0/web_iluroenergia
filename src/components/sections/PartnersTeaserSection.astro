@@ -1,0 +1,47 @@
+---
+import { getDictionary } from '@/i18n/locales';
+import { getLocalizedPath, type Locale } from '@/i18n/routes';
+import { resolveBuildEnv, type BuildEnv } from '@/lib/build-env';
+
+export interface Props {
+  lang: Locale;
+  buildEnv?: BuildEnv;
+}
+
+const { lang, buildEnv } = Astro.props;
+
+const env = buildEnv ?? resolveBuildEnv();
+const dict = getDictionary(lang);
+const partnersHref = getLocalizedPath('partners', lang, env.basePath);
+---
+
+<section class="border-b border-border bg-bg py-12 sm:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-8 lg:p-10">
+      <p class="m-0 text-xs font-semibold tracking-wider text-brand-ink uppercase">
+        {dict.partnersTeaser.eyebrow}
+      </p>
+
+      <h2 class="mt-2 max-w-3xl font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+        {dict.partnersTeaser.heading}
+      </h2>
+
+      <p class="mt-3 max-w-3xl text-base leading-relaxed text-ink-muted">
+        {dict.partnersTeaser.description}
+      </p>
+
+      <p class="mt-4 inline-flex w-fit items-center rounded-lg border border-brand-ink/25 bg-brand-soft px-3.5 py-2 text-sm font-semibold text-ink">
+        {dict.partnersTeaser.requirementHighlight}
+      </p>
+
+      <div class="mt-6">
+        <a
+          href={partnersHref}
+          class="inline-flex min-h-11 min-w-11 items-center rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+        >
+          {dict.partnersTeaser.ctaLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

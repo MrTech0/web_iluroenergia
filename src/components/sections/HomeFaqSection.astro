@@ -1,0 +1,32 @@
+---
+import { FaqAccordion } from '@/components/islands/FaqAccordion';
+import { getDictionary } from '@/i18n/locales';
+import type { Locale } from '@/i18n/routes';
+
+export interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const dict = getDictionary(lang);
+---
+
+<section class="border-b border-border bg-surface py-12 sm:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+        {dict.homeFaq.heading}
+      </h2>
+      <p class="mt-2.5 text-base leading-relaxed text-ink-muted">{dict.homeFaq.subheading}</p>
+    </div>
+
+    <div class="mt-8 max-w-4xl">
+      <FaqAccordion
+        client:load
+        items={dict.homeFaq.items}
+        defaultOpenId={dict.homeFaq.items[0]?.id}
+        headingLevel="h3"
+      />
+    </div>
+  </div>
+</section>
