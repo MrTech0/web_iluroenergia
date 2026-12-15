@@ -75,8 +75,7 @@ const mailtoHref = buildMailtoHref({ lang, profile: 'pyme', topic: 'general' });
 const telHref = buildTelHref();
 const whatsappHref = buildWhatsAppHref({ lang, profile: 'pyme', topic: 'general' });
 
-const showPendingNotice =
-  pageKey === 'legal' && (SITE_CONFIG.legal.nifPending || SITE_CONFIG.legal.registryPending);
+const showPendingNotice = doc.facts.some((fact) => fact.pending);
 const asideHeadingId = `legal-aside-${pageKey}-${lang}`;
 ---
 
@@ -200,35 +199,40 @@ const asideHeadingId = `legal-aside-${pageKey}-${lang}`;
           ))}
         </div>
 
-        <aside aria-labelledby={asideHeadingId} class="flex min-w-0 flex-col gap-6 lg:col-span-4">
+        <aside
+          aria-label={dict.legalPages.sidebarLandmarkLabel}
+          class="flex min-w-0 flex-col gap-6 lg:col-span-4"
+        >
           <div class="rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-7">
             <h2 id={asideHeadingId} class="font-display text-lg leading-snug font-bold text-ink">
               {doc.sidebarLinksTitle}
             </h2>
-            <ul class="mt-4 mb-0 flex list-none flex-col gap-1 p-0">
-              {legalNavItems.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    aria-current={item.key === pageKey ? 'page' : undefined}
-                    class:list={[
-                      'inline-flex min-h-11 w-full min-w-11 items-center rounded-lg px-3 py-2 text-sm transition-colors motion-reduce:transition-none',
-                      item.key === pageKey
-                        ? 'border border-brand-ink/25 bg-brand-soft font-semibold text-ink no-underline'
-                        : 'font-medium text-brand-ink underline-offset-4 hover:bg-surface-subtle hover:text-ink hover:underline',
-                    ]}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <nav aria-labelledby={asideHeadingId}>
+              <ul class="mt-4 mb-0 flex list-none flex-col gap-1 p-0">
+                {legalNavItems.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={item.key === pageKey ? 'page' : undefined}
+                      class:list={[
+                        'inline-flex min-h-11 w-full min-w-11 items-center rounded-lg px-3 py-2 text-sm transition-colors motion-reduce:transition-none',
+                        item.key === pageKey
+                          ? 'border border-brand-ink/25 bg-brand-soft font-semibold text-ink no-underline'
+                          : 'font-medium text-brand-ink underline-offset-4 hover:bg-surface-subtle hover:text-ink hover:underline',
+                      ]}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
 
           <div class="rounded-2xl border border-border bg-surface-subtle p-6 sm:p-7">
-            <h3 class="font-display text-lg leading-snug font-bold text-ink">
+            <h2 class="font-display text-lg leading-snug font-bold text-ink">
               {doc.sidebarContactTitle}
-            </h3>
+            </h2>
             <p class="mt-2 text-sm leading-relaxed text-ink-muted">
               {doc.sidebarContactDescription}
             </p>

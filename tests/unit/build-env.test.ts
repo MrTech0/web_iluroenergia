@@ -44,6 +44,22 @@ describe('resolveBuildEnv', () => {
     });
   });
 
+  it('normalizes uppercase scheme/host in SITE_URL before comparing against PRODUCTION_SITE_URL', () => {
+    expect(resolveBuildEnv({ SITE_URL: 'HTTPS://WWW.ILUROENERGIA.COM/', BASE_PATH: '/' })).toEqual({
+      siteUrl: 'https://www.iluroenergia.com',
+      basePath: '/',
+      isProductionDomain: true,
+    });
+
+    expect(
+      resolveBuildEnv({ SITE_URL: 'HTTPS://Org.GitHub.IO/', BASE_PATH: '/web_iluroenergia/' }),
+    ).toEqual({
+      siteUrl: 'https://org.github.io',
+      basePath: '/web_iluroenergia/',
+      isProductionDomain: false,
+    });
+  });
+
   it('resolves staging subpath and disables production CNAME gating', () => {
     expect(
       resolveBuildEnv({

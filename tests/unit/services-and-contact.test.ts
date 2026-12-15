@@ -184,7 +184,16 @@ describe('Service detail pages (/es/servicios/* and /ca/serveis/*)', () => {
       expect(html).toContain(dict.common.simulationDisclaimer);
       expect(html).toContain(serviceCopy.simulation.title);
       expect(html).toContain(serviceCopy.simulation.note);
+      expect(html).toContain(dict.common.simulationConceptHeader);
+      expect(html).toContain(dict.common.simulationDetailHeader);
       expect(html).toContain('<table');
+
+      const simScrollRegionMatch = /<div\b([^>]*\boverflow-x-auto\b[^>]*)>/.exec(html);
+      expect(simScrollRegionMatch).not.toBeNull();
+      const simScrollAttrs = simScrollRegionMatch![1]!;
+      expect(simScrollAttrs).toContain('tabindex="0"');
+      expect(simScrollAttrs).toContain('role="region"');
+      expect(simScrollAttrs).toContain(`aria-label="${serviceCopy.simulation.title}"`);
 
       if (key === 'analysis') {
         expect(html).toContain(dict.aboutPage.modelDirect.badge);
@@ -340,6 +349,18 @@ describe('Contacto / Contacte pages (/es/contacto/ and /ca/contacte/)', () => {
     expect(html).not.toContain('<form');
 
     expect(html).toContain(dict.contactPage.title);
+    expect(html).toContain(
+      `<dt class="font-semibold text-ink">${dict.contactPage.emailFieldLabel}</dt>`,
+    );
+    expect(html).toContain(
+      `<dt class="font-semibold text-ink">${dict.contactPage.phoneFieldLabel}</dt>`,
+    );
+    expect(html).not.toContain(
+      `<dt class="font-semibold text-ink">${dict.contactRouter.emailLabel}</dt>`,
+    );
+    expect(html).not.toContain(
+      `<dt class="font-semibold text-ink">${dict.contactRouter.phoneLabel}</dt>`,
+    );
     expect(html).toContain(SITE_CONFIG.contact.hours);
     expect(html).toContain(SITE_CONFIG.contact.whatsappDisplay);
     expect(html).toContain(SITE_CONFIG.contact.email);
@@ -376,6 +397,18 @@ describe('Contacto / Contacte pages (/es/contacto/ and /ca/contacte/)', () => {
     expect(html).not.toContain('<form');
 
     expect(html).toContain(dict.contactPage.title);
+    expect(html).toContain(
+      `<dt class="font-semibold text-ink">${dict.contactPage.emailFieldLabel}</dt>`,
+    );
+    expect(html).toContain(
+      `<dt class="font-semibold text-ink">${dict.contactPage.phoneFieldLabel}</dt>`,
+    );
+    expect(html).not.toContain(
+      `<dt class="font-semibold text-ink">${dict.contactRouter.emailLabel}</dt>`,
+    );
+    expect(html).not.toContain(
+      `<dt class="font-semibold text-ink">${dict.contactRouter.phoneLabel}</dt>`,
+    );
     expect(html).toContain(SITE_CONFIG.contact.hours);
     expect(html).toContain(SITE_CONFIG.contact.whatsappDisplay);
     expect(html).toContain(SITE_CONFIG.contact.email);

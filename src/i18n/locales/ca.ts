@@ -22,6 +22,8 @@ export const ca: SiteDictionary = {
     simulationBadge: 'Exemple orientatiu / Simulació tipus',
     simulationDisclaimer:
       'Els imports mostrats són una simulació il·lustrativa basada en un supòsit habitual. El teu estalvi real depèn del consum, la tarifa actual i les condicions del subministrament.',
+    simulationConceptHeader: 'Concepte revisat',
+    simulationDetailHeader: 'Referència orientativa',
     spainCoverageBadge: 'Operativa a tota Espanya · Seu a Mataró',
     hoursPrefix: 'Horari d’atenció:',
     whatsappActionLabel: 'Escriure per WhatsApp',
@@ -684,6 +686,8 @@ export const ca: SiteDictionary = {
     title: 'Parlem directament sobre la teva factura o projecte',
     lead: 'Tal com atenem els nostres clients de sempre: sense formularis llargs, amb resposta propera i àgil per WhatsApp, correu electrònic o telèfon.',
     channelsHeading: 'Dades de contacte verificades',
+    emailFieldLabel: 'Correu electrònic',
+    phoneFieldLabel: 'Telèfon fix',
     hoursLabel: 'Horari d’atenció al client',
     addressLabel: 'Oficina a Mataró (operativa a tota Espanya)',
     checklistTitle: 'Què enviar-nos per començar en 30 segons',
@@ -701,6 +705,7 @@ export const ca: SiteDictionary = {
     lastUpdatedLabel: 'Última actualització:',
     pendingNotice:
       'Nota preproducció: els camps fiscals i registrals marcats entre claudàtors es completaran amb les dades definitives abans de publicar al domini final.',
+    sidebarLandmarkLabel: 'Informació legal i contacte',
     legal: {
       eyebrow: 'Compliment LSSI-CE',
       title: 'Avís Legal',

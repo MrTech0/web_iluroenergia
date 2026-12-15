@@ -215,6 +215,11 @@ describe('Nosotros / Nosaltres pages (/es/nosotros/ and /ca/nosaltres/)', () => 
     expect(html).toContain(dict.aboutPage.title);
     expect(html).toContain(`aria-label="${dict.common.breadcrumbLabel}"`);
     expect(html).toContain('href="/es/nosotros/" aria-current="page"');
+    const breadcrumbNavMatch = new RegExp(
+      `<nav\\b[^>]*aria-label="${dict.common.breadcrumbLabel}"[\\s\\S]*?<\\/nav>`,
+    ).exec(html);
+    expect(breadcrumbNavMatch).not.toBeNull();
+    expect(breadcrumbNavMatch![0]).toContain('min-h-11 min-w-11');
     expect(html).toContain('Mataró');
     expect(html).toContain('toda España');
     expect(html).toContain(dict.aboutPage.modelDirect.badge);
@@ -264,6 +269,11 @@ describe('Nosotros / Nosaltres pages (/es/nosotros/ and /ca/nosaltres/)', () => 
     expect(html).toContain(dict.aboutPage.title);
     expect(html).toContain('href="/web_iluroenergia/ca/"');
     expect(html).toContain('href="/web_iluroenergia/ca/nosaltres/" aria-current="page"');
+    const breadcrumbNavMatch = new RegExp(
+      `<nav\\b[^>]*aria-label="${dict.common.breadcrumbLabel}"[\\s\\S]*?<\\/nav>`,
+    ).exec(html);
+    expect(breadcrumbNavMatch).not.toBeNull();
+    expect(breadcrumbNavMatch![0]).toContain('min-h-11 min-w-11');
     expect(html).toContain('100 % execució pròpia');
     expect(html).toContain('Col·laboradors tècnics especialitzats');
     expect(html).toContain('Mataró');

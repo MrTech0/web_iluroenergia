@@ -110,24 +110,44 @@ function expectSingleH1AndMonotonicHeadings(html: string): void {
   }
 }
 
-function expectUniqueLabeledAsides(html: string): void {
-  const asideTags = Array.from(html.matchAll(/<aside\b([^>]*)>/g), (match) => match[1] ?? '');
-  expect(asideTags.length).toBeGreaterThanOrEqual(1);
-
-  const headingIds = new Set(
-    Array.from(html.matchAll(/<h[1-6]\b[^>]*\bid="([^"]+)"/g), (match) => match[1]!),
-  );
-
-  const labelledByIds: string[] = [];
-  for (const attrs of asideTags) {
-    const match = /\baria-labelledby="([^"]+)"/.exec(attrs);
-    expect(match?.[1]).toBeTruthy();
-    const targetId = match![1]!;
-    expect(headingIds.has(targetId)).toBe(true);
-    labelledByIds.push(targetId);
+function expectUniqueLegalLandmarksAndSidebarOutline(
+  html: string,
+  opts: { pageKey: LegalPageKey; lang: Locale; expectedAsideLabel: string },
+): void {
+  const headingTextById = new Map<string, string>();
+  for (const match of html.matchAll(/<h[1-6]\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h[1-6]>/g)) {
+    headingTextById.set(match[1]!, match[2]!.replace(/<[^>]+>/g, '').trim());
   }
 
-  expect(new Set(labelledByIds).size).toBe(labelledByIds.length);
+  const asideMatches = Array.from(html.matchAll(/<aside\b([^>]*)>([\s\S]*?)<\/aside>/g));
+  expect(asideMatches).toHaveLength(1);
+  const asideAttrs = asideMatches[0]![1] ?? '';
+  const asideBody = asideMatches[0]![2] ?? '';
+
+  const asideAriaLabel = /\baria-label="([^"]+)"/.exec(asideAttrs)?.[1];
+  expect(asideAriaLabel).toBe(opts.expectedAsideLabel);
+
+  // Sidebar cards must expose sibling <h2> headings (no <h3> in aside).
+  const asideHeadings = Array.from(asideBody.matchAll(/<h([1-6])\b/g), (match) => Number(match[1]));
+  expect(asideHeadings).toEqual([2, 2]);
+
+  // Sidebar cross-links list is wrapped in <nav aria-labelledby="legal-aside-...">
+  const expectedAsideHeadingId = `legal-aside-${opts.pageKey}-${opts.lang}`;
+  expect(headingTextById.has(expectedAsideHeadingId)).toBe(true);
+  expect(asideBody).toContain(`<nav aria-labelledby="${expectedAsideHeadingId}"`);
+
+  // Every <nav> across the entire page must have a unique accessible name distinct from <aside>.
+  const navLabels: string[] = [];
+  for (const match of html.matchAll(/<nav\b([^>]*)>/g)) {
+    const attrs = match[1] ?? '';
+    const ariaLabel = /\baria-label="([^"]+)"/.exec(attrs)?.[1];
+    const labelledBy = /\baria-labelledby="([^"]+)"/.exec(attrs)?.[1];
+    const resolvedName = ariaLabel ?? (labelledBy ? headingTextById.get(labelledBy) : undefined);
+    expect(resolvedName).toBeTruthy();
+    expect(resolvedName).not.toBe(asideAriaLabel);
+    navLabels.push(resolvedName!);
+  }
+  expect(new Set(navLabels).size).toBe(navLabels.length);
 }
 
 afterEach(() => {
@@ -169,7 +189,11 @@ describe('Legal & accessibility pages (/es/* and /ca/*)', () => {
 
       expect(html).toContain(`<html lang="${lang}">`);
       expectSingleH1AndMonotonicHeadings(html);
-      expectUniqueLabeledAsides(html);
+      expectUniqueLegalLandmarksAndSidebarOutline(html, {
+        pageKey,
+        lang,
+        expectedAsideLabel: dict.legalPages.sidebarLandmarkLabel,
+      });
       expect(html).toContain('<dl');
       expect(html).not.toContain('<form');
       expect(html).not.toContain('<blockquote');
@@ -271,11 +295,14 @@ describe('Legal & accessibility pages (/es/* and /ca/*)', () => {
       process.env.BASE_PATH = PROD_ENV.basePath;
 
       const container = await createContainer();
+      const dict = getDictionary(lang);
       const html = await container.renderToString(
         getAstroComponent(LEGAL_PAGE_PATHS.privacy[lang]),
       );
 
       expect(html).toContain(SITE_CONFIG.legal.entityName);
+      expect(html).toContain(SITE_CONFIG.legal.nifValue);
+      expect(html).toContain(dict.legalPages.pendingNotice);
       expect(html).toContain('RGPD');
       expect(html).toContain('LOPDGDD');
       expect(html).toContain('CUPS');
@@ -300,6 +327,7 @@ describe('Legal & accessibility pages (/es/* and /ca/*)', () => {
       );
 
       expect(html).toContain(dict.legalPages.cookies.zeroCookiesBadge);
+      expect(html).not.toContain(dict.legalPages.pendingNotice);
       expect(html).toContain(dict.legalPages.cookies.storageKeyLabel);
       expect(html).toContain(LANG_STORAGE_KEY);
       expect(html).toContain('localStorage');
@@ -322,6 +350,7 @@ describe('Legal & accessibility pages (/es/* and /ca/*)', () => {
       );
 
       expect(html).toContain(dict.legalPages.accessibility.conformanceBadge);
+      expect(html).not.toContain(dict.legalPages.pendingNotice);
       expect(html).toContain('WCAG 2.2');
       expect(html).toContain('prefers-reduced-motion');
       expect(html).toContain('@axe-core/playwright');

@@ -151,6 +151,32 @@ test.describe('WCAG 2.2 AA accessibility, reflow, keyboard, and motion complianc
     }
   });
 
+  test('320x568 table pages pass Axe WCAG 2.2 AA and SimulationCard exposes a keyboard-accessible scroll region', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+
+    for (const path of ['/es/servicios/analisis-facturas/', '/es/wiki/mercado-libre-vs-pvpc/']) {
+      await page.goto(route(path));
+      await expect(page.locator('main')).toBeVisible();
+      await runAxeScan(page);
+    }
+
+    for (const path of ['/es/servicios/analisis-facturas/', '/ca/serveis/bateries-condensadors/']) {
+      await page.goto(route(path));
+      const simScrollContainer = page
+        .locator('main article .overflow-x-auto')
+        .filter({ has: page.locator('table') })
+        .first();
+      await expect(simScrollContainer).toBeVisible();
+      await expect(simScrollContainer).toHaveAttribute('tabindex', '0');
+      await expect(simScrollContainer).toHaveAttribute('role', 'region');
+      const label = await simScrollContainer.getAttribute('aria-label');
+      expect(label?.trim().length).toBeGreaterThan(0);
+      await expect(simScrollContainer).toHaveAccessibleName(label!);
+    }
+  });
+
   test('Keyboard navigation from SkipLink through header, FaqAccordion, ContactRouter, and WikiFilter preserves focus visibility (WCAG 2.4.11)', async ({
     page,
   }) => {
@@ -304,6 +330,9 @@ test.describe('WCAG 2.2 AA accessibility, reflow, keyboard, and motion complianc
       return Boolean(dlg && document.activeElement && dlg.contains(document.activeElement));
     });
     expect(focusInsideDialog).toBe(true);
+
+    // Run Axe WCAG 2.2 AA while MobileNavSheet is open at 375x667
+    await runAxeScan(page);
 
     // Escape closes drawer and returns focus to menuButton
     await page.keyboard.press('Escape');

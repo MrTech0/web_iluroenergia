@@ -56,7 +56,7 @@ Antes de activar el dominio en producción, confirmar y actualizar [`src/config/
 
 - [ ] **NIF / CIF definitivo:** sustituir `legal.nifValue` y cambiar `legal.nifPending` a `false`.
 - [ ] **Datos del Registro Mercantil:** sustituir `legal.registryValue` y cambiar `legal.registryPending` a `false`.
-- [ ] **Teléfono fijo y horario:** confirmar que el teléfono fijo `93 742 40 91` (`+34937424091`) y la atención telefónica de **lunes a viernes (`08:00–14:00`)** siguen vigentes.
+- [ ] **Teléfono fijo y horario:** confirmar que el teléfono fijo `93 742 40 91` (`+34937424091`) y la atención telefónica de **lunes a viernes (`08:00–14:00`)** siguen vigentes. Si cambian los días de la semana (p. ej. fuera de lunes–viernes), actualizar también [`src/lib/llms.ts`](src/lib/llms.ts) y [`src/lib/schema.ts`](src/lib/schema.ts).
 - [ ] **Canal WhatsApp y correo:** verificar `info@iluroenergia.com` y `+34 665 29 10 75`.
 
 ---

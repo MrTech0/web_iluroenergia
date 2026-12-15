@@ -49,7 +49,7 @@ export function normalizeRouteWithTrailingSlash(rawPath: string, basePath: strin
  */
 export function normalizeCanonicalRoute(rawPath: string, basePath: string): string {
   const stripped = stripBasePrefix(rawPath, basePath);
-  if (stripped === '/' || /\.[a-z0-9]+$/i.test(stripped)) {
+  if (stripped === '/' || /\.(?:html|xml|txt|json)$/i.test(stripped)) {
     return stripped;
   }
   return stripped.endsWith('/') ? stripped : `${stripped}/`;

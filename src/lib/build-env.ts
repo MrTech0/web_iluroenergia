@@ -20,8 +20,23 @@ export function normalizeBasePath(raw?: string): string {
 }
 
 function normalizeSiteUrl(raw?: string): string {
-  const trimmed = (raw ?? '').trim().replace(/\/+$/g, '');
-  return trimmed.length > 0 ? trimmed : PRODUCTION_SITE_URL;
+  const trimmed = (raw ?? '').trim();
+  if (trimmed.length === 0) {
+    return PRODUCTION_SITE_URL;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      const canonical = `${parsed.origin}${parsed.pathname}`.replace(/\/+$/g, '');
+      return canonical.length > 0 ? canonical : PRODUCTION_SITE_URL;
+    }
+  } catch {
+    // Fall back to trimmed input when SITE_URL is not a parseable URL.
+  }
+
+  const fallback = trimmed.replace(/\/+$/g, '');
+  return fallback.length > 0 ? fallback : PRODUCTION_SITE_URL;
 }
 
 /**

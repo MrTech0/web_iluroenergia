@@ -38,7 +38,7 @@ El **`PVPC` (Precio Voluntario para el Pequeño Consumidor)** es la tarifa eléc
 En el **mercado libre**, decenas de comercializadoras compiten diseñando ofertas tanto para viviendas como para PYMES de cualquier tamaño (`2.0TD`, `3.0TD`, `6.1TD` o alta tensión). Dentro del mercado libre existen dos grandes familias de precios:
 
 1. **Tarifas a precio fijo:** conoces de antemano cuánto cuesta cada `kWh` en cada periodo horario (`P1`, `P2`, `P3` o un precio único 24 h en `2.0TD`) durante `12 meses`. Aporta tranquilidad presupuestaria ante subidas puntuales del mercado mayorista.
-2. **Tarifas indexadas (o a coste de pool):** trasladas directamente el precio horario real del mercado eléctrico (`OMIE`) más peajes, cargos y una cuota de gestión transparente. Suelen usarse en PYMES con consumo relevante que buscan evitar primas de riesgo incorporadas en los precios fijos, asumiendo que unos meses serán más baratos y otros algo más altos.
+2. **Tarifas indexadas (o a coste de pool):** trasladan directamente el precio horario real del mercado eléctrico (`OMIE`, Operador del Mercado Ibérico de Energía) más peajes, cargos y una cuota de gestión transparente. Suelen usarse en PYMES con consumo relevante que buscan evitar primas de riesgo incorporadas en los precios fijos, asumiendo que unos meses serán más baratos y otros algo más altos.
 
 ## Comparativa práctica de modalidades
 

@@ -47,7 +47,6 @@ export function buildOrganizationSchema(
     url: orgUrl,
     email: SITE_CONFIG.contact.email,
     telephone: SITE_CONFIG.contact.whatsappE164,
-    inLanguage: lang,
     address: {
       '@type': 'PostalAddress',
       streetAddress: SITE_CONFIG.contact.address.street,
@@ -91,7 +90,7 @@ export function buildOrganizationSchema(
  * Build JSON-LD for a `Service` page, optionally marking it as a zero-cost EUR offer.
  */
 export function buildServiceSchema(opts: {
-  lang: Locale;
+  lang?: Locale;
   name: string;
   description: string;
   url: string;
@@ -104,7 +103,6 @@ export function buildServiceSchema(opts: {
     name: opts.name,
     description: opts.description,
     url: opts.url,
-    inLanguage: opts.lang,
     provider: {
       '@type': 'Organization',
       name: SITE_CONFIG.brandName,

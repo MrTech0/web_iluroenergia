@@ -178,7 +178,8 @@ describe('Schema.org JSON-LD generators', () => {
       '/web_iluroenergia/',
     );
     expect(prefixedSchema.url).toBe('https://polca.github.io/web_iluroenergia/');
-    expect(prefixedSchema.inLanguage).toBe('ca');
+    expect('inLanguage' in schema).toBe(false);
+    expect('inLanguage' in prefixedSchema).toBe(false);
   });
 
   it('builds Service schema with optional zero-price EUR Offer', () => {
@@ -193,7 +194,7 @@ describe('Schema.org JSON-LD generators', () => {
 
     expect(freeService['@context']).toBe('https://schema.org');
     expect(freeService['@type']).toBe('Service');
-    expect(freeService.inLanguage).toBe('es');
+    expect('inLanguage' in freeService).toBe(false);
     expect(freeService.offers).toMatchObject({
       '@type': 'Offer',
       price: '0',
@@ -207,6 +208,7 @@ describe('Schema.org JSON-LD generators', () => {
       url: 'https://www.iluroenergia.com/ca/serveis/fotovoltaica/',
       audience: 'Pimes i llars',
     });
+    expect('inLanguage' in paidOrUnspecifiedService).toBe(false);
     expect(paidOrUnspecifiedService.offers).toBeUndefined();
   });
 
@@ -245,7 +247,7 @@ describe('Schema.org JSON-LD generators', () => {
   });
 
   it('builds Article schema with dates, language, and Iluro Energía publisher', () => {
-    const article = buildArticleSchema({
+    const caArticle = buildArticleSchema({
       lang: 'ca',
       title: 'Què és el CUPS i on trobar-lo',
       description: 'Guia pràctica per entendre el codi CUPS.',
@@ -254,7 +256,7 @@ describe('Schema.org JSON-LD generators', () => {
       updatedAt: '2026-02-01',
     });
 
-    expect(article).toMatchObject({
+    expect(caArticle).toMatchObject({
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: 'Què és el CUPS i on trobar-lo',
@@ -269,6 +271,16 @@ describe('Schema.org JSON-LD generators', () => {
         email: SITE_CONFIG.contact.email,
       },
     });
+
+    const esArticle = buildArticleSchema({
+      lang: 'es',
+      title: 'Cómo entender tu factura de la luz',
+      description: 'Guía práctica para entender los conceptos clave.',
+      url: 'https://www.iluroenergia.com/es/wiki/entender-factura-luz/',
+      publishedAt: '2026-01-15',
+      updatedAt: '2026-02-01',
+    });
+    expect(esArticle.inLanguage).toBe('es');
   });
 
   it('builds BreadcrumbList schema with 1-based positions', () => {

@@ -22,7 +22,8 @@ test.describe('Bilingual routing, LanguageSwitcher, interactive islands, and tec
       const context = await browser.newContext({ locale: item.locale });
       const page = await context.newPage();
       await page.goto(route('/'));
-      await expect(page).toHaveURL(new RegExp(`${item.expectedPath}$`));
+      await page.waitForURL((url) => url.pathname === item.expectedPath);
+      expect(new URL(page.url()).pathname).toBe(item.expectedPath);
       await context.close();
     }
   });
@@ -38,7 +39,9 @@ test.describe('Bilingual routing, LanguageSwitcher, interactive islands, and tec
     await expect(switchToEs).toBeVisible();
     await switchToEs.click();
 
-    await expect(page).toHaveURL(new RegExp(`${route('/es/servicios/baterias-condensadores/')}$`));
+    const expectedEsPath = route('/es/servicios/baterias-condensadores/');
+    await page.waitForURL((url) => url.pathname === expectedEsPath);
+    expect(new URL(page.url()).pathname).toBe(expectedEsPath);
     const storedLang = await page.evaluate(
       (key) => window.localStorage.getItem(key),
       LANG_STORAGE_KEY,
@@ -47,7 +50,9 @@ test.describe('Bilingual routing, LanguageSwitcher, interactive islands, and tec
 
     // Revisiting root / even with ca-ES browser locale honors localStorage override -> /es/
     await page.goto(route('/'));
-    await expect(page).toHaveURL(new RegExp(`${route('/es/')}$`));
+    const expectedEsHomePath = route('/es/');
+    await page.waitForURL((url) => url.pathname === expectedEsHomePath);
+    expect(new URL(page.url()).pathname).toBe(expectedEsHomePath);
 
     await context.close();
   });
@@ -60,7 +65,9 @@ test.describe('Bilingual routing, LanguageSwitcher, interactive islands, and tec
     await expect(switchToCa).toBeVisible();
     await switchToCa.click();
 
-    await expect(page).toHaveURL(new RegExp(`${route('/ca/wiki/entendre-factura-llum/')}$`));
+    const expectedCaWikiPath = route('/ca/wiki/entendre-factura-llum/');
+    await page.waitForURL((url) => url.pathname === expectedCaWikiPath);
+    expect(new URL(page.url()).pathname).toBe(expectedCaWikiPath);
     await expect(page.locator('h1')).toContainText(/factura de la llum/i);
   });
 

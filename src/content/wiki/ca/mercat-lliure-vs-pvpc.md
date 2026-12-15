@@ -38,7 +38,7 @@ El **`PVPC` (Preu Voluntari per al Petit Consumidor)** és la tarifa elèctrica 
 Al **mercat lliure**, desenes de comercialitzadores competeixen dissenyant ofertes tant per a habitatges com per a pimes de qualsevol mida (`2.0TD`, `3.0TD`, `6.1TD` o alta tensió). Dins el mercat lliure existeixen dues grans famílies de preus:
 
 1. **Tarifes a preu fix:** saps per endavant quant costa cada `kWh` en cada període horari (`P1`, `P2`, `P3` o un preu únic 24 h en `2.0TD`) durant `12 mesos`. Aporta tranquil·litat pressupostària davant pujades puntuals del mercat majorista.
-2. **Tarifes indexades (o a cost de pool):** trasllades directament el preu horari real del mercat elèctric (`OMIE`) més peatges, càrrecs i una quota de gestió transparent. Acostumen a utilitzar-se en pimes amb consum rellevant que busquen evitar primes de risc incorporades als preus fixos, assumint que uns mesos seran més econòmics i altres una mica més alts.
+2. **Tarifes indexades (o a cost de pool):** traslladen directament el preu horari real del mercat elèctric (`OMIE`, Operador del Mercat Ibèric d’Energia) més peatges, càrrecs i una quota de gestió transparent. Acostumen a utilitzar-se en pimes amb consum rellevant que busquen evitar primes de risc incorporades als preus fixos, assumint que uns mesos seran més econòmics i altres una mica més alts.
 
 ## Comparativa pràctica de modalitats
 

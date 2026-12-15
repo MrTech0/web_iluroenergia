@@ -70,6 +70,8 @@ export interface SiteDictionary {
     freeStudyBadge: string;
     simulationBadge: string;
     simulationDisclaimer: string;
+    simulationConceptHeader: string;
+    simulationDetailHeader: string;
     spainCoverageBadge: string;
     hoursPrefix: string;
     whatsappActionLabel: string;
@@ -304,6 +306,8 @@ export interface SiteDictionary {
     title: string;
     lead: string;
     channelsHeading: string;
+    emailFieldLabel: string;
+    phoneFieldLabel: string;
     hoursLabel: string;
     addressLabel: string;
     checklistTitle: string;
@@ -314,6 +318,7 @@ export interface SiteDictionary {
   legalPages: {
     lastUpdatedLabel: string;
     pendingNotice: string;
+    sidebarLandmarkLabel: string;
     legal: {
       eyebrow: string;
       title: string;

@@ -14,8 +14,6 @@ const { lang, simulation, headingLevel = 'h2', className } = Astro.props;
 
 const dict = getDictionary(lang);
 const HeadingTag = headingLevel;
-const headerConceptLabel = lang === 'ca' ? 'Concepte revisat' : 'Concepto revisado';
-const headerDetailLabel = lang === 'ca' ? 'Referència orientativa' : 'Referencia orientativa';
 ---
 
 <article
@@ -36,16 +34,21 @@ const headerDetailLabel = lang === 'ca' ? 'Referència orientativa' : 'Referenci
 
   <p class="mt-2.5 text-base leading-relaxed text-ink-muted">{simulation.scenario}</p>
 
-  <div class="mt-6 overflow-x-auto rounded-xl border border-border bg-surface">
+  <div
+    tabindex="0"
+    role="region"
+    aria-label={simulation.title}
+    class="mt-6 overflow-x-auto rounded-xl border border-border bg-surface"
+  >
     <table class="w-full border-collapse text-left text-sm">
       <caption class="sr-only">{simulation.title}</caption>
       <thead class="border-b border-border bg-surface-subtle">
         <tr>
           <th scope="col" class="px-4 py-3 font-semibold text-ink">
-            {headerConceptLabel}
+            {dict.common.simulationConceptHeader}
           </th>
           <th scope="col" class="px-4 py-3 font-semibold text-ink">
-            {headerDetailLabel}
+            {dict.common.simulationDetailHeader}
           </th>
         </tr>
       </thead>

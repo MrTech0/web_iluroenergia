@@ -452,6 +452,10 @@ describe('src/lib/seo.ts helpers', () => {
       normalizeRouteWithTrailingSlash('/web_iluroenergia/es/wiki/cups', '/web_iluroenergia/'),
     ).toBe('/es/wiki/cups/');
     expect(normalizeCanonicalRoute('/404.html', '/')).toBe('/404.html');
+    expect(normalizeCanonicalRoute('/sitemap-index.xml', '/')).toBe('/sitemap-index.xml');
+    expect(normalizeCanonicalRoute('/llms.txt', '/')).toBe('/llms.txt');
+    expect(normalizeCanonicalRoute('/manifest.json', '/')).toBe('/manifest.json');
+    expect(normalizeCanonicalRoute('/es/wiki/tarifa-2.0td', '/')).toBe('/es/wiki/tarifa-2.0td/');
     expect(normalizeCanonicalRoute('/es/contacto', '/')).toBe('/es/contacto/');
   });
 

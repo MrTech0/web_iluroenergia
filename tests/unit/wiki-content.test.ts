@@ -6,6 +6,7 @@ import { getContainerRenderer } from '@astrojs/react/container-renderer';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { loadRenderers } from 'astro:container';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { SITE_CONFIG } from '../../src/config/site';
 import { getDictionary } from '../../src/i18n/locales';
 import { ROUTE_MAP, type Locale } from '../../src/i18n/routes';
 import {
@@ -448,6 +449,9 @@ describe('Energy Wiki pages (/es/wiki/, /ca/wiki/, and [slug])', () => {
       const esDict = getDictionary('es');
 
       expect(esHtml).toContain('<html lang="es">');
+      const esTitleMatch = /<title>([\s\S]*?)<\/title>/.exec(esHtml);
+      expect(esTitleMatch?.[1]).toBe(`${esEntry!.data.title} | ${SITE_CONFIG.brandName}`);
+      expect(esTitleMatch?.[1]).not.toContain(esDict.brandTagline);
       expectSingleH1AndMonotonicHeadings(esHtml);
       expectUniqueLabeledAsides(esHtml);
       expect(esHtml).toContain(esEntry!.data.title);
@@ -502,6 +506,9 @@ describe('Energy Wiki pages (/es/wiki/, /ca/wiki/, and [slug])', () => {
       const caDict = getDictionary('ca');
 
       expect(caHtml).toContain('<html lang="ca">');
+      const caTitleMatch = /<title>([\s\S]*?)<\/title>/.exec(caHtml);
+      expect(caTitleMatch?.[1]).toBe(`${caEntry!.data.title} | ${SITE_CONFIG.brandName}`);
+      expect(caTitleMatch?.[1]).not.toContain(caDict.brandTagline);
       expectSingleH1AndMonotonicHeadings(caHtml);
       expectUniqueLabeledAsides(caHtml);
       expect(caHtml).toContain(caDict.wikiPage.article.summaryHeading);

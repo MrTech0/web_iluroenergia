@@ -10,7 +10,7 @@ readingTimeMinutes: 6
 publishedAt: '2026-12-01'
 updatedAt: '2026-12-11'
 keyTakeaways:
-  - 'L’energia reactiva no genera treball útil, però la generen motors, compressors, cambres frigorífiques, transformadors i equips inductius habituals en pimes i tallers.'
+  - 'L’energia reactiva no genera treball útil, però l’originen motors, compressors, cambres frigorífiques, transformadors i equips inductius habituals en pimes i tallers.'
   - 'Si el teu consum de reactiva supera el 33 % de l’energia activa en els períodes P1 a P5 (factor de potència per sota de 0,95), la factura elèctrica aplica recàrrecs automàtics regulats cada mes.'
   - 'Una bateria de condensadors ben dimensionada neutralitza aquesta reactiva al teu quadre elèctric; a Iluro Energía fem la revisió inicial gratuïta i coordinem l’estudi tècnic i la instal·lació amb col·laboradors especialitzats.'
 faqs:
