@@ -8,6 +8,11 @@ updates:
       time: '07:00'
       timezone: Europe/Madrid
     open-pull-requests-limit: 5
+    ignore:
+      # `@astrojs/check` only supports TypeScript ^5.0.0 || ^6.0.0; revisit when TS 7.1+ & Astro language tools stabilize
+      - dependency-name: typescript
+        versions:
+          - '>= 7.0.0'
     commit-message:
       prefix: chore(deps)
 
