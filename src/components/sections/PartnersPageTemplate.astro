@@ -1,0 +1,162 @@
+---
+import { FaqAccordion } from '@/components/islands/FaqAccordion';
+import BreadcrumbNav from '@/components/layout/BreadcrumbNav.astro';
+import DirectContactBanner from '@/components/sections/DirectContactBanner.astro';
+import { getDictionary } from '@/i18n/locales';
+import { getLocalizedPath, ROUTE_MAP, type Locale } from '@/i18n/routes';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { resolveBuildEnv, type BuildEnv } from '@/lib/build-env';
+import { buildBreadcrumbSchema, buildFaqSchema, buildOrganizationSchema } from '@/lib/schema';
+
+export interface Props {
+  lang: Locale;
+  buildEnv?: BuildEnv;
+}
+
+const { lang, buildEnv } = Astro.props;
+
+const env = buildEnv ?? resolveBuildEnv();
+const dict = getDictionary(lang);
+
+const homeHref = getLocalizedPath('home', lang, env.basePath);
+const partnersHref = getLocalizedPath('partners', lang, env.basePath);
+const contactSectionId = lang === 'ca' ? 'contacte-colaborador' : 'contacto-colaborador';
+
+const cleanSiteUrl = env.siteUrl.trim().replace(/\/+$/g, '');
+const schemas = [
+  buildOrganizationSchema(lang, env.siteUrl, env.basePath),
+  buildFaqSchema(dict.partnersPage.faqs),
+  buildBreadcrumbSchema([
+    { name: dict.common.homeBreadcrumbLabel, url: `${cleanSiteUrl}${homeHref}` },
+    { name: dict.nav.partners, url: `${cleanSiteUrl}${partnersHref}` },
+  ]),
+];
+
+const breadcrumbs = [
+  { label: dict.common.homeBreadcrumbLabel, href: homeHref },
+  { label: dict.nav.partners, href: partnersHref, current: true },
+] as const;
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="partners"
+  title={dict.pages.partners.title}
+  description={dict.pages.partners.description}
+  canonicalPath={ROUTE_MAP.partners[lang]}
+  schemas={schemas}
+  buildEnv={env}
+>
+  <section class="border-b border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <BreadcrumbNav label={dict.common.breadcrumbLabel} items={breadcrumbs} />
+
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-brand-ink/25 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
+            {dict.partnersPage.requirementBadge}
+          </span>
+          <span class="inline-flex items-center rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-semibold text-ink">
+            {dict.common.spainCoverageBadge}
+          </span>
+        </div>
+
+        <p class="mt-5 text-sm font-semibold tracking-wide text-brand-ink">
+          {dict.partnersPage.eyebrow}
+        </p>
+
+        <h1 class="mt-2 font-display text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          {dict.partnersPage.title}
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
+          {dict.partnersPage.lead}
+        </p>
+
+        <div class="mt-7">
+          <a
+            href={`#${contactSectionId}`}
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-brand-ink/25 bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition-colors not-focus-visible:shadow-xs hover:bg-brand/90 motion-reduce:transition-none"
+          >
+            {dict.partnersPage.ctaHeading}
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 rounded-2xl border border-brand-ink/25 bg-brand-soft p-6 sm:p-8">
+        <h2 class="font-display text-xl leading-snug font-bold text-ink sm:text-2xl">
+          {dict.partnersPage.requirementTitle}
+        </h2>
+        <p class="mt-2.5 mb-0 max-w-3xl text-base leading-relaxed text-ink">
+          {dict.partnersPage.requirementBody}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-bg py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+          {dict.partnersPage.scopesTitle}
+        </h2>
+        <p class="mt-2.5 text-base leading-relaxed text-ink-muted">
+          {dict.partnersPage.scopesIntro}
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        {dict.partnersPage.scopes.map((scope) => (
+          <article class="flex min-w-0 flex-col rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-7">
+            <h3 class="font-display text-xl leading-snug font-semibold text-ink">{scope.title}</h3>
+            <p class="mt-2.5 mb-0 text-sm leading-relaxed text-ink-muted">{scope.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-border bg-surface-subtle p-6 sm:p-8">
+        <h2 class="font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+          {dict.partnersPage.supportTitle}
+        </h2>
+        <ul class="mt-4 mb-0 flex list-disc flex-col gap-3 pl-5 text-base leading-relaxed text-ink">
+          {dict.partnersPage.supportItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-bg py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+          {dict.partnersPage.faqHeading}
+        </h2>
+      </div>
+
+      <div class="mt-8 max-w-4xl">
+        <FaqAccordion
+          client:load
+          items={dict.partnersPage.faqs}
+          defaultOpenId={dict.partnersPage.faqs[0]?.id}
+          headingLevel="h3"
+        />
+      </div>
+    </div>
+  </section>
+
+  <DirectContactBanner
+    lang={lang}
+    id={contactSectionId}
+    heading={dict.partnersPage.ctaHeading}
+    description={dict.partnersPage.ctaDescription}
+    defaultProfile="colaborador"
+    defaultTopic="colaboracion"
+    buildEnv={env}
+  />
+</BaseLayout>

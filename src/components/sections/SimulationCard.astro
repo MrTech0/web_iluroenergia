@@ -1,0 +1,72 @@
+---
+import { getDictionary } from '@/i18n/locales';
+import type { SimulationCopy } from '@/i18n/locales/types';
+import type { Locale } from '@/i18n/routes';
+
+export interface Props {
+  lang: Locale;
+  simulation: SimulationCopy;
+  headingLevel?: 'h2' | 'h3';
+  className?: string;
+}
+
+const { lang, simulation, headingLevel = 'h2', className } = Astro.props;
+
+const dict = getDictionary(lang);
+const HeadingTag = headingLevel;
+const headerConceptLabel = lang === 'ca' ? 'Concepte revisat' : 'Concepto revisado';
+const headerDetailLabel = lang === 'ca' ? 'Referència orientativa' : 'Referencia orientativa';
+---
+
+<article
+  class:list={['min-w-0 rounded-2xl border border-border bg-bg p-6 shadow-xs sm:p-8', className]}
+>
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="inline-flex items-center rounded-full border border-brand-ink/25 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
+      {dict.common.simulationBadge}
+    </span>
+    <span class="inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-ink">
+      {dict.common.freeStudyBadge}
+    </span>
+  </div>
+
+  <HeadingTag class="mt-4 font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+    {simulation.title}
+  </HeadingTag>
+
+  <p class="mt-2.5 text-base leading-relaxed text-ink-muted">{simulation.scenario}</p>
+
+  <div class="mt-6 overflow-x-auto rounded-xl border border-border bg-surface">
+    <table class="w-full border-collapse text-left text-sm">
+      <caption class="sr-only">{simulation.title}</caption>
+      <thead class="border-b border-border bg-surface-subtle">
+        <tr>
+          <th scope="col" class="px-4 py-3 font-semibold text-ink">
+            {headerConceptLabel}
+          </th>
+          <th scope="col" class="px-4 py-3 font-semibold text-ink">
+            {headerDetailLabel}
+          </th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-border">
+        {simulation.rows.map((row) => (
+          <tr>
+            <th scope="row" class="px-4 py-3.5 align-top font-semibold text-ink">
+              {row.label}
+            </th>
+            <td class="px-4 py-3.5 align-top text-ink-muted">{row.value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <aside
+    aria-label={dict.common.simulationBadge}
+    class="mt-6 rounded-xl border border-brand-ink/25 bg-brand-soft p-4 text-sm leading-relaxed text-ink"
+  >
+    <p class="m-0 font-semibold text-brand-ink">{simulation.note}</p>
+    <p class="mt-1.5 mb-0 text-ink">{dict.common.simulationDisclaimer}</p>
+  </aside>
+</article>

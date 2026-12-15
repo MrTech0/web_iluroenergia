@@ -1,0 +1,50 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href: string;
+  current?: boolean;
+}
+
+export interface Props {
+  label: string;
+  items: readonly BreadcrumbItem[];
+  className?: string;
+}
+
+const { label, items, className } = Astro.props;
+---
+
+<nav aria-label={label} class:list={['mb-6', className]}>
+  <ol class="iluro-breadcrumb m-0 flex list-none flex-wrap items-center gap-y-1 p-0 text-sm">
+    {items.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          aria-current={item.current ? 'page' : undefined}
+          class:list={[
+            'inline-flex min-h-11 min-w-11 items-center rounded-md px-1.5',
+            item.current
+              ? 'font-semibold text-ink no-underline'
+              : 'font-medium text-brand-ink underline-offset-4 hover:text-ink hover:underline',
+          ]}
+        >
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .iluro-breadcrumb > li + li {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .iluro-breadcrumb > li + li::before {
+    content: '/';
+    content: '/' / '';
+    margin-inline: 0.35rem;
+    color: var(--color-ink-muted);
+  }
+</style>

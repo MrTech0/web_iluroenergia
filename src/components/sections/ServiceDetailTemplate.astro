@@ -1,0 +1,243 @@
+---
+import { FaqAccordion } from '@/components/islands/FaqAccordion';
+import BreadcrumbNav from '@/components/layout/BreadcrumbNav.astro';
+import DirectContactBanner from '@/components/sections/DirectContactBanner.astro';
+import SimulationCard from '@/components/sections/SimulationCard.astro';
+import { getDictionary } from '@/i18n/locales';
+import { getLocalizedPath, ROUTE_MAP, type Locale } from '@/i18n/routes';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { resolveBuildEnv, type BuildEnv } from '@/lib/build-env';
+import type { ContactProfile, ContactTopic } from '@/lib/contact-links';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildServiceSchema,
+} from '@/lib/schema';
+
+export type ServiceKey = 'analysis' | 'capacitors' | 'solar';
+
+export interface Props {
+  lang: Locale;
+  serviceKey: ServiceKey;
+  buildEnv?: BuildEnv;
+}
+
+const { lang, serviceKey, buildEnv } = Astro.props;
+
+const env = buildEnv ?? resolveBuildEnv();
+const dict = getDictionary(lang);
+
+const SERVICE_META: Record<
+  ServiceKey,
+  {
+    defaultProfile: ContactProfile;
+    defaultTopic: ContactTopic;
+    isDirectInHouse: boolean;
+    audienceSchema: Record<Locale, string>;
+  }
+> = {
+  analysis: {
+    defaultProfile: 'pyme',
+    defaultTopic: 'factura',
+    isDirectInHouse: true,
+    audienceSchema: {
+      es: 'PYMES y particulares en España',
+      ca: 'Pimes i particulars a Espanya',
+    },
+  },
+  capacitors: {
+    defaultProfile: 'pyme',
+    defaultTopic: 'reactiva',
+    isDirectInHouse: false,
+    audienceSchema: {
+      es: 'Principalmente PYMES y negocios en España',
+      ca: 'Principalment pimes i negocis a Espanya',
+    },
+  },
+  solar: {
+    defaultProfile: 'particular',
+    defaultTopic: 'fotovoltaica',
+    isDirectInHouse: false,
+    audienceSchema: {
+      es: 'PYMES y particulares en España',
+      ca: 'Pimes i particulars a Espanya',
+    },
+  },
+};
+
+const meta = SERVICE_META[serviceKey];
+const serviceCopy = dict.servicePages[serviceKey];
+const pageMeta = dict.pages[serviceKey];
+
+const homeHref = getLocalizedPath('home', lang, env.basePath);
+const servicesHref = `${homeHref}#${lang === 'ca' ? 'serveis' : 'servicios'}`;
+const serviceHref = getLocalizedPath(serviceKey, lang, env.basePath);
+const aboutHref = getLocalizedPath('about', lang, env.basePath);
+const contactSectionId = lang === 'ca' ? 'contacte-directe' : 'contacto-directo';
+
+const deliveryBadgeLabel = meta.isDirectInHouse
+  ? dict.aboutPage.modelDirect.badge
+  : dict.aboutPage.modelPartners.badge;
+
+const cleanSiteUrl = env.siteUrl.trim().replace(/\/+$/g, '');
+const schemas = [
+  buildOrganizationSchema(lang, env.siteUrl, env.basePath),
+  buildServiceSchema({
+    lang,
+    name: serviceCopy.title,
+    description: pageMeta.description,
+    url: `${cleanSiteUrl}${serviceHref}`,
+    audience: meta.audienceSchema[lang],
+    priceZeroOffer: true,
+  }),
+  buildFaqSchema(serviceCopy.faqs),
+  buildBreadcrumbSchema([
+    { name: dict.common.homeBreadcrumbLabel, url: `${cleanSiteUrl}${homeHref}` },
+    { name: dict.nav.services, url: `${cleanSiteUrl}${servicesHref}` },
+    { name: dict.nav[serviceKey], url: `${cleanSiteUrl}${serviceHref}` },
+  ]),
+];
+
+const breadcrumbs = [
+  { label: dict.common.homeBreadcrumbLabel, href: homeHref },
+  { label: dict.nav.services, href: servicesHref },
+  { label: dict.nav[serviceKey], href: serviceHref, current: true },
+] as const;
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey={serviceKey}
+  title={pageMeta.title}
+  description={pageMeta.description}
+  canonicalPath={ROUTE_MAP[serviceKey][lang]}
+  schemas={schemas}
+  buildEnv={env}
+>
+  <section class="border-b border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <BreadcrumbNav label={dict.common.breadcrumbLabel} items={breadcrumbs} />
+
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-brand-ink/25 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
+            {dict.common.freeStudyBadge}
+          </span>
+          <span class="inline-flex items-center rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-semibold text-ink">
+            {serviceCopy.audienceBadge}
+          </span>
+          <span class="inline-flex items-center rounded-full border border-border bg-bg px-3 py-1 text-xs font-semibold text-ink">
+            {dict.common.spainCoverageBadge}
+          </span>
+        </div>
+
+        <p class="mt-5 text-sm font-semibold tracking-wide text-brand-ink">{serviceCopy.eyebrow}</p>
+
+        <h1 class="mt-2 font-display text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          {serviceCopy.title}
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">{serviceCopy.lead}</p>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a
+            href={`#${contactSectionId}`}
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-brand-ink/25 bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition-colors not-focus-visible:shadow-xs hover:bg-brand/90 motion-reduce:transition-none"
+          >
+            {serviceCopy.ctaHeading}
+          </a>
+          <a
+            href={aboutHref}
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none"
+          >
+            {dict.hero.secondaryCta}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-bg py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-8">
+        <span
+          class:list={[
+            'inline-flex w-fit items-center rounded-full border px-3 py-1 text-xs font-semibold',
+            meta.isDirectInHouse
+              ? 'border-brand-ink/25 bg-brand-soft text-brand-ink'
+              : 'border-eco/25 bg-surface-subtle text-eco',
+          ]}
+        >
+          {deliveryBadgeLabel}
+        </span>
+
+        <h2 class="mt-4 font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+          {serviceCopy.deliveryModelTitle}
+        </h2>
+        <p class="mt-2.5 max-w-3xl text-base leading-relaxed text-ink-muted">
+          {serviceCopy.deliveryModelDescription}
+        </p>
+      </div>
+
+      <div class="mt-8 grid items-start gap-6 lg:grid-cols-12">
+        <article class="min-w-0 rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-8 lg:col-span-7">
+          <h2 class="font-display text-xl leading-snug font-bold text-ink sm:text-2xl">
+            {serviceCopy.whatWeCheckTitle}
+          </h2>
+          <ul class="mt-4 mb-0 flex list-disc flex-col gap-3 pl-5 text-base leading-relaxed text-ink">
+            {serviceCopy.whatWeCheckItems.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </article>
+
+        <aside class="min-w-0 rounded-2xl border border-border bg-surface-subtle p-6 sm:p-8 lg:col-span-5">
+          <h2 class="font-display text-xl leading-snug font-bold text-ink sm:text-2xl">
+            {serviceCopy.whatToSendTitle}
+          </h2>
+          <ol class="mt-4 mb-0 flex list-decimal flex-col gap-3 pl-5 text-base leading-relaxed text-ink">
+            {serviceCopy.whatToSendItems.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SimulationCard lang={lang} simulation={serviceCopy.simulation} headingLevel="h2" />
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-bg py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+          {serviceCopy.faqHeading}
+        </h2>
+      </div>
+
+      <div class="mt-8 max-w-4xl">
+        <FaqAccordion
+          client:load
+          items={serviceCopy.faqs}
+          defaultOpenId={serviceCopy.faqs[0]?.id}
+          headingLevel="h3"
+        />
+      </div>
+    </div>
+  </section>
+
+  <DirectContactBanner
+    lang={lang}
+    id={contactSectionId}
+    heading={serviceCopy.ctaHeading}
+    description={serviceCopy.ctaDescription}
+    defaultProfile={meta.defaultProfile}
+    defaultTopic={meta.defaultTopic}
+    buildEnv={env}
+  />
+</BaseLayout>
