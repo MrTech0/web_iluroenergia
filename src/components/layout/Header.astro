@@ -54,6 +54,11 @@ const navItems: readonly HeaderNavItem[] = [
     sectionActive: isServiceSection,
   },
   {
+    label: dict.nav.prices,
+    href: getLocalizedPath('prices', lang, env.basePath),
+    current: pageKey === 'prices',
+  },
+  {
     label: dict.nav.about,
     href: getLocalizedPath('about', lang, env.basePath),
     current: pageKey === 'about',
@@ -82,11 +87,11 @@ const mobileNavLinks: readonly MobileNavLink[] = navItems.map(({ label, href, cu
 }));
 
 const activeNavLinkClasses =
-  'inline-flex min-h-11 items-center rounded-lg border-b-2 border-brand-ink bg-brand-soft px-3 py-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors motion-reduce:transition-none';
+  'inline-flex min-h-11 items-center rounded-lg border-b-2 border-brand-ink bg-brand-soft px-2.5 py-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors motion-reduce:transition-none';
 const sectionActiveNavLinkClasses =
-  'inline-flex min-h-11 items-center rounded-lg border-b-2 border-brand-ink/70 px-3 py-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none';
+  'inline-flex min-h-11 items-center rounded-lg border-b-2 border-brand-ink/70 px-2.5 py-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none';
 const defaultNavLinkClasses =
-  'inline-flex min-h-11 items-center rounded-lg border-b-2 border-transparent px-3 py-2 text-sm font-medium whitespace-nowrap text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none';
+  'inline-flex min-h-11 items-center rounded-lg border-b-2 border-transparent px-2.5 py-2 text-sm font-medium whitespace-nowrap text-ink transition-colors hover:bg-surface-subtle motion-reduce:transition-none';
 ---
 
 <header class="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-xs">

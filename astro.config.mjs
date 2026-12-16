@@ -75,7 +75,7 @@ export default defineConfig({
           ca: 'ca',
         },
       },
-      filter: (page) => page !== rootDispatcherUrl,
+      filter: (page) => page !== rootDispatcherUrl && !page.endsWith('.json'),
       serialize: createSitemapSerializer({
         siteUrl: buildEnv.siteUrl,
         basePath: buildEnv.basePath,

@@ -1,5 +1,11 @@
 import { SITE_CONFIG } from '@/config/site';
 import { ROUTE_MAP, withBase, type Locale, type PageKey } from '@/i18n/routes';
+import {
+  formatPriceEurKwh,
+  formatPriceEurMwh,
+  resolveDisplayedDayContext,
+  type MwhPriceSnapshot,
+} from '@/lib/mwh-prices';
 import { getWikiArticlePath } from '@/lib/wiki';
 
 export interface LlmsWikiEntry {
@@ -15,6 +21,7 @@ export interface LlmsRenderOptions {
   siteUrl: string;
   basePath: string;
   articles: readonly LlmsWikiEntry[];
+  mwhSnapshot?: MwhPriceSnapshot;
 }
 
 export interface WikiCollectionLikeEntry {
@@ -115,6 +122,45 @@ function renderServicesLines(siteUrl: string, basePath: string): string[] {
   ];
 }
 
+function renderPriceTodayLines(
+  siteUrl: string,
+  basePath: string,
+  mwhSnapshot?: MwhPriceSnapshot,
+): string[] {
+  const lines: string[] = [
+    '## Precio del MWh hoy (España)',
+    '',
+    '- **Referencias oficiales publicadas:** Mercado mayorista diario (OMIE / Spot MIBEL en tramos de 15 min, relevante para PYMES e indexado) y tarifa regulada PVPC 2.0TD (`<= 10 kW`, en tramos horarios, relevante para particulares). Valores antes de impuestos.',
+    `- Precio Hoy (ES): ${buildPageUrl(siteUrl, 'prices', 'es', basePath)}`,
+    `- Preu Avui (CA): ${buildPageUrl(siteUrl, 'prices', 'ca', basePath)}`,
+    `- Snapshot JSON oficial validado: ${buildAbsoluteUrl(siteUrl, '/datos/precios-mwh.json', basePath)}`,
+  ];
+
+  if (mwhSnapshot) {
+    const context = resolveDisplayedDayContext(mwhSnapshot);
+    const activeDay = context.activeDay;
+    if (activeDay) {
+      lines.push(`- Fecha de referencia (Europe/Madrid): ${activeDay.date}`);
+      if (activeDay.omie) {
+        lines.push(
+          `- **OMIE Spot España (${activeDay.date}):** media ${formatPriceEurMwh(activeDay.omie.averageEurMwh, 'es')} €/MWh (${formatPriceEurKwh(activeDay.omie.averageEurMwh, 'es')} €/kWh), mínimo ${formatPriceEurMwh(activeDay.omie.min.priceEurMwh, 'es')} €/MWh (${activeDay.omie.min.rangeLabel}), máximo ${formatPriceEurMwh(activeDay.omie.max.priceEurMwh, 'es')} €/MWh (${activeDay.omie.max.rangeLabel}).`,
+        );
+      }
+      if (activeDay.pvpc) {
+        lines.push(
+          `- **PVPC 2.0TD (${activeDay.date}):** media ${formatPriceEurMwh(activeDay.pvpc.averageEurMwh, 'es')} €/MWh (${formatPriceEurKwh(activeDay.pvpc.averageEurMwh, 'es')} €/kWh), mínimo ${formatPriceEurMwh(activeDay.pvpc.min.priceEurMwh, 'es')} €/MWh (${activeDay.pvpc.min.rangeLabel}), máximo ${formatPriceEurMwh(activeDay.pvpc.max.priceEurMwh, 'es')} €/MWh (${activeDay.pvpc.max.rangeLabel}).`,
+        );
+      }
+    }
+    lines.push(
+      `- Fuentes verificadas: Red Eléctrica de España (REData API) y OMIE (validación cruzada automática en ${mwhSnapshot.sourceStatus.crossCheckedDates.length} sesiones, desviación máx. ${mwhSnapshot.sourceStatus.maxOmieDeltaEurMwh} €/MWh).`,
+    );
+  }
+
+  lines.push('');
+  return lines;
+}
+
 function renderCollaboratorsLines(siteUrl: string, basePath: string): string[] {
   return [
     '## Colaboradores',
@@ -196,6 +242,7 @@ export function renderLlmsTxt(opts: LlmsRenderOptions): string {
   return [
     ...renderPreambleLines(opts.siteUrl, opts.basePath),
     ...renderServicesLines(opts.siteUrl, opts.basePath),
+    ...renderPriceTodayLines(opts.siteUrl, opts.basePath, opts.mwhSnapshot),
     ...renderCollaboratorsLines(opts.siteUrl, opts.basePath),
     ...renderWikiSectionLines(opts, false),
     ...renderContactLines(opts.siteUrl, opts.basePath),
@@ -209,6 +256,7 @@ export function renderLlmsFullTxt(opts: LlmsRenderOptions): string {
   return [
     ...renderPreambleLines(opts.siteUrl, opts.basePath),
     ...renderServicesLines(opts.siteUrl, opts.basePath),
+    ...renderPriceTodayLines(opts.siteUrl, opts.basePath, opts.mwhSnapshot),
     ...renderCollaboratorsLines(opts.siteUrl, opts.basePath),
     ...renderWikiSectionLines(opts, true),
     ...renderContactLines(opts.siteUrl, opts.basePath),

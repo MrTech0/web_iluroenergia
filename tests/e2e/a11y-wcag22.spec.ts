@@ -11,6 +11,8 @@ const WCAG22_AA_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const AXE_ROUTES: readonly { name: string; path: string }[] = [
   { name: 'Home ES', path: '/es/' },
   { name: 'Home CA', path: '/ca/' },
+  { name: 'Precio Hoy ES', path: '/es/precio-hoy/' },
+  { name: 'Preu Avui CA', path: '/ca/preu-avui/' },
   { name: 'Análisis de facturas ES', path: '/es/servicios/analisis-facturas/' },
   { name: 'Bateries de condensadors CA', path: '/ca/serveis/bateries-condensadors/' },
   { name: 'Fotovoltaica ES', path: '/es/servicios/fotovoltaica/' },
@@ -32,6 +34,8 @@ const AXE_ROUTES: readonly { name: string; path: string }[] = [
 const REFLOW_ROUTES: readonly { name: string; path: string }[] = [
   { name: 'Home ES', path: '/es/' },
   { name: 'Home CA', path: '/ca/' },
+  { name: 'Precio Hoy ES', path: '/es/precio-hoy/' },
+  { name: 'Preu Avui CA', path: '/ca/preu-avui/' },
   { name: 'Análisis de facturas ES (SimulationCard)', path: '/es/servicios/analisis-facturas/' },
   {
     name: 'Bateries de condensadors CA (SimulationCard)',
@@ -234,6 +238,17 @@ test.describe('WCAG 2.2 AA accessibility, reflow, keyboard, and motion complianc
     await page.keyboard.press('Space');
     await expect(particularBtn).toHaveAttribute('aria-pressed', 'true');
 
+    // Keyboard interaction on PriceTodayDashboard (/es/precio-hoy/)
+    await page.goto(route('/es/precio-hoy/'));
+    await waitForIslandsHydrated(page);
+    const omieTab = page.getByRole('tab', { name: /Mercado mayorista/i });
+    const pvpcTab = page.getByRole('tab', { name: /Tarifa regulada/i });
+    await omieTab.focus();
+    await assertFocusedElementNotObscuredByHeader(page);
+    await expect(omieTab).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('ArrowRight');
+    await expect(pvpcTab).toHaveAttribute('aria-selected', 'true');
+
     // Keyboard interaction on WikiFilter (/es/wiki/)
     await page.goto(route('/es/wiki/'));
     await waitForIslandsHydrated(page);
@@ -250,7 +265,7 @@ test.describe('WCAG 2.2 AA accessibility, reflow, keyboard, and motion complianc
   }) => {
     // Desktop target size >= 24x24px on non-inline interactive controls
     await page.setViewportSize({ width: 1280, height: 800 });
-    for (const path of ['/es/', '/es/contacto/', '/es/wiki/']) {
+    for (const path of ['/es/', '/es/precio-hoy/', '/es/contacto/', '/es/wiki/']) {
       await page.goto(route(path));
       const undersized = await page.evaluate(() => {
         const nodes = Array.from(

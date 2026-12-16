@@ -16,6 +16,7 @@ export type PageKey =
   | 'analysis'
   | 'capacitors'
   | 'solar'
+  | 'prices'
   | 'about'
   | 'partners'
   | 'wiki'
@@ -44,6 +45,10 @@ export const ROUTE_MAP: Record<PageKey, Record<Locale, string>> = {
   solar: {
     es: '/es/servicios/fotovoltaica/',
     ca: '/ca/serveis/fotovoltaica/',
+  },
+  prices: {
+    es: '/es/precio-hoy/',
+    ca: '/ca/preu-avui/',
   },
   about: {
     es: '/es/nosotros/',

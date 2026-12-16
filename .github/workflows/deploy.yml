@@ -6,6 +6,10 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '15 5 * * *'
+    - cron: '25 14 * * *'
+    - cron: '15 20 * * *'
 
 permissions:
   contents: read
@@ -45,6 +49,9 @@ jobs:
       - name: Run Astro and TypeScript typechecks
         run: pnpm check
 
+      - name: Update daily MWh prices from REE REData and OMIE
+        run: pnpm prices:update
+
       - name: Run Vitest unit & SSR suite
         run: pnpm test
 
@@ -66,7 +73,7 @@ jobs:
           retention-days: 7
 
       - name: Upload GitHub Pages artifact
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ./dist
@@ -74,7 +81,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: build
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
     runs-on: ubuntu-latest
     concurrency:
       group: pages

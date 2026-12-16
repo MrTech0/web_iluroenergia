@@ -40,6 +40,7 @@ export const ca: SiteDictionary = {
     analysis: 'Anàlisi de factures',
     capacitors: 'Bateries de condensadors',
     solar: 'Fotovoltaica',
+    prices: 'Preu Avui',
     about: 'Nosaltres',
     wiki: 'Wiki',
     partners: 'Col·laboradors',
@@ -86,6 +87,11 @@ export const ca: SiteDictionary = {
       title: 'Estudi honest de fotovoltaica per a pimes i llars | Iluro Energía',
       description:
         'Estudi gratuït i sense compromís de plaques solars a tota Espanya. Valorem amb claredat si et surt rendible o no i t’acompanyem en tot el procés.',
+    },
+    prices: {
+      title: 'Preu del MWh avui a Espanya (OMIE i PVPC) | Iluro Energía',
+      description:
+        'Consulta el preu mitjà diari, mínim i màxim del MWh a Espanya avui i demà al mercat majorista (OMIE) i la tarifa regulada PVPC. Dades oficials de REE i OMIE.',
     },
     about: {
       title: 'Nosaltres i mètode de principi a fi | Iluro Energía',
@@ -747,5 +753,128 @@ export const ca: SiteDictionary = {
     languageBarLabel: 'Idioma disponible',
     spanishLinkLabel: 'Continuar en Español',
     catalanLinkLabel: 'Canviar a Català',
+  },
+  homePricePreview: {
+    eyebrow: 'Mercat elèctric a Espanya · Dades oficials',
+    heading: 'Preu mitjà del MWh avui',
+    subheading:
+      'Referència diària verificada a Red Eléctrica de España (REData) i OMIE, abans d’impostos.',
+    omieLabel: 'Mercat majorista (OMIE · Pimes / indexat)',
+    pvpcLabel: 'Tarifa regulada (PVPC 2.0TD · Particulars)',
+    meanLabel: 'Mitjana avui',
+    minLabel: 'Mínim',
+    maxLabel: 'Màxim',
+    sourceBadge: 'REE + OMIE verificats',
+    ctaLabel: 'Veure detall horari a Preu Avui',
+  },
+  priceTodayPage: {
+    eyebrow: 'Observatori diari d’energia · Espanya',
+    title: 'Preu del MWh avui a Espanya',
+    lead: 'Consulta d’un cop d’ull el preu mitjà, mínim i màxim del megawatt hora al mercat majorista (OMIE) i a la tarifa regulada (PVPC), explicat en llenguatge planer.',
+    badges: {
+      officialSources: 'Fonts oficials: Red Eléctrica (REData) i OMIE',
+      timezone: 'Horari peninsular (Europe/Madrid)',
+      beforeTaxes: 'Preus abans d’impostos',
+    },
+    tabsAriaLabel: 'Selecciona la referència del mercat elèctric',
+    marketTabs: {
+      omie: {
+        label: 'Mercat majorista (OMIE)',
+        shortLabel: 'OMIE Spot',
+        description:
+          'Preu de generació casat al mercat diari ibèric (pool). És la xifra que surt als mitjans i la base de les tarifes indexades per a pimes i indústria abans de peatges, càrrecs, ajust i marge.',
+        audienceTag: 'Referència per a pimes / indexat',
+        resolutionNote: 'Subhasta diària publicada en 96 trams de 15 minuts.',
+      },
+      pvpc: {
+        label: 'Tarifa regulada (PVPC 2.0TD)',
+        shortLabel: 'PVPC',
+        description:
+          'Preu Voluntari per al Petit Consumidor (potències fins a 10 kW). Integra mercat diari, cistella de futurs, peatges d’accés, càrrecs i ajust del sistema abans d’impostos (IEE i IVA).',
+        audienceTag: 'Referència per a llars / <= 10 kW',
+        resolutionNote: 'Tarifa oficial publicada en 24 trams horaris al dia.',
+      },
+    },
+    daySwitchAriaLabel: 'Selecciona la jornada publicada',
+    days: {
+      today: 'Avui',
+      tomorrow: 'Demà',
+      tomorrowUnavailable: 'Demà encara no publicat (OMIE ~14:45 h · PVPC ~20:45 h)',
+    },
+    staleNoticePrefix: 'Mostrant l’última jornada oficial completa disponible:',
+    kpis: {
+      averageLabel: 'Preu mitjà del dia',
+      minLabel: 'Tram més barat (vall)',
+      maxLabel: 'Tram més car (punta)',
+      kwhSuffix: '€/kWh equiv.',
+      mwhSuffix: '€/MWh',
+      vsYesterdayPrefix: 'Respecte d’ahir:',
+      higherThanYesterday: 'més car que ahir',
+      lowerThanYesterday: 'més barat que ahir',
+      equalToYesterday: 'sense variació respecte d’ahir',
+      noYesterdayComparison: 'Sense comparativa prèvia disponible en aquest resum',
+      tierLabels: {
+        low: 'Tram baix',
+        mid: 'Tram mitjà',
+        high: 'Tram alt',
+      },
+    },
+    chart: {
+      heading: 'Evolució per hores',
+      captionPrefix: 'Detall horari de preus d’electricitat a Espanya per al',
+      averageLineLabel: 'Mitjana del dia',
+      showTableLabel: 'Mostra la taula detallada',
+      hideTableLabel: 'Amaga la taula detallada',
+      showQuartersLabel: 'Veure els 96 trams de 15 min',
+      showHoursLabel: 'Veure resum per 24 hores',
+      tableHeaders: {
+        interval: 'Franja horària',
+        level: 'Nivell',
+        priceMwh: 'Preu (€/MWh)',
+        priceKwh: 'Equiv. (€/kWh)',
+        rangeNote: 'Rang dins l’hora',
+      },
+    },
+    weekHistory: {
+      heading: 'Context dels últims 7 dies',
+      subheading: 'Comparativa ràpida de les mitjanes diàries recents a Espanya (€/MWh).',
+      dateHeader: 'Data',
+      omieAvgHeader: 'Mitjana OMIE (€/MWh)',
+      pvpcAvgHeader: 'Mitjana PVPC (€/MWh)',
+    },
+    explain: {
+      heading: 'Com interpretar aquest preu respecte de la teva factura?',
+      subheading:
+        'Ni pimes ni llars paguen únicament el número del pool: t’ajudem a saber si la teva tarifa actual està ben ajustada.',
+      cards: [
+        {
+          title: '1. Mercat majorista (OMIE) vs. la teva factura',
+          description:
+            'El preu OMIE reflecteix només la casació majorista de l’energia. A aquest valor s’hi sumen pèrdues de xarxa, serveis d’ajust, peatges, càrrecs regulats i, si escau, el marge de comercialització.',
+        },
+        {
+          title: '2. Tarifa fixa vs. tarifa indexada o PVPC',
+          description:
+            'Amb una tarifa fixa no canvies de preu cada hora, però moltes renovacions apliquen marges alts sense avís. Amb indexat o PVPC trasllades la corba horària directament.',
+        },
+        {
+          title: '3. Comprovació gratuïta amb les teves dades reals',
+          description:
+            'Si dubtes de si et compensa fix o indexat o si pagues de més en potència o reactiva, envia’ns la factura per WhatsApp o correu i ho revisem sense compromís.',
+        },
+      ],
+    },
+    methodology: {
+      heading: 'Fiabilitat i origen oficial de les dades',
+      sourcesText:
+        'Dades descarregades automàticament de l’API oficial REData de Red Eléctrica de España (Redeia) i contrastades amb els fitxers oficials d’OMIE (Operador del Mercat Ibèric d’Energia).',
+      updatedPrefix: 'Última captura verificada:',
+      crossCheckVerifiedPrefix: 'Validació creuada REE ↔ OMIE verificada en',
+      crossCheckVerifiedSuffix: 'sessions recents (desviació màxima',
+      fallbackNoticeSeed: 'Mostrant l’últim snapshot oficial verificat en memòria cau.',
+    },
+    ctaHeading: 'Vols saber quant pagaries amb la teva factura optimitzada?',
+    ctaDescription:
+      'Envia’ns una foto o PDF de la teva factura actual per WhatsApp o correu electrònic. Comparem múltiples comercialitzadores de manera independent i et responem amb claredat.',
   },
 };

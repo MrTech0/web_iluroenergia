@@ -148,8 +148,22 @@ test.describe('Bilingual routing, LanguageSwitcher, interactive islands, and tec
     const llmsBody = await llmsRes.text();
     expect(llmsBody).toContain(`# ${SITE_CONFIG.brandName}`);
     expect(llmsBody).toContain('## Servicios');
+    expect(llmsBody).toContain('## Precio del MWh hoy (España)');
+    expect(llmsBody).toContain('/es/precio-hoy/');
+    expect(llmsBody).toContain('/datos/precios-mwh.json');
     expect(llmsBody).toContain('Mataró');
     expect(llmsBody).toContain(SITE_CONFIG.contact.email);
+
+    const pricesJsonRes = await request.get(route('/datos/precios-mwh.json'));
+    expect(pricesJsonRes.status()).toBe(200);
+    const pricesJson = (await pricesJsonRes.json()) as {
+      version: number;
+      timezone: string;
+      days: unknown[];
+    };
+    expect(pricesJson.version).toBe(1);
+    expect(pricesJson.timezone).toBe('Europe/Madrid');
+    expect(pricesJson.days.length).toBeGreaterThanOrEqual(7);
 
     const llmsFullRes = await request.get(route('/llms-full.txt'));
     expect(llmsFullRes.status()).toBe(200);
@@ -178,7 +192,7 @@ test.describe('Bilingual routing, LanguageSwitcher, interactive islands, and tec
     expect(sitemap0Res.status()).toBe(200);
     const sitemap0Xml = await sitemap0Res.text();
     const urlBlocks = sitemap0Xml.match(/<url>[\s\S]*?<\/url>/g) ?? [];
-    expect(urlBlocks).toHaveLength(36);
+    expect(urlBlocks).toHaveLength(38);
     expect(sitemap0Xml).not.toContain('404.html');
 
     const lookup = buildSitemapHreflangLookup(buildEnv);
@@ -204,5 +218,43 @@ test.describe('Bilingual routing, LanguageSwitcher, interactive islands, and tec
     expect(notFoundHtml).toContain('Pàgina no trobada');
     expect(notFoundHtml).toContain(`href="${route('/es/')}"`);
     expect(notFoundHtml).toContain(`href="${route('/ca/')}"`);
+  });
+
+  test('Precio Hoy / Preu Avui switches OMIE/PVPC tabs, expands 96 quarter-hours, and translates routes', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(route('/es/precio-hoy/'));
+    await waitForIslandsHydrated(page);
+
+    const headerOverflow = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(headerOverflow.scrollWidth).toBeLessThanOrEqual(headerOverflow.clientWidth);
+
+    await expect(page.locator('h1')).toContainText(/Precio del MWh hoy en España/i);
+    await expect(page.locator('main [role="tabpanel"]:not([hidden]) table tbody tr')).toHaveCount(
+      24,
+    );
+
+    const quarterToggle = page.locator('main button[aria-expanded]').first();
+    await expect(quarterToggle).toHaveAttribute('aria-expanded', 'false');
+    await quarterToggle.click();
+    await expect(quarterToggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('main [role="tabpanel"]:not([hidden]) table tbody tr')).toHaveCount(
+      96,
+    );
+
+    await page.getByRole('tab', { name: /Tarifa regulada/i }).click();
+    await expect(page.locator('main [role="tabpanel"]:not([hidden]) table tbody tr')).toHaveCount(
+      24,
+    );
+
+    const switchToCa = page.locator('header nav a[lang="ca"]').first();
+    await switchToCa.click();
+    const expectedCaPath = route('/ca/preu-avui/');
+    await page.waitForURL((url) => url.pathname === expectedCaPath);
+    await expect(page.locator('h1')).toContainText(/Preu del MWh avui a Espanya/i);
   });
 });

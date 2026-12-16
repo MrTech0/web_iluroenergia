@@ -6,6 +6,7 @@ import {
   renderRobotsTxt,
   type LlmsWikiEntry,
 } from '../../src/lib/llms';
+import { loadMwhPriceSnapshot } from '../../src/lib/mwh-store';
 import { checkWikiParity, getWikiArticlePath } from '../../src/lib/wiki';
 
 const SAMPLE_ARTICLES: readonly LlmsWikiEntry[] = [
@@ -113,11 +114,18 @@ describe('renderLlmsTxt & renderLlmsFullTxt', () => {
       siteUrl: 'https://www.iluroenergia.com/',
       basePath: '/',
       articles: SAMPLE_ARTICLES,
+      mwhSnapshot: loadMwhPriceSnapshot(),
     });
 
     expect(llms).toContain(`# ${SITE_CONFIG.brandName}`);
     expect(llms).toContain('> ');
     expect(llms).toContain('## Servicios');
+    expect(llms).toContain('## Precio del MWh hoy (España)');
+    expect(llms).toContain('https://www.iluroenergia.com/es/precio-hoy/');
+    expect(llms).toContain('https://www.iluroenergia.com/ca/preu-avui/');
+    expect(llms).toContain('https://www.iluroenergia.com/datos/precios-mwh.json');
+    expect(llms).toContain('OMIE Spot España');
+    expect(llms).toContain('PVPC 2.0TD');
     expect(llms).toContain('## Colaboradores');
     expect(llms).toContain('## Wiki');
     expect(llms).toContain('## Contacto');

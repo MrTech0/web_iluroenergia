@@ -12,6 +12,7 @@
     "lint": "oxlint .",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
+    "prices:update": "node scripts/update-mwh-prices.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },

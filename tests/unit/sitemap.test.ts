@@ -21,13 +21,13 @@ describe('src/lib/sitemap.ts (@astrojs/sitemap serialize parity)', () => {
     });
   });
 
-  it('attaches symmetric es-ES, ca, and x-default links for all 36 localized URLs in production', () => {
+  it('attaches symmetric es-ES, ca, and x-default links for all 38 localized URLs in production', () => {
     const siteUrl = 'https://www.iluroenergia.com';
     const basePath = '/';
     const lookup = buildSitemapHreflangLookup({ siteUrl, basePath });
     const serialize = createSitemapSerializer({ siteUrl, basePath });
 
-    expect(lookup.size).toBe(36);
+    expect(lookup.size).toBe(38);
 
     for (const [url, expected] of lookup.entries()) {
       const serialized = serialize({ url });
@@ -49,13 +49,13 @@ describe('src/lib/sitemap.ts (@astrojs/sitemap serialize parity)', () => {
     ]);
   });
 
-  it('applies staging BASE_PATH cleanly to all 36 localized sitemap entries and leaves unknown URLs untouched', () => {
+  it('applies staging BASE_PATH cleanly to all 38 localized sitemap entries and leaves unknown URLs untouched', () => {
     const siteUrl = 'https://org.github.io';
     const basePath = '/web_iluroenergia/';
     const lookup = buildSitemapHreflangLookup({ siteUrl, basePath });
     const serialize = createSitemapSerializer({ siteUrl, basePath });
 
-    expect(lookup.size).toBe(36);
+    expect(lookup.size).toBe(38);
 
     const wikiItem = serialize({
       url: 'https://org.github.io/web_iluroenergia/ca/wiki/mercat-lliure-vs-pvpc/',
