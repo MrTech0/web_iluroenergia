@@ -28,7 +28,7 @@ function MarketMiniCard(opts: {
   maxLabel: string;
 }): React.JSX.Element {
   return (
-    <div className="min-w-0 rounded-xl border border-border bg-surface p-4 sm:p-5">
+    <div className="max-w-full min-w-0 rounded-xl border border-border bg-surface p-3.5 sm:p-5">
       <p className="m-0 text-xs font-semibold tracking-wide text-ink-muted uppercase">
         {opts.title}
       </p>
@@ -81,9 +81,9 @@ export function HomePriceBannerIsland({
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-bg p-5 shadow-xs sm:p-6 lg:p-7">
+    <div className="max-w-full min-w-0 rounded-2xl border border-border bg-bg p-4 shadow-xs sm:p-6 lg:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0">
+        <div className="max-w-full min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-eco/25 bg-surface px-3 py-1 text-xs font-semibold text-eco">
               <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
@@ -101,7 +101,7 @@ export function HomePriceBannerIsland({
 
         <a
           href={detailsHref}
-          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-brand-ink/25 bg-brand px-4 py-2 text-sm font-semibold text-ink transition-colors not-focus-visible:shadow-xs hover:bg-brand/90 motion-reduce:transition-none"
+          className="inline-flex min-h-11 max-w-full min-w-11 items-center justify-center gap-2 rounded-lg border border-brand-ink/25 bg-brand px-3.5 py-2 text-center text-sm font-semibold text-ink transition-colors not-focus-visible:shadow-xs hover:bg-brand/90 motion-reduce:transition-none sm:px-4"
         >
           <span>{copy.ctaLabel}</span>
           <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
