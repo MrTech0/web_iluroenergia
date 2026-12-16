@@ -56,8 +56,8 @@ Antes de activar el dominio en producción, confirmar y actualizar [`src/config/
 
 - [x] **NIF / CIF definitivo:** confirmado `B02941060` (`legal.nifValue = 'B02941060'`, `legal.nifPending = false`).
 - [x] **Datos del Registro Mercantil:** confirmados (`Registro Mercantil de Barcelona, Tomo 47623, Folio 53, Sección 8ª, Hoja B-557407, Inscripción 1ª`, `legal.registryPending = false`).
-- [x] **Teléfono fijo y horario:** confirmados `93 742 40 91` (`+34937424091`) y atención **de lunes a viernes (`08:00–14:00`)** en `SITE_CONFIG`, `llms.ts` y `schema.ts`.
-- [x] **Canal WhatsApp y correo:** verificados `info@iluroenergia.com` y `+34 665 29 10 75`.
+- [x] **Teléfono y horario:** confirmados `691 26 95 54` (`+34691269554`) y atención **de lunes a viernes (`08:00–14:00`)** en `SITE_CONFIG`, `llms.ts` y `schema.ts`.
+- [x] **Canal WhatsApp y correo:** verificados `info@iluroenergia.com` y `+34 691 26 95 54`.
 
 ---
 

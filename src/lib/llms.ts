@@ -133,7 +133,7 @@ function renderContactLines(siteUrl: string, basePath: string): string[] {
     '',
     `- Sede: ${address.street}, ${address.postalCode} ${address.city} (${address.region}, ${address.countryCode}) — operativa en toda España`,
     `- WhatsApp: ${whatsappDisplay}`,
-    `- Teléfono fijo: ${landline}`,
+    `- Teléfono: ${landline}`,
     `- Correo electrónico: ${email}`,
     `- Horario de atención: ${hoursDisplay.es}`,
     `- Contacto (ES): ${buildPageUrl(siteUrl, 'contact', 'es', basePath)}`,

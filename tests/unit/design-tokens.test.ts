@@ -117,11 +117,11 @@ describe('SITE_CONFIG confirmed business and contact constants', () => {
     expect(SITE_CONFIG.brandName).toBe('Iluro Energía');
     expect(SITE_CONFIG.canonicalOrigin).toBe('https://www.iluroenergia.com');
     expect(SITE_CONFIG.contact.email).toBe('info@iluroenergia.com');
-    expect(SITE_CONFIG.contact.whatsappE164).toBe('+34665291075');
-    expect(SITE_CONFIG.contact.whatsappDigits).toBe('34665291075');
-    expect(SITE_CONFIG.contact.whatsappDisplay).toBe('+34 665 29 10 75');
-    expect(SITE_CONFIG.contact.landline).toBe('93 742 40 91');
-    expect(SITE_CONFIG.contact.landlineHref).toBe('+34937424091');
+    expect(SITE_CONFIG.contact.whatsappE164).toBe('+34691269554');
+    expect(SITE_CONFIG.contact.whatsappDigits).toBe('34691269554');
+    expect(SITE_CONFIG.contact.whatsappDisplay).toBe('+34 691 26 95 54');
+    expect(SITE_CONFIG.contact.landline).toBe('691 26 95 54');
+    expect(SITE_CONFIG.contact.landlineHref).toBe('+34691269554');
     expect(SITE_CONFIG.contact.hours).toBe('08:00–14:00');
     expect(SITE_CONFIG.contact.hoursDisplay).toEqual({
       es: '08:00–14:00 (de lunes a viernes)',

@@ -7,11 +7,11 @@ export const SITE_CONFIG = {
   canonicalOrigin: 'https://www.iluroenergia.com',
   contact: {
     email: 'info@iluroenergia.com',
-    whatsappE164: '+34665291075',
-    whatsappDigits: '34665291075',
-    whatsappDisplay: '+34 665 29 10 75',
-    landline: '93 742 40 91',
-    landlineHref: '+34937424091',
+    whatsappE164: '+34691269554',
+    whatsappDigits: '34691269554',
+    whatsappDisplay: '+34 691 26 95 54',
+    landline: '691 26 95 54',
+    landlineHref: '+34691269554',
     hours: '08:00–14:00',
     hoursDisplay: {
       es: '08:00–14:00 (de lunes a viernes)',

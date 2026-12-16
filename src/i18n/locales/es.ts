@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '@/config/site';
 import type { SiteDictionary } from './types';
 
 export const es: SiteDictionary = {
@@ -103,8 +104,7 @@ export const es: SiteDictionary = {
     },
     contact: {
       title: 'Contacto directo sin formularios | Iluro Energía',
-      description:
-        'Envíanos tu factura o consulta por WhatsApp, correo electrónico o teléfono (+34 665 29 10 75 · info@iluroenergia.com · 08:00–14:00). Atención en toda España.',
+      description: `Envíanos tu factura o consulta por WhatsApp, correo electrónico o teléfono (${SITE_CONFIG.contact.whatsappDisplay} · ${SITE_CONFIG.contact.email} · ${SITE_CONFIG.contact.hours}). Atención en toda España.`,
     },
     legal: {
       title: 'Aviso Legal | Iluro Energía',
@@ -677,7 +677,7 @@ export const es: SiteDictionary = {
     emailLabel: 'Abrir correo electrónico',
     copyEmailLabel: 'Copiar dirección de correo',
     emailCopiedLabel: 'Correo copiado',
-    phoneLabel: 'Llamar al teléfono fijo',
+    phoneLabel: 'Llamar por teléfono',
     hoursLabel: 'Horario de atención',
     privacyNote:
       'Sin formularios ni subida de archivos en servidores externos. Al escribirnos aceptas nuestra',
@@ -689,7 +689,7 @@ export const es: SiteDictionary = {
     lead: 'Tal como atendemos a nuestros clientes de siempre: sin formularios largos, con respuesta cercana y ágil por WhatsApp, correo electrónico o teléfono.',
     channelsHeading: 'Datos de contacto verificados',
     emailFieldLabel: 'Correo electrónico',
-    phoneFieldLabel: 'Teléfono fijo',
+    phoneFieldLabel: 'Teléfono',
     hoursLabel: 'Horario de atención al cliente',
     addressLabel: 'Oficina en Mataró (operativa en toda España)',
     checklistTitle: 'Qué mandarnos para empezar en 30 segundos',

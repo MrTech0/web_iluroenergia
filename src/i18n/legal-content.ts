@@ -52,8 +52,8 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
         { term: 'Domicilio social', value: FULL_ADDRESS },
         { term: 'Correo electrónico', value: SITE_CONFIG.contact.email },
         {
-          term: 'Teléfonos de contacto',
-          value: `${SITE_CONFIG.contact.landline} (fijo) · ${SITE_CONFIG.contact.whatsappDisplay} (WhatsApp)`,
+          term: 'Teléfono de contacto',
+          value: `${SITE_CONFIG.contact.landline} (llamada telefónica) · ${SITE_CONFIG.contact.whatsappDisplay} (WhatsApp)`,
         },
         { term: 'Horario de atención', value: SITE_CONFIG.contact.hoursDisplay.es },
         { term: 'Sitio web oficial', value: SITE_CONFIG.canonicalOrigin },
@@ -158,7 +158,7 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
           bullets: [
             'Colaboradores técnicos especializados: si solicitas un estudio o ejecución de batería de condensadores o fotovoltaica, compartimos los datos técnicos de tu suministro (consumo, CUPS, ubicación y contacto) con nuestros colaboradores técnicos especializados encargados del dimensionamiento e instalación.',
             'Comercializadoras de luz o gas: únicamente cuando nos confirmas de forma expresa la contratación o cambio de tarifa con la compañía elegida.',
-            'Aviso sobre el canal WhatsApp: si decides iniciar el contacto a través de WhatsApp (WhatsApp Ireland Limited / Meta), la transmisión de mensajes y archivos adjuntos por dicha aplicación se rige adicionalmente por las condiciones y política de privacidad de WhatsApp, lo que puede implicar transferencias internacionales gestionadas por esa plataforma. Si prefieres evitar aplicaciones de mensajería externa, puedes contactarnos por correo electrónico directo o teléfono fijo.',
+            'Aviso sobre el canal WhatsApp: si decides iniciar el contacto a través de WhatsApp (WhatsApp Ireland Limited / Meta), la transmisión de mensajes y archivos adjuntos por dicha aplicación se rige adicionalmente por las condiciones y política de privacidad de WhatsApp, lo que puede implicar transferencias internacionales gestionadas por esa plataforma. Si prefieres evitar aplicaciones de mensajería externa, puedes contactarnos por correo electrónico directo o llamada telefónica.',
           ],
         },
         {
@@ -269,7 +269,7 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
           id: 'contacto-barreras',
           title: '3. Comunicación de barreras y solicitud de información accesible',
           paragraphs: [
-            `Si encuentras cualquier dificultad para acceder a una guía, factura orientativa o canal de contacto, o prefieres que te facilitemos cualquier información en formato alternativo, contáctanos directamente en ${SITE_CONFIG.contact.email}, en el teléfono fijo ${SITE_CONFIG.contact.landline} o por WhatsApp en ${SITE_CONFIG.contact.whatsappDisplay} (${SITE_CONFIG.contact.hoursDisplay.es}).`,
+            `Si encuentras cualquier dificultad para acceder a una guía, factura orientativa o canal de contacto, o prefieres que te facilitemos cualquier información en formato alternativo, contáctanos directamente en ${SITE_CONFIG.contact.email}, en el teléfono ${SITE_CONFIG.contact.landline} o por WhatsApp en ${SITE_CONFIG.contact.whatsappDisplay} (${SITE_CONFIG.contact.hoursDisplay.es}).`,
             'Cada aviso recibido se revisa de forma prioritaria para corregir la barrera y ofrecerte asistencia directa sin esperas.',
           ],
         },
@@ -300,8 +300,8 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
         { term: 'Domicili social', value: FULL_ADDRESS_CA },
         { term: 'Correu electrònic', value: SITE_CONFIG.contact.email },
         {
-          term: 'Telèfons de contacte',
-          value: `${SITE_CONFIG.contact.landline} (fix) · ${SITE_CONFIG.contact.whatsappDisplay} (WhatsApp)`,
+          term: 'Telèfon de contacte',
+          value: `${SITE_CONFIG.contact.landline} (trucada telefònica) · ${SITE_CONFIG.contact.whatsappDisplay} (WhatsApp)`,
         },
         { term: 'Horari d’atenció', value: SITE_CONFIG.contact.hoursDisplay.ca },
         { term: 'Lloc web oficial', value: SITE_CONFIG.canonicalOrigin },
@@ -406,7 +406,7 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
           bullets: [
             'Col·laboradors tècnics especialitzats: si sol·licites un estudi o execució de bateria de condensadors o fotovoltaica, compartim les dades tècniques del teu subministrament (consum, CUPS, ubicació i contacte) amb els nostres col·laboradors tècnics especialitzats encarregats del dimensionament i la instal·lació.',
             'Comercialitzadores de llum o gas: únicament quan ens confirmes de manera expressa la contractació o canvi de tarifa amb la companyia escollida.',
-            'Avís sobre el canal WhatsApp: si decideixes iniciar el contacte a través de WhatsApp (WhatsApp Ireland Limited / Meta), la transmissió de missatges i fitxers adjunts per aquesta aplicació es regeix addicionalment per les condicions i política de privacitat de WhatsApp, fet que pot implicar transferències internacionals gestionades per aquesta plataforma. Si prefereixes evitar aplicacions de missatgeria externa, pots contactar-nos per correu electrònic directe o telèfon fix.',
+            'Avís sobre el canal WhatsApp: si decideixes iniciar el contacte a través de WhatsApp (WhatsApp Ireland Limited / Meta), la transmissió de missatges i fitxers adjunts per aquesta aplicació es regeix addicionalment per les condicions i política de privacitat de WhatsApp, fet que pot implicar transferències internacionals gestionades per aquesta plataforma. Si prefereixes evitar aplicacions de missatgeria externa, pots contactar-nos per correu electrònic directe o trucada telefònica.',
           ],
         },
         {
@@ -517,7 +517,7 @@ const LEGAL_DOCUMENTS: Record<Locale, Record<LegalPageKey, LegalDocumentContent>
           id: 'contacte-barreres',
           title: '3. Comunicació de barreres i sol·licitud d’informació accessible',
           paragraphs: [
-            `Si trobes qualsevol dificultat per accedir a una guia, factura orientativa o canal de contacte, o prefereixes que et facilitem qualsevol informació en format alternatiu, contacta’ns directament a ${SITE_CONFIG.contact.email}, al telèfon fix ${SITE_CONFIG.contact.landline} o per WhatsApp al ${SITE_CONFIG.contact.whatsappDisplay} (${SITE_CONFIG.contact.hoursDisplay.ca}).`,
+            `Si trobes qualsevol dificultat per accedir a una guia, factura orientativa o canal de contacte, o prefereixes que et facilitem qualsevol informació en format alternatiu, contacta’ns directament a ${SITE_CONFIG.contact.email}, al telèfon ${SITE_CONFIG.contact.landline} o per WhatsApp al ${SITE_CONFIG.contact.whatsappDisplay} (${SITE_CONFIG.contact.hoursDisplay.ca}).`,
             'Cada avís rebut es revisa de manera prioritària per corregir la barrera i oferir-te assistència directa sense esperes.',
           ],
         },
