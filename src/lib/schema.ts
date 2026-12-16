@@ -183,6 +183,55 @@ export function buildArticleSchema(opts: {
 }
 
 /**
+ * Build JSON-LD for the daily Spain MWh prices `Dataset` page attributing REE REData and OMIE.
+ */
+export function buildPriceTodayDatasetSchema(opts: {
+  lang: Locale;
+  name: string;
+  description: string;
+  url: string;
+  dateModified: string;
+  temporalCoverage: string;
+  distributionUrl: string;
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    inLanguage: opts.lang,
+    spatialCoverage: AREA_SERVED_SPAIN,
+    temporalCoverage: opts.temporalCoverage,
+    dateModified: opts.dateModified,
+    creator: [
+      {
+        '@type': 'Organization',
+        name: 'Red Eléctrica de España (REData / Redeia)',
+        url: 'https://www.ree.es/',
+      },
+      {
+        '@type': 'Organization',
+        name: 'OMIE (Operador del Mercado Ibérico de Energía)',
+        url: 'https://www.omie.es/',
+      },
+    ],
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.brandName,
+      email: SITE_CONFIG.contact.email,
+    },
+    distribution: [
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: opts.distributionUrl,
+      },
+    ],
+  };
+}
+
+/**
  * Build JSON-LD for a `BreadcrumbList` with 1-based item positions.
  */
 export function buildBreadcrumbSchema(

@@ -117,6 +117,8 @@ describe('Home pages (/es/ and /ca/)', () => {
     expect(html).toContain('data-method-diagram');
 
     expect(html).toContain(dict.hero.title);
+    expect(html).toContain(dict.homePricePreview.heading);
+    expect(html).toContain('href="/es/precio-hoy/"');
     expect(html).toContain(dict.audienceSplit.pymes.badge);
     expect(html).toContain(dict.audienceSplit.particulares.badge);
     expect(html).toContain(dict.pillars.analysis.title);
@@ -179,6 +181,7 @@ describe('Home pages (/es/ and /ca/)', () => {
     expect(html).toContain(dict.homeFaq.items[0]!.answer);
 
     expect(html).toContain('href="/web_iluroenergia/ca/serveis/analisi-factures/"');
+    expect(html).toContain('href="/web_iluroenergia/ca/preu-avui/"');
     expect(html).toContain('href="/web_iluroenergia/ca/serveis/bateries-condensadors/"');
     expect(html).toContain('href="/web_iluroenergia/ca/serveis/fotovoltaica/"');
     expect(html).toContain('href="/web_iluroenergia/ca/wiki/"');

@@ -87,6 +87,7 @@ export interface SiteDictionary {
     analysis: string;
     capacitors: string;
     solar: string;
+    prices: string;
     about: string;
     wiki: string;
     partners: string;
@@ -358,5 +359,109 @@ export interface SiteDictionary {
     languageBarLabel: string;
     spanishLinkLabel: string;
     catalanLinkLabel: string;
+  };
+  homePricePreview: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    omieLabel: string;
+    pvpcLabel: string;
+    meanLabel: string;
+    minLabel: string;
+    maxLabel: string;
+    sourceBadge: string;
+    ctaLabel: string;
+  };
+  priceTodayPage: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    badges: {
+      officialSources: string;
+      timezone: string;
+      beforeTaxes: string;
+    };
+    tabsAriaLabel: string;
+    marketTabs: {
+      omie: {
+        label: string;
+        shortLabel: string;
+        description: string;
+        audienceTag: string;
+        resolutionNote: string;
+      };
+      pvpc: {
+        label: string;
+        shortLabel: string;
+        description: string;
+        audienceTag: string;
+        resolutionNote: string;
+      };
+    };
+    daySwitchAriaLabel: string;
+    days: {
+      today: string;
+      tomorrow: string;
+      tomorrowUnavailable: string;
+    };
+    staleNoticePrefix: string;
+    kpis: {
+      averageLabel: string;
+      minLabel: string;
+      maxLabel: string;
+      kwhSuffix: string;
+      mwhSuffix: string;
+      vsYesterdayPrefix: string;
+      higherThanYesterday: string;
+      lowerThanYesterday: string;
+      equalToYesterday: string;
+      noYesterdayComparison: string;
+      tierLabels: {
+        low: string;
+        mid: string;
+        high: string;
+      };
+    };
+    chart: {
+      heading: string;
+      captionPrefix: string;
+      averageLineLabel: string;
+      showTableLabel: string;
+      hideTableLabel: string;
+      showQuartersLabel: string;
+      showHoursLabel: string;
+      tableHeaders: {
+        interval: string;
+        level: string;
+        priceMwh: string;
+        priceKwh: string;
+        rangeNote: string;
+      };
+    };
+    weekHistory: {
+      heading: string;
+      subheading: string;
+      dateHeader: string;
+      omieAvgHeader: string;
+      pvpcAvgHeader: string;
+    };
+    explain: {
+      heading: string;
+      subheading: string;
+      cards: readonly {
+        title: string;
+        description: string;
+      }[];
+    };
+    methodology: {
+      heading: string;
+      sourcesText: string;
+      updatedPrefix: string;
+      crossCheckVerifiedPrefix: string;
+      crossCheckVerifiedSuffix: string;
+      fallbackNoticeSeed: string;
+    };
+    ctaHeading: string;
+    ctaDescription: string;
   };
 }

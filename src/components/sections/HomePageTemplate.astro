@@ -4,6 +4,7 @@ import AudienceSplit from '@/components/sections/AudienceSplit.astro';
 import DirectContactBanner from '@/components/sections/DirectContactBanner.astro';
 import HeroSection from '@/components/sections/HeroSection.astro';
 import HomeFaqSection from '@/components/sections/HomeFaqSection.astro';
+import HomePriceBanner from '@/components/sections/HomePriceBanner.astro';
 import MethodSteps from '@/components/sections/MethodSteps.astro';
 import PartnersTeaserSection from '@/components/sections/PartnersTeaserSection.astro';
 import ServicePillars from '@/components/sections/ServicePillars.astro';
@@ -50,6 +51,7 @@ const schemas = [
   buildEnv={env}
 >
   <HeroSection lang={lang} buildEnv={env} />
+  <HomePriceBanner lang={lang} buildEnv={env} />
   <AudienceSplit lang={lang} buildEnv={env} />
   <ServicePillars lang={lang} buildEnv={env} />
   <MethodSteps lang={lang} />

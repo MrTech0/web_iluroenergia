@@ -24,6 +24,7 @@ const EXPECTED_PAGE_KEYS: readonly PageKey[] = [
   'analysis',
   'capacitors',
   'solar',
+  'prices',
   'about',
   'partners',
   'wiki',
@@ -156,6 +157,8 @@ describe('bilingual routes and base path helpers (src/i18n/routes.ts)', () => {
     ).toBe('/web_iluroenergia/ca/serveis/bateries-condensadors/');
 
     expect(getAlternatePath('/ca/col-laboradors/', 'es', '/')).toBe('/es/colaboradores/');
+    expect(getAlternatePath('/es/precio-hoy/', 'ca', '/')).toBe('/ca/preu-avui/');
+    expect(getAlternatePath('/ca/preu-avui/', 'es', '/')).toBe('/es/precio-hoy/');
 
     // Tolerates missing trailing slash on input pathname
     expect(getAlternatePath('/es/analisis-facturas', 'ca', '/')).toBe('/ca/');

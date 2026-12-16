@@ -40,6 +40,7 @@ export const es: SiteDictionary = {
     analysis: 'Análisis de facturas',
     capacitors: 'Baterías de condensadores',
     solar: 'Fotovoltaica',
+    prices: 'Precio Hoy',
     about: 'Nosotros',
     wiki: 'Wiki',
     partners: 'Colaboradores',
@@ -86,6 +87,11 @@ export const es: SiteDictionary = {
       title: 'Estudio honesto de fotovoltaica para PYMES y hogares | Iluro Energía',
       description:
         'Estudio gratuito y sin compromiso de placas solares en toda España. Valoramos con claridad si te sale rentable o no y te acompañamos en todo el proceso.',
+    },
+    prices: {
+      title: 'Precio del MWh hoy en España (OMIE y PVPC) | Iluro Energía',
+      description:
+        'Consulta el precio medio diario, mínimo y máximo del MWh en España hoy y mañana en el mercado mayorista (OMIE) y la tarifa regulada PVPC. Datos oficiales de REE y OMIE.',
     },
     about: {
       title: 'Nosotros y método de principio a fin | Iluro Energía',
@@ -749,5 +755,128 @@ export const es: SiteDictionary = {
     languageBarLabel: 'Idioma disponible',
     spanishLinkLabel: 'Continuar en Español',
     catalanLinkLabel: 'Canviar a Català',
+  },
+  homePricePreview: {
+    eyebrow: 'Mercado eléctrico en España · Datos oficiales',
+    heading: 'Precio medio del MWh hoy',
+    subheading:
+      'Referencia diaria verificada en Red Eléctrica de España (REData) y OMIE, antes de impuestos.',
+    omieLabel: 'Mercado mayorista (OMIE · PYMES / indexado)',
+    pvpcLabel: 'Tarifa regulada (PVPC 2.0TD · Particulares)',
+    meanLabel: 'Media hoy',
+    minLabel: 'Mínimo',
+    maxLabel: 'Máximo',
+    sourceBadge: 'REE + OMIE verificados',
+    ctaLabel: 'Ver detalle horario en Precio Hoy',
+  },
+  priceTodayPage: {
+    eyebrow: 'Observatorio diario de energía · España',
+    title: 'Precio del MWh hoy en España',
+    lead: 'Consulta de un vistazo el precio medio, mínimo y máximo del megavatio hora en el mercado mayorista (OMIE) y en la tarifa regulada (PVPC), explicado en lenguaje llano.',
+    badges: {
+      officialSources: 'Fuentes oficiales: Red Eléctrica (REData) y OMIE',
+      timezone: 'Horario peninsular (Europe/Madrid)',
+      beforeTaxes: 'Precios antes de impuestos',
+    },
+    tabsAriaLabel: 'Selecciona la referencia del mercado eléctrico',
+    marketTabs: {
+      omie: {
+        label: 'Mercado mayorista (OMIE)',
+        shortLabel: 'OMIE Spot',
+        description:
+          'Precio de generación casado en el mercado diario ibérico (pool). Es la cifra que aparece en los medios y la base de las tarifas indexadas para PYMES e industria antes de peajes, cargos, ajuste y margen.',
+        audienceTag: 'Referencia para PYMES / indexado',
+        resolutionNote: 'Subasta diaria publicada en 96 tramos cuartohorarios (15 min).',
+      },
+      pvpc: {
+        label: 'Tarifa regulada (PVPC 2.0TD)',
+        shortLabel: 'PVPC',
+        description:
+          'Precio Voluntario para el Pequeño Consumidor (potencias hasta 10 kW). Integra mercado diario, cesta de futuros, peajes de acceso, cargos y ajuste del sistema antes de impuestos (IEE e IVA).',
+        audienceTag: 'Referencia para hogares / <= 10 kW',
+        resolutionNote: 'Tarifa oficial publicada en 24 tramos horarios al día.',
+      },
+    },
+    daySwitchAriaLabel: 'Selecciona la jornada publicada',
+    days: {
+      today: 'Hoy',
+      tomorrow: 'Mañana',
+      tomorrowUnavailable: 'Mañana aún no publicado (OMIE ~14:45 h · PVPC ~20:45 h)',
+    },
+    staleNoticePrefix: 'Mostrando la última jornada oficial completa disponible:',
+    kpis: {
+      averageLabel: 'Precio medio del día',
+      minLabel: 'Tramo más barato (valle)',
+      maxLabel: 'Tramo más caro (punta)',
+      kwhSuffix: '€/kWh equiv.',
+      mwhSuffix: '€/MWh',
+      vsYesterdayPrefix: 'Respecto a ayer:',
+      higherThanYesterday: 'más caro que ayer',
+      lowerThanYesterday: 'más barato que ayer',
+      equalToYesterday: 'sin variación frente a ayer',
+      noYesterdayComparison: 'Sin comparativa previa disponible en este resumen',
+      tierLabels: {
+        low: 'Tramo bajo',
+        mid: 'Tramo medio',
+        high: 'Tramo alto',
+      },
+    },
+    chart: {
+      heading: 'Evolución por horas',
+      captionPrefix: 'Detalle horario de precios de electricidad en España para el',
+      averageLineLabel: 'Media del día',
+      showTableLabel: 'Mostrar tabla detallada',
+      hideTableLabel: 'Ocultar tabla detallada',
+      showQuartersLabel: 'Ver los 96 tramos de 15 min',
+      showHoursLabel: 'Ver resumen por 24 horas',
+      tableHeaders: {
+        interval: 'Franja horaria',
+        level: 'Nivel',
+        priceMwh: 'Precio (€/MWh)',
+        priceKwh: 'Equiv. (€/kWh)',
+        rangeNote: 'Rango en la hora',
+      },
+    },
+    weekHistory: {
+      heading: 'Contexto de los últimos 7 días',
+      subheading: 'Comparativa rápida de las medias diarias recientes en España (€/MWh).',
+      dateHeader: 'Fecha',
+      omieAvgHeader: 'Media OMIE (€/MWh)',
+      pvpcAvgHeader: 'Media PVPC (€/MWh)',
+    },
+    explain: {
+      heading: '¿Cómo interpretar este precio respecto a tu factura?',
+      subheading:
+        'Ni PYMES ni hogares pagan únicamente el número del pool: te ayudamos a saber si tu tarifa actual está bien ajustada.',
+      cards: [
+        {
+          title: '1. Mercado mayorista (OMIE) vs. tu factura',
+          description:
+            'El precio OMIE refleja solo la casación mayorista de la energía. A ese valor se le suman pérdidas de red, servicios de ajuste, peajes, cargos regulados y, en su caso, el margen de comercialización.',
+        },
+        {
+          title: '2. Tarifa fija vs. tarifa indexada o PVPC',
+          description:
+            'Con una tarifa fija no cambias de precio cada hora, pero muchas renovaciones aplican márgenes altos sin aviso. Con indexado o PVPC trasladas la curva horaria directamente.',
+        },
+        {
+          title: '3. Comprobación gratis con tus datos reales',
+          description:
+            'Si dudas de si te compensa fijo o indexado o si estás pagando de más en potencia o reactiva, envíanos tu factura por WhatsApp o correo y lo revisamos sin compromiso.',
+        },
+      ],
+    },
+    methodology: {
+      heading: 'Fiabilidad y origen oficial de los datos',
+      sourcesText:
+        'Datos descargados automáticamente de la API oficial REData de Red Eléctrica de España (Redeia) y contrastados frente a los ficheros oficiales de OMIE (Operador del Mercado Ibérico de Energía).',
+      updatedPrefix: 'Última captura verificada:',
+      crossCheckVerifiedPrefix: 'Validación cruzada REE ↔ OMIE verificada en',
+      crossCheckVerifiedSuffix: 'sesiones recientes (desviación máxima',
+      fallbackNoticeSeed: 'Mostrando último snapshot oficial verificado en caché.',
+    },
+    ctaHeading: '¿Quieres saber cuánto pagarías con tu factura optimizada?',
+    ctaDescription:
+      'Mándanos una foto o PDF de tu factura actual por WhatsApp o correo electrónico. Comparamos múltiples comercializadoras de forma independiente y te respondemos con claridad.',
   },
 };

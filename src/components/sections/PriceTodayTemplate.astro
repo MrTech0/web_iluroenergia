@@ -1,0 +1,138 @@
+---
+import { PriceTodayDashboard } from '@/components/islands/PriceTodayDashboard';
+import BreadcrumbNav from '@/components/layout/BreadcrumbNav.astro';
+import DirectContactBanner from '@/components/sections/DirectContactBanner.astro';
+import { getDictionary } from '@/i18n/locales';
+import { getLocalizedPath, ROUTE_MAP, withBase, type Locale } from '@/i18n/routes';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { resolveBuildEnv, type BuildEnv } from '@/lib/build-env';
+import { getMadridDateString } from '@/lib/mwh-prices';
+import { loadMwhPriceSnapshot } from '@/lib/mwh-store';
+import {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildPriceTodayDatasetSchema,
+} from '@/lib/schema';
+
+export interface Props {
+  lang: Locale;
+  buildEnv?: BuildEnv;
+}
+
+const { lang, buildEnv } = Astro.props;
+
+const env = buildEnv ?? resolveBuildEnv();
+const dict = getDictionary(lang);
+const copy = dict.priceTodayPage;
+
+const homeHref = getLocalizedPath('home', lang, env.basePath);
+const pricesHref = getLocalizedPath('prices', lang, env.basePath);
+const snapshot = loadMwhPriceSnapshot();
+const initialReferenceDate = getMadridDateString();
+
+const firstDay = snapshot.days[0]?.date ?? initialReferenceDate;
+const lastDay = snapshot.days[snapshot.days.length - 1]?.date ?? initialReferenceDate;
+const cleanSiteUrl = env.siteUrl.trim().replace(/\/+$/g, '');
+const distributionUrl = `${cleanSiteUrl}${withBase('/datos/precios-mwh.json', env.basePath)}`;
+
+const schemas = [
+  buildOrganizationSchema(lang, env.siteUrl, env.basePath),
+  buildPriceTodayDatasetSchema({
+    lang,
+    name: dict.pages.prices.title,
+    description: dict.pages.prices.description,
+    url: `${cleanSiteUrl}${pricesHref}`,
+    dateModified: snapshot.generatedAt,
+    temporalCoverage: `${firstDay}/${lastDay}`,
+    distributionUrl,
+  }),
+  buildBreadcrumbSchema([
+    { name: dict.common.homeBreadcrumbLabel, url: `${cleanSiteUrl}${homeHref}` },
+    { name: dict.nav.prices, url: `${cleanSiteUrl}${pricesHref}` },
+  ]),
+];
+
+const breadcrumbs = [
+  { label: dict.common.homeBreadcrumbLabel, href: homeHref },
+  { label: dict.nav.prices, href: pricesHref, current: true },
+] as const;
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="prices"
+  title={dict.pages.prices.title}
+  description={dict.pages.prices.description}
+  canonicalPath={ROUTE_MAP.prices[lang]}
+  schemas={schemas}
+  buildEnv={env}
+>
+  <section class="border-b border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <BreadcrumbNav label={dict.common.breadcrumbLabel} items={breadcrumbs} />
+
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-eco/25 bg-surface-subtle px-3 py-1 text-xs font-semibold text-eco">
+            {copy.badges.officialSources}
+          </span>
+          <span class="inline-flex items-center rounded-full border border-brand-ink/25 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
+            {copy.badges.timezone}
+          </span>
+          <span class="inline-flex items-center rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-semibold text-ink">
+            {copy.badges.beforeTaxes}
+          </span>
+        </div>
+
+        <p class="mt-5 text-sm font-semibold tracking-wide text-brand-ink">{copy.eyebrow}</p>
+
+        <h1 class="mt-2 font-display text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          {copy.title}
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">{copy.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-bg py-10 sm:py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <PriceTodayDashboard
+        client:load
+        lang={lang}
+        snapshot={snapshot}
+        initialReferenceDate={initialReferenceDate}
+        copy={copy}
+      />
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-surface py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl leading-tight font-bold text-ink sm:text-3xl">
+          {copy.explain.heading}
+        </h2>
+        <p class="mt-2.5 text-base leading-relaxed text-ink-muted">{copy.explain.subheading}</p>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {copy.explain.cards.map((card) => (
+          <article class="min-w-0 rounded-2xl border border-border bg-bg p-6 shadow-xs">
+            <h3 class="font-display text-lg leading-snug font-semibold text-ink">{card.title}</h3>
+            <p class="mt-2.5 mb-0 text-sm leading-relaxed text-ink-muted">{card.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <DirectContactBanner
+    lang={lang}
+    heading={copy.ctaHeading}
+    description={copy.ctaDescription}
+    defaultProfile="pyme"
+    defaultTopic="factura"
+    buildEnv={env}
+  />
+</BaseLayout>

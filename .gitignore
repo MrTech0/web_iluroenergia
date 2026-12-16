@@ -7,6 +7,9 @@ test-results/
 .env
 .env.*
 
+# Generated MWh snapshot updated at CI build time
+src/data/mwh-prices.generated.json
+
 # Local worktrees and SDD scratch
 .worktrees
 worktrees
